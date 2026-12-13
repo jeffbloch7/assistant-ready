@@ -34,10 +34,32 @@
 <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
 <button onClick="{{ goPrep }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #2F6FDF; color: #FFFFFF; font-size: 17px; font-weight: 600">Find my level</button>
 <button onClick="{{ goFun }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-size: 17px; font-weight: 600">Play the scenario game</button>
+<a href="#offline" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #F2B33D; background: #FFF6E5; color: #1A1A1A; font-size: 17px; font-weight: 600; text-decoration: none">Take it offline</a>
 </div>
 </div>
 
 <main style="max-width: 1120px; margin: 0 auto; padding: 0 24px 64px">
+
+<section id="offline" aria-labelledby="offline-title" style="margin-top: 32px; background: #1A1A1A; color: #FFFFFF; border-radius: 20px; padding: 28px; scroll-margin-top: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="font-size: 13px; font-weight: 800; color: #F2B33D; margin-bottom: 6px">Take it offline</div>
+<h2 id="offline-title" style="font-weight: 700; font-size: 28px; margin: 0 0 8px; color: #FFFFFF">Keep this guide working when the internet doesn't</h2>
+<p style="margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: #D6DAE0; max-width: 640px">Want this guide, an offline AI assistant, offline maps and your key contacts on one drive? Each bundle is built for your household: your area's maps, your family's contacts, your devices.</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: #FFFFFF">
+<li>This whole guide, working with no internet</li>
+<li>An AI assistant that runs on your phone or laptop, offline</li>
+<li>Offline maps for your area, plus your family's key contacts</li>
+</ul>
+<p style="margin: 14px 0 0; font-size: 15px; font-weight: 700; color: #F2B33D">Every bundle is custom: tell us about your household and we'll send a quote.</p>
+</div>
+<div style="flex: 0 1 260px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<a href="mailto:jeff@assistantready.com?subject=Glad%20We%20Prepared%20offline%20bundle%20quote&body=Hi%20Jeff%2C%0A%0AI%27d%20like%20a%20quote%20for%20a%20Glad%20We%20Prepared%20offline%20bundle.%0A%0AHow%20many%20people%20in%20my%20household%3A%0APhones%20and%20computers%20we%20use%20%28iPhone%2C%20Android%2C%20laptop%29%3A%0AArea%20I%27d%20like%20maps%20for%3A%0AAnything%20you%27d%20like%20included%3A%0A%0AThanks%21" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #F2B33D; color: #1A1A1A; font-weight: 800; font-size: 16px; text-decoration: none">Request a quote</a>
+<span style="font-size: 13px; color: #D6DAE0">Opens your email to jeff@assistantready.com</span>
+<a href="https://assistantready.com/#contact" style="font-size: 14px; font-weight: 700; color: #9CC3FF">Or use the contact form on AssistantReady</a>
+</div>
+</div>
+</section>
 
 <nav aria-label="Site areas" style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
 <sc-for list="{{ areas }}" as="ar" hint-placeholder-count="4">
@@ -196,27 +218,6 @@
 </sc-for>
 </div>
 <div class="gwp-print-only" style="margin-top: 18px; font-size: 12px; color: #5F6368">Printed from Glad We Prepared. Ratings and wording are early samples.</div>
-</section>
-
-<section style="margin-top: 32px; background: #1A1A1A; color: #FFFFFF; border-radius: 20px; padding: 28px">
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 420px; min-width: 0">
-<div style="font-size: 13px; font-weight: 800; color: #F2B33D; margin-bottom: 6px">Take it offline</div>
-<h2 style="font-weight: 700; font-size: 28px; margin: 0 0 8px; color: #FFFFFF">Keep this guide working when the internet doesn't</h2>
-<p style="margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: #D6DAE0; max-width: 640px">Want this guide, an offline AI assistant, offline maps and your key contacts on one drive? Each bundle is built for your household: your area's maps, your family's contacts, your devices.</p>
-<ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; color: #FFFFFF">
-<li>This whole guide, working with no internet</li>
-<li>An AI assistant that runs on your phone or laptop, offline</li>
-<li>Offline maps for your area, plus your family's key contacts</li>
-</ul>
-<p style="margin: 14px 0 0; font-size: 15px; font-weight: 700; color: #F2B33D">Every bundle is custom: tell us about your household and we'll send a quote.</p>
-</div>
-<div style="flex: 0 1 260px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
-<a href="mailto:jeff@assistantready.com?subject=Glad%20We%20Prepared%20offline%20bundle%20quote&body=Hi%20Jeff%2C%0A%0AI%27d%20like%20a%20quote%20for%20a%20Glad%20We%20Prepared%20offline%20bundle.%0A%0AHow%20many%20people%20in%20my%20household%3A%0APhones%20and%20computers%20we%20use%20%28iPhone%2C%20Android%2C%20laptop%29%3A%0AArea%20I%27d%20like%20maps%20for%3A%0AAnything%20you%27d%20like%20included%3A%0A%0AThanks%21" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #F2B33D; color: #1A1A1A; font-weight: 800; font-size: 16px; text-decoration: none">Request a quote</a>
-<span style="font-size: 13px; color: #D6DAE0">Opens your email to jeff@assistantready.com</span>
-<a href="https://assistantready.com/#contact" style="font-size: 14px; font-weight: 700; color: #9CC3FF">Or use the contact form on AssistantReady</a>
-</div>
-</div>
 </section>
 
 <section style="margin-top: 32px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 2px 0 #E6E8EC">
