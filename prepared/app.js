@@ -217,6 +217,7 @@ class Component extends DCLogic {
     const L = [
       { n: 1, name: 'Weekend ready', flagKey: 'match', cost: 'Low',
         scenario: 'A storm or outage knocks out power, cards and ATMs for a few days.',
+        ai: ['Agree on a family code word for urgent calls.', 'Hang up on urgent money requests and call back on a number you know.', 'Never pay strangers with gift cards, wire transfers or crypto.', 'Turn on two-step sign-in for email and bank accounts.'],
         backers: 'FEMA (Ready.gov), UK "Be Ready," EU 72-hour advice',
         perspective: 'This is the official baseline, and it covers the short outages that make up most real emergencies. Finishing it is a genuine accomplishment.',
         fun: 'Try a candlelit board-game night with the power off. Did the radio and flashlights work?',
@@ -226,6 +227,7 @@ class Component extends DCLogic {
         family: ['Choose one out-of-town contact for everyone to report to.', "Print everyone's phone numbers."] },
       { n: 2, name: 'Two weeks steady', flagKey: 'match', cost: 'Low to medium',
         scenario: 'A regional disaster leaves banks, cards or the internet down for one to two weeks.',
+        ai: ['Turn on automatic updates for phones and computers.', 'Use a password manager.', 'Make social media private.', 'Walk older relatives through scam warning signs.'],
         backers: 'American Red Cross, CDC, Washington State, Sweden',
         perspective: 'People in disasters overwhelmingly pull together. Two weeks of supplies lets you be one of the helpers instead of one who needs help.',
         fun: 'Take the Blackout Weekend challenge as a family and earn your first big badge.',
@@ -235,6 +237,7 @@ class Component extends DCLogic {
         family: ['Agree a daily check-in time.', 'Give each relative a role: relay, document keeper, host.', 'Save a Facts, Feelings, Needs message template.'] },
       { n: 3, name: 'Three-month cushion', flagKey: 'reasonable', cost: 'Medium',
         scenario: 'A job loss, a price spike, or months of patchy store shelves.',
+        ai: [],
         backers: 'Michał Zalewski, The Prepared, The Survival Mom, Latter-day Saints guidance',
         perspective: 'This level pays off even if disaster never comes. Savings and a full pantry soften the ordinary setbacks that are far more likely.',
         fun: 'Host a Pantry Chef night: cook only from storage and find recipes the family loves.',
@@ -244,6 +247,7 @@ class Component extends DCLogic {
         family: ['One relative or household member with a ham radio license.', 'A relative holds copies of your documents.'] },
       { n: 4, name: 'Self-reliant home', flagKey: 'caution', cost: 'High',
         scenario: 'A long regional breakdown in food and fuel supply chains.',
+        ai: [],
         backers: 'USU Extension food storage plan, homesteaders, Fernando "FerFAL" Aguirre',
         perspective: 'Big predicted collapses rarely arrive. Build this level only if it fits your budget, space and interests.',
         fun: 'Start a garden or join a local ham radio club. These are hobbies first, preparation second.',
@@ -253,6 +257,7 @@ class Component extends DCLogic {
         family: ['A written plan for reuniting if travel is cut off.'] },
       { n: 5, name: 'Collapse planning', flagKey: 'conflict', cost: 'Very high',
         scenario: 'A lasting breakdown of law and order.',
+        ai: [],
         backers: 'Fringe channels and authors',
         perspective: 'From the Millerites in 1843 to Y2K, predicted doomsdays have come and gone. Treat this level as reading, not a to-do list.',
         fun: 'Enjoy it as you would a good survival novel, and spend your energy on levels 1 to 3.',
@@ -273,7 +278,7 @@ class Component extends DCLogic {
         labelStyle: 'font-size:14px;text-align:center;' + (on ? 'font-weight:800' : 'font-weight:700;color:#5F6368')
       };
     });
-    const T = [['money', 'Money'], ['comms', 'Communications'], ['food', 'Food and water'], ['family', 'Family check-ins']];
+    const T = [['money', 'Money'], ['comms', 'Communications'], ['food', 'Food and water'], ['family', 'Family check-ins'], ['ai', 'AI-era safety']];
     const topics = T.map(([k, label]) => {
       const on = k === s.topic;
       return { label, pressed: on ? 'true' : 'false', pick: () => this.setState({ topic: k }),
@@ -281,8 +286,9 @@ class Component extends DCLogic {
     });
     const topicLabel = T.find((t) => t[0] === s.topic)[1];
     const actions = curRaw[s.topic].map((t) => ({ text: t }));
+    const noActions = actions.length === 0;
     const checked = s.checked || {};
-    const checklist = T.map(([k, label]) => {
+    const checklist = T.filter(([k]) => curRaw[k].length > 0).map(([k, label]) => {
       const items = curRaw[k].map((text, i) => {
         const id = 'ck-' + curRaw.n + '-' + k + '-' + i;
         const on = !!checked[id];
@@ -290,7 +296,7 @@ class Component extends DCLogic {
           textStyle: on ? 'text-decoration: line-through; color: #5F6368' : '',
           toggle: () => { const c = Object.assign({}, this.state.checked); c[id] = !c[id]; this.setState({ checked: c }); } };
       });
-      return { label, items, headStyle: 'margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:' + ({ money: '#17784A', comms: '#1458B8', food: '#B35C00', family: '#6B3FA0' })[k] };
+      return { label, items, headStyle: 'margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:' + ({ money: '#17784A', comms: '#1458B8', food: '#B35C00', family: '#6B3FA0', ai: '#0F7C8C' })[k] };
     });
     const checkIds = checklist.reduce((all, g) => all.concat(g.items), []);
     const checkDone = checkIds.filter((it) => it.on === 'true').length;
@@ -363,7 +369,7 @@ class Component extends DCLogic {
     const lastScen = s.scenIdx === SC.length - 1;
     const scenFeedback = answered ? ((s.scenPick === scenRaw.best ? 'Nice! ' : 'Good try. ') + scenRaw.why[s.scenPick]) : '';
 
-    const TOPIC = { money: ['Money', '#17784A'], comms: ['Communications', '#1458B8'], food: ['Food and water', '#B35C00'], family: ['Family', '#6B3FA0'] };
+    const TOPIC = { money: ['Money', '#17784A'], comms: ['Communications', '#1458B8'], food: ['Food and water', '#B35C00'], family: ['Family', '#6B3FA0'], ai: ['AI-era safety', '#0F7C8C'] };
     const TIPS = [
       ['m1a', 1, 'money', 'match', 'Keep small bills at home, because ATMs and cards may not work in an outage.', 'FEMA and Operation HOPE', 'https://www.ready.gov/financial-preparedness'],
       ['m1b', 1, 'money', 'match', 'Insured bank deposits are covered to $250,000 per depositor, per bank, per category. No insured loss since 1933.', 'FDIC', 'https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance'],
@@ -408,7 +414,16 @@ class Component extends DCLogic {
       ['m5', 5, 'money', 'conflict', 'Pull all your money out of the banks now. (The record says otherwise: no insured depositor has lost money since 1933.)', 'Common fringe claim; fact check: FDIC', 'https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance'],
       ['c5', 5, 'comms', 'caution', 'Build off-grid radio links with a group you trust, in case networks stay down for good.', 'Common collapse-planning advice; compare with ARRL', 'https://www.arrl.org'],
       ['f5', 5, 'food', 'caution', 'Stock a year or more of food and move to a remote property.', 'Common collapse-planning advice; compare with Ready.gov', 'https://www.ready.gov/kit'],
-      ['y5', 5, 'family', 'reasonable', 'Stay in or near town rather than a remote cabin: community and services matter most.', 'FerFAL', 'http://ferfal.blogspot.com']
+      ['y5', 5, 'family', 'reasonable', 'Stay in or near town rather than a remote cabin: community and services matter most.', 'FerFAL', 'http://ferfal.blogspot.com'],
+      ['a1a', 1, 'ai', 'match', 'Agree on a family code word, so you can confirm it is really them on an urgent call or video.', 'FBI', 'https://www.ic3.gov/PSA/2024/psa241203'],
+      ['a1b', 1, 'ai', 'match', 'Got an urgent call asking for money? Hang up and call back on a number you already know.', 'FBI', 'https://www.ic3.gov/PSA/2024/psa241203'],
+      ['a1c', 1, 'ai', 'match', 'Never pay someone you only know by phone or online with gift cards, wire transfers or crypto.', 'FBI and FTC', 'https://consumer.ftc.gov/scams/family-emergency-scams'],
+      ['a1d', 1, 'ai', 'match', 'Turn on two-step sign-in (multifactor authentication) for your email and bank accounts.', 'CISA', 'https://www.cisa.gov/MFA'],
+      ['a2a', 2, 'ai', 'match', 'Turn on automatic updates for your phones and computers.', 'CISA', 'https://www.cisa.gov/secure-our-world/update-software'],
+      ['a2b', 2, 'ai', 'match', 'Use a password manager so every account has its own strong password.', 'CISA', 'https://www.cisa.gov/secure-our-world'],
+      ['a2c', 2, 'ai', 'match', 'Make social media private, and keep fewer public videos of your face and voice.', 'FBI', 'https://www.ic3.gov/PSA/2024/psa241203'],
+      ['a2d', 2, 'ai', 'match', 'Shocking video or message? Check a trusted news source before you share or act. Strong emotion is a warning sign.', 'FBI', 'https://www.ic3.gov/PSA/2026/psa260720'],
+      ['a2e', 2, 'ai', 'match', 'Walk older relatives through these scam signs, and save the Elder Justice Hotline: 1-833-FRAUD-11.', 'FBI', 'https://www.ic3.gov/PSA/2026/psa260720']
     ];
     const TITLES = { m1a: 'Small bills at home', m1b: 'Your deposits are insured', c1: "Text, don't call", f1: 'Water and food basics', y1a: 'Stop the bleed', y1b: 'Listen first',
       m2: 'Start small saving', c2: 'Two-way radios', f2a: 'Two weeks, bit by bit', f2b: 'Buy one extra', f2c: 'Water rules', f2d: 'Basics before gadgets', y2a: 'Join CERT', y2b: 'One task a week', y2c: 'Likely risks first',
@@ -416,7 +431,9 @@ class Component extends DCLogic {
       m4: 'Gold coins', c4: 'Join the radio net', f4: 'A year of meals', y4: 'Neighbors over stockpiles', m5: 'Empty the bank?', c5: 'Off-grid radio group', f5: 'Remote retreat', y5: 'Stay near town',
       m1c: 'Copies of key papers', c1b: 'A radio that needs no grid', c1c: 'One out-of-town contact', f1b: 'No-cook food', f1c: 'Bottled water is easy', y1c: 'A week of medicine', y1d: 'Skip the doomsday gear',
       m2b: 'Accounts on paper', m2c: 'A goal you can hit', c2b: 'Short calls, more texts', c2c: 'Write the family plan',
-      c3b: 'Find a radio club', y3b: 'First aid and CPR', y3c: 'Kids on the team' };
+      c3b: 'Find a radio club', y3b: 'First aid and CPR', y3c: 'Kids on the team',
+      a1a: 'Family code word', a1b: 'Hang up and call back', a1c: 'Red-flag payments', a1d: 'Two-step sign-in',
+      a2a: 'Automatic updates', a2b: 'One password per account', a2c: 'Share less publicly', a2d: 'Pause before you share', a2e: 'Look out for elders' };
     const COST = {
       m1a: 'Free (uses cash you already have)',
       m1b: 'Free',
@@ -461,14 +478,17 @@ class Component extends DCLogic {
       m5:  'Not recommended',
       c5:  '$500 or more per household',
       f5:  'Tens of thousands of dollars or more',
-      y5:  'Free'
+      y5:  'Free',
+      a1a: 'Free', a1b: 'Free', a1c: 'Free', a1d: 'Free', a2a: 'Free',
+      a2b: 'Free to $40 a year (many good password managers have free versions)',
+      a2c: 'Free', a2d: 'Free', a2e: 'Free'
     };
     const tipView = (r) => {
       const [id, lvl, tk, f, text, src, url] = r;
       const on = !!s.collected[id];
       const cost = COST[id] || '';
       const free = /^free/i.test(cost);
-      return { showCost: !!s.showCost && !!cost, cost, costStyle: 'margin-right:48px;font-size:13px;line-height:1.4;font-weight:700;padding:6px 10px;border-radius:10px;' + (free ? 'background:#E3F6EC;color:#17633F' : 'background:#F7F8FA;color:#3B4A6B'), lvl, text, src, url, title: TITLES[id], color: TOPIC[tk][1], isMoney: tk === 'money', isComms: tk === 'comms', isFood: tk === 'food', isFamily: tk === 'family', topicLabel: TOPIC[tk][0], flag: FLAGS[f][0], flagStyle: pill(f) + ';align-self:flex-start',
+      return { showCost: !!s.showCost && !!cost, cost, costStyle: 'margin-right:48px;font-size:13px;line-height:1.4;font-weight:700;padding:6px 10px;border-radius:10px;' + (free ? 'background:#E3F6EC;color:#17633F' : 'background:#F7F8FA;color:#3B4A6B'), lvl, text, src, url, title: TITLES[id], color: TOPIC[tk][1], isMoney: tk === 'money', isComms: tk === 'comms', isFood: tk === 'food', isFamily: tk === 'family', isAi: tk === 'ai', topicLabel: TOPIC[tk][0], flag: FLAGS[f][0], flagStyle: pill(f) + ';align-self:flex-start',
         bandStyle: 'padding:8px 10px;text-align:center;color:#FFFFFF;font-weight:800;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;background:' + TOPIC[tk][1],
         pressed: on ? 'true' : 'false', btnLabel: on ? 'In my plan · +10 XP' : 'Add to my plan',
         helpOpen: s.helpTip === id ? 'true' : 'false', showHelp: s.helpTip === id,
@@ -480,7 +500,7 @@ class Component extends DCLogic {
     const deck = TIPS.filter((r) => (s.deckLevel === 'all' || r[1] === s.deckLevel) && (s.deckTopic === 'all' || r[2] === s.deckTopic)).map(tipView);
     const chip = (on) => 'min-height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:800;' + (on ? 'background:#2F6FDF;color:#fff;border:2px solid #2F6FDF' : 'background:#fff;color:#2F6FDF;border:2px solid #D7DAE0');
     const lvlChips = [['all', 'All levels'], [1, 'LV 1'], [2, 'LV 2'], [3, 'LV 3'], [4, 'LV 4'], [5, 'LV 5']].map(([k, label]) => ({ label, pressed: s.deckLevel === k ? 'true' : 'false', style: chip(s.deckLevel === k), pick: () => this.setState({ deckLevel: k }) }));
-    const topicChips = [['all', 'All topics'], ['money', 'Money'], ['comms', 'Communications'], ['food', 'Food and water'], ['family', 'Family']].map(([k, label]) => ({ label, pressed: s.deckTopic === k ? 'true' : 'false', style: chip(s.deckTopic === k), pick: () => this.setState({ deckTopic: k }) }));
+    const topicChips = [['all', 'All topics'], ['money', 'Money'], ['comms', 'Communications'], ['food', 'Food and water'], ['family', 'Family'], ['ai', 'AI-era safety']].map(([k, label]) => ({ label, pressed: s.deckTopic === k ? 'true' : 'false', style: chip(s.deckTopic === k), pick: () => this.setState({ deckTopic: k }) }));
     const collectedCount = TIPS.filter((r) => s.collected[r[0]]).length;
     const kit = TIPS.filter((r) => s.collected[r[0]]).map(tipView);
     const left = Math.max(0, 3 - collectedCount);
@@ -586,7 +606,7 @@ class Component extends DCLogic {
       showCost: !!s.showCost, costPressed: s.showCost ? 'true' : 'false', costLabel: s.showCost ? 'Hide cost estimates' : 'Show cost estimates',
       toggleCost: () => this.setState({ showCost: !this.state.showCost }),
       costToggleStyle: 'min-height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:800;' + (s.showCost ? 'background:#1E8C57;color:#fff;border:2px solid #1E8C57' : 'background:#fff;color:#1E8C57;border:2px solid #BFE3CF'),
-      checklist, checkDone, checkTotal: checkIds.length, checkNote,
+      noActions, checklist, checkDone, checkTotal: checkIds.length, checkNote,
       saveCode: s.saveCode || '', hasSaveCode: !!s.saveCode, saveMsg: s.saveMsg || '', restoreText: s.restoreText || '',
       makeCode: () => this.setState({ saveCode: window.gwpEncode(this.state), saveMsg: 'Here is your save code. Copy it or download it, and keep it somewhere safe.' }),
       copyCode: () => {

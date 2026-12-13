@@ -109,6 +109,7 @@
 <li>{{ a.text }}</li>
 </sc-for>
 </ul>
+<sc-if value="{{ noActions }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.5; color: #5F6368">Nothing new at this level. Keep up the Level 1 and 2 habits: they cover most AI-era scams.</p></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; padding-top: 20px; border-top: 2px solid #EFF1F4; font-size: 14px; line-height: 1.5">
 <div style="flex: 1 1 200px"><div style="color: #5F6368; margin-bottom: 4px">Who recommends this</div><div style="font-weight: 700">{{ cur.backers }}</div></div>
 <div style="flex: 0 1 140px"><div style="color: #5F6368; margin-bottom: 4px">Relative cost</div><div style="font-weight: 700">{{ cur.cost }}</div></div>
@@ -149,12 +150,13 @@
 <sc-if value="{{ t.isMoney }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 9v.01M18 15v.01"></path></svg></sc-if>
 <sc-if value="{{ t.isComms }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v9"></path><circle cx="12" cy="10" r="2"></circle><path d="M8.5 6.5a5 5 0 0 0 0 7M15.5 6.5a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"></path></svg></sc-if>
 <sc-if value="{{ t.isFood }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"></path><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"></path></svg></sc-if>
+<sc-if value="{{ t.isAi }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></sc-if>
 <sc-if value="{{ t.isFamily }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4 4 0 0 1 8 0"></path></svg></sc-if>
 </div>
 <span style="{{ t.flagStyle }}">{{ t.flag }}</span>
 <p style="margin: 0; font-size: 14px; line-height: 1.45; flex-grow: 1; color: #1A1A1A">{{ t.text }}</p>
 <sc-if value="{{ t.showCost }}" hint-placeholder-val="{{ false }}"><div style="{{ t.costStyle }}">Cost: {{ t.cost }}</div></sc-if>
-<div style="font-size: 12px; color: #5F6368; padding-right: 48px">Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></div>
+<div style="font-size: 12px; color: #5F6368; padding-right: 48px; min-height: 42px; display: flex; align-items: flex-end"><span>Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></span></div>
 <div style="display: flex; gap: 8px; align-items: center">
 <button onClick="{{ t.collect }}" aria-pressed="{{ t.pressed }}" style="{{ t.btnStyle }}">{{ t.btnLabel }}</button>
 <button onClick="{{ t.toggleHelp }}" aria-expanded="{{ t.helpOpen }}" aria-label="What does Add to my plan do?" title="What does Add to my plan do?" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #D7DAE0; background: #FFFFFF; color: #2F6FDF; font-size: 18px; font-weight: 800">?</button>
@@ -286,12 +288,13 @@
 <sc-if value="{{ t.isMoney }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 9v.01M18 15v.01"></path></svg></sc-if>
 <sc-if value="{{ t.isComms }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v9"></path><circle cx="12" cy="10" r="2"></circle><path d="M8.5 6.5a5 5 0 0 0 0 7M15.5 6.5a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"></path></svg></sc-if>
 <sc-if value="{{ t.isFood }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"></path><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"></path></svg></sc-if>
+<sc-if value="{{ t.isAi }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg></sc-if>
 <sc-if value="{{ t.isFamily }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4 4 0 0 1 8 0"></path></svg></sc-if>
 </div>
 <span style="{{ t.flagStyle }}">{{ t.flag }}</span>
 <p style="margin: 0; font-size: 14px; line-height: 1.45; flex-grow: 1; color: #1A1A1A">{{ t.text }}</p>
 <sc-if value="{{ t.showCost }}" hint-placeholder-val="{{ false }}"><div style="{{ t.costStyle }}">Cost: {{ t.cost }}</div></sc-if>
-<div style="font-size: 12px; color: #5F6368; padding-right: 48px">Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></div>
+<div style="font-size: 12px; color: #5F6368; padding-right: 48px; min-height: 42px; display: flex; align-items: flex-end"><span>Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></span></div>
 <div style="display: flex; gap: 8px; align-items: center">
 <button onClick="{{ t.collect }}" aria-pressed="{{ t.pressed }}" style="{{ t.btnStyle }}">{{ t.btnLabel }}</button>
 <button onClick="{{ t.toggleHelp }}" aria-expanded="{{ t.helpOpen }}" aria-label="What does Add to my plan do?" title="What does Add to my plan do?" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #D7DAE0; background: #FFFFFF; color: #2F6FDF; font-size: 18px; font-weight: 800">?</button>
@@ -545,11 +548,11 @@
 </section>
 </sc-if>
 
-<footer style="margin-top: 48px; font-size: 13px; color: #5F6368; line-height: 1.5">Prototype for discussion. Ratings and wording are samples, not final editorial judgments.</footer>
+<footer style="margin-top: 48px; font-size: 13px; color: #5F6368; line-height: 1.5; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between"><span>Early preview. Ratings and wording are samples, not final editorial judgments.</span><span>Created by Jeff · <a href="https://assistantready.com/" style="font-weight: 700">AssistantReady</a></span></footer>
 </main>
 </div>
 
   </template>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
