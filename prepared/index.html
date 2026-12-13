@@ -317,6 +317,35 @@
 </div>
 </section>
 
+<section style="margin-top: 24px; background: #FFFFFF; border-radius: 20px; padding: 24px 28px; box-shadow: 0 2px 0 #E6E8EC">
+<h2 style="font-weight: 600; font-size: 24px; margin: 0 0 4px">Save or move my plan</h2>
+<p style="margin: 0 0 16px; color: #5F6368; font-size: 15px; line-height: 1.5; max-width: 720px">Your plan, badges, checklist ticks and message are saved in this browser. To keep a backup or move to another phone or computer, make a save code. No account needed, and nothing is sent to us.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 800; font-size: 14px">Save</div>
+<button onClick="{{ makeCode }}" style="align-self: flex-start; min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">Make my save code</button>
+<sc-if value="{{ hasSaveCode }}" hint-placeholder-val="{{ false }}">
+<label for="gwp-code" style="font-size: 13px; font-weight: 700; color: #5F6368">Your save code</label>
+<textarea id="gwp-code" rows="3" readonly value="{{ saveCode }}" style="border: 2px solid #E6E8EC; border-radius: 12px; padding: 10px 12px; font-size: 13px; word-break: break-all; resize: vertical"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{ copyCode }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">Copy code</button>
+<button onClick="{{ downloadCode }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">Download as a file</button>
+</div>
+</sc-if>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<label for="gwp-restore" style="font-weight: 800; font-size: 14px">Restore <span style="font-weight: 600; color: #5F6368">paste a code that starts with GWP1-</span></label>
+<textarea id="gwp-restore" rows="3" value="{{ restoreText }}" onChange="{{ setRestore }}" style="border: 2px solid #E6E8EC; border-radius: 12px; padding: 10px 12px; font-size: 13px; word-break: break-all; resize: vertical"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button onClick="{{ restoreCode }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #1E8C57; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #17633F">Restore my plan</button>
+<label for="gwp-file" style="font-size: 14px; font-weight: 700; color: #1458B8; cursor: pointer">or open a saved file</label>
+<input id="gwp-file" type="file" accept=".txt,text/plain" onChange="{{ openFile }}" style="font-size: 13px; max-width: 100%">
+</div>
+</div>
+</div>
+<p role="status" aria-live="polite" style="margin: 14px 0 0; font-size: 14px; font-weight: 700; color: #17633F">{{ saveMsg }}</p>
+</section>
+
 <section style="margin-top: 32px; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 20px; padding: 28px; box-shadow: 0 3px 0 #E6E8EC">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <h2 style="font-weight: 700; font-size: 30px; margin: 0">Ask the <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">panel</span></h2>
@@ -511,6 +540,6 @@
 </div>
 
   </template>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -80,7 +80,7 @@
         var h = ONE_HOLE.exec(attr.value);
         var fn = h && lookup(scope, h[1]);
         if (typeof fn === 'function') {
-          var evt = name === 'onchange' ? 'input' : name.slice(2);
+          var evt = name === 'onchange' ? (node.getAttribute('type') === 'file' ? 'change' : 'input') : name.slice(2);
           el.addEventListener(evt, fn);
         }
         return;
@@ -130,6 +130,34 @@
       if (next) next.focus({ preventScroll: true });
     }
   }
+
+  // Save codes: the visitor's saved progress as text they can copy or download.
+  // Nothing is sent anywhere; the code itself carries the data.
+  var CODE_PREFIX = 'GWP1-';
+  window.gwpEncode = function (state) {
+    var out = {};
+    SAVED_KEYS.forEach(function (k) { out[k] = state[k]; });
+    var bytes = new TextEncoder().encode(JSON.stringify(out));
+    var bin = '';
+    bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+    return CODE_PREFIX + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  };
+  window.gwpDecode = function (code) {
+    var t = String(code || '').replace(/\s+/g, '');
+    var i = t.indexOf(CODE_PREFIX);
+    if (i < 0) return null;
+    try {
+      var b64 = t.slice(i + CODE_PREFIX.length).replace(/-/g, '+').replace(/_/g, '/');
+      var bin = atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+      var data = JSON.parse(new TextDecoder().decode(bytes));
+      if (!data || typeof data !== 'object') return null;
+      var out = {};
+      SAVED_KEYS.forEach(function (k) { if (data[k] !== undefined) out[k] = data[k]; });
+      return out;
+    } catch (e) { return null; }
+  };
 
   window.gwpStart = function (Component) {
     root = document.getElementById('gwp-app');
@@ -508,6 +536,34 @@ class Component extends DCLogic {
       panelXp, panelSeenCount: Object.keys(s.panelSeen).length,
       prepTips, deck, kit, kitEmpty: kit.length === 0, questsLeft, deckCount: deck.length, lvlChips, topicChips, collectedCount, tipTotal: TIPS.length,
       checklist, checkDone, checkTotal: checkIds.length, checkNote,
+      saveCode: s.saveCode || '', hasSaveCode: !!s.saveCode, saveMsg: s.saveMsg || '', restoreText: s.restoreText || '',
+      makeCode: () => this.setState({ saveCode: window.gwpEncode(this.state), saveMsg: 'Here is your save code. Copy it or download it, and keep it somewhere safe.' }),
+      copyCode: () => {
+        const code = this.state.saveCode;
+        const done = () => this.setState({ saveMsg: 'Copied. Paste it into a note or email to yourself.' });
+        const fallback = () => { const box = document.getElementById('gwp-code'); if (box) { box.focus(); box.select(); } this.setState({ saveMsg: 'Select the code and copy it (Ctrl+C or Cmd+C).' }); };
+        try { navigator.clipboard.writeText(code).then(done, fallback); } catch (e) { fallback(); }
+      },
+      downloadCode: () => {
+        try {
+          const blob = new Blob(['Glad We Prepared save code\n\nOpen Glad We Prepared, go to Fun > Save or move my plan, and paste this code (or open this file):\n\n' + this.state.saveCode + '\n'], { type: 'text/plain' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob); a.download = 'my-prepared-plan.txt';
+          document.body.appendChild(a); a.click(); a.remove();
+          this.setState({ saveMsg: 'Downloaded my-prepared-plan.txt.' });
+        } catch (e) { this.setState({ saveMsg: 'Download is not available here. Copy the code instead.' }); }
+      },
+      setRestore: (e) => this.setState({ restoreText: e.target.value }),
+      restoreCode: () => {
+        const data = window.gwpDecode(this.state.restoreText);
+        if (!data) { this.setState({ saveMsg: 'That code did not work. Check that you copied all of it, starting with GWP1-.' }); return; }
+        this.setState(Object.assign({}, data, { restoreText: '', saveCode: '', saveMsg: 'Welcome back! Your plan, badges and checklist are restored.' }));
+      },
+      openFile: (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        file.text().then((txt) => this.setState({ restoreText: txt.slice(txt.indexOf('GWP1-') >= 0 ? txt.indexOf('GWP1-') : 0).trim() }));
+      },
       printList: () => { try { window.print(); } catch (e) { /* printing not allowed here */ } },
       goLearn: () => this.setState({ area: 'learn', deckLevel: this.state.level, deckTopic: 'all' }),
       scen: { q: scenRaw.q }, scenOpts, scenAnswered: answered, scenFeedback, scenNum: s.scenIdx + 1, scenTotal: SC.length, scenScore: s.scenScore,
