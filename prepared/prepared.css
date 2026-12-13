@@ -1,0 +1,11 @@
+/* Glad We Prepared: page basics. Most styling is inline in index.html. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #F7F8FA; -webkit-font-smoothing: antialiased; }
+a { color: #1458B8; }
+a:hover { color: #0D3F86; }
+button { font-family: inherit; cursor: pointer; }
+textarea { font-family: inherit; }
+:focus-visible { outline: 3px solid #2F6FDF; outline-offset: 3px; }
+@media (max-width: 600px) {
+  h1 { font-size: 40px !important; }
+}

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Draft section: hidden from search engines and not linked from the main site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Glad We Prepared · Prepared, not scared.</title>
+  <meta name="description" content="Get prepared one fun level at a time. Calm, rated advice for outages of banks, internet and food supply.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="prepared.css?v=1">
+</head>
+<body>
+  <div id="gwp-app"><noscript><p style="padding:24px;font-family:sans-serif">Glad We Prepared needs JavaScript turned on.</p></noscript></div>
+  <template id="gwp-template">
+<div style="font-family: Inter, system-ui, sans-serif; color: #1A1A1A; background: #F7F8FA; min-height: 100vh">
+
+<header style="background: #FFFFFF; color: #1A1A1A; border-bottom: 1px solid #ECEDEF">
+<div style="max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px"><span style="width: 30px; height: 30px; border-radius: 9px; background: #1A1A1A; color: #F2B33D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px">★</span><span style="display: flex; flex-direction: column; gap: 2px; line-height: 1.1"><span style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em">Glad We <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">Prepared</span></span><span style="font-size: 13px; font-weight: 600; color: #5F6368">Prepared, not scared.</span></span></div>
+<button onClick="{{ goFun }}" style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px solid #F2B33D; border-radius: 999px; padding: 5px 16px 5px 5px; color: #1A1A1A; min-height: 44px">
+<span style="width: 32px; height: 32px; border-radius: 50%; background: #F2B33D; color: #1A1A1A; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">{{ rankLetter }}</span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
+<span style="font-size: 13px; font-weight: 700">{{ xp }} XP · Rank: {{ rank }}</span>
+<span style="display: block; width: 140px; height: 6px; background: #ECEDEF; border-radius: 3px; overflow: hidden"><span style="display: block; height: 6px; width: {{ progressWidth }}; background: #F2B33D"></span></span>
+</span>
+</button>
+</div>
+</header>
+<div style="background: #FFFFFF; text-align: center; padding: 64px 24px 88px">
+<h1 style="font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 auto 20px; max-width: 900px; color: #1A1A1A">Someday you'll be <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">glad you prepared</span>.</h1>
+<p style="font-size: 21px; line-height: 1.5; margin: 0 auto 32px; max-width: 640px; color: #6B6B6B">Most emergencies are short, and people help each other far more often than they panic. Get prepared one fun level at a time.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+<button onClick="{{ goPrep }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #2F6FDF; color: #FFFFFF; font-size: 17px; font-weight: 600">Find my level</button>
+<button onClick="{{ goFun }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-size: 17px; font-weight: 600">Play the scenario game</button>
+</div>
+</div>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 0 24px 64px">
+
+<nav aria-label="Site areas" style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{ areas }}" as="ar" hint-placeholder-count="4">
+<button onClick="{{ ar.pick }}" aria-pressed="{{ ar.pressed }}" style="{{ ar.style }}">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 600">
+<span style="{{ ar.iconStyle }}">{{ ar.icon }}</span>{{ ar.name }}</span>
+<span style="display: block; font-size: 14px; line-height: 1.45; margin-top: 8px; font-weight: 600; color: #5F6368">{{ ar.blurb }}</span>
+</button>
+</sc-for>
+</nav>
+
+<sc-if value="{{ showPrep }}" hint-placeholder-val="{{ true }}">
+<section style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 460px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 24px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-weight: 600; font-size: 20px; margin-bottom: 14px">How it works</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
+<li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #2F6FDF; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 14px; line-height: 1.45"><strong>Pick your level.</strong> Start easy. No pressure.</span></li>
+<li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #2F6FDF; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 14px; line-height: 1.45"><strong>Do a quest.</strong> One small step at a time.</span></li>
+<li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #2F6FDF; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 14px; line-height: 1.45"><strong>Earn badges.</strong> Celebrate progress with your family.</span></li>
+</ol>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; background: #1A1A1A; color: #FFFFFF; border-radius: 20px; padding: 24px">
+<div style="font-weight: 600; font-size: 20px; margin-bottom: 10px">Our promises</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6">
+<li>No fear tactics, no countdowns.</li>
+<li>We never sell gear or food buckets.</li>
+<li>Every rating shows its reasons and sources.</li>
+</ul>
+</div>
+</section>
+
+<section style="margin-top: 32px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 2px 0 #E6E8EC">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Choose your level</h2>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Five levels, from simple to extreme. Each one is tied to the situation it protects against.</p>
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #5F6368; margin-bottom: 10px">
+<span>Easy mode</span>
+<span>Expert mode</span>
+</div>
+<div style="position: relative">
+<div style="position: absolute; left: 10%; right: 10%; top: 24px; height: 8px; background: #DDE6F2; border-radius: 4px"></div>
+<div style="position: absolute; left: 10%; top: 24px; height: 8px; width: {{ fillWidth }}; background: linear-gradient(90deg, #2F6FDF, #7B5CF0); border-radius: 4px"></div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ levels }}" as="lv" hint-placeholder-count="5">
+<button onClick="{{ lv.pick }}" aria-pressed="{{ lv.pressed }}" style="background: none; border: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #1A1A1A">
+<span style="{{ lv.dotStyle }}">{{ lv.n }}</span>
+<span style="{{ lv.labelStyle }}">{{ lv.name }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<div style="font-size: 13px; font-weight: 800; color: #7B5CF0; letter-spacing: 0.06em; text-transform: uppercase">Level {{ cur.n }}</div>
+<span style="{{ cur.flagStyle }}">{{ cur.flag }}</span>
+</div>
+<h2 style="font-weight: 600; font-size: 34px; margin: 8px 0 12px">{{ cur.name }}</h2>
+<p style="font-size: 17px; line-height: 1.55; margin: 0 0 20px"><strong>The scenario:</strong> {{ cur.scenario }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px">
+<sc-for list="{{ topics }}" as="tp" hint-placeholder-count="4">
+<button onClick="{{ tp.pick }}" aria-pressed="{{ tp.pressed }}" style="{{ tp.style }}">{{ tp.label }}</button>
+</sc-for>
+</div>
+<h3 style="font-size: 15px; margin: 0 0 10px; color: #5F6368">Your quest: {{ topicLabel }}</h3>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
+<sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
+<li>{{ a.text }}</li>
+</sc-for>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 24px; padding-top: 20px; border-top: 2px solid #EFF1F4; font-size: 14px; line-height: 1.5">
+<div style="flex: 1 1 200px"><div style="color: #5F6368; margin-bottom: 4px">Who recommends this</div><div style="font-weight: 700">{{ cur.backers }}</div></div>
+<div style="flex: 0 1 140px"><div style="color: #5F6368; margin-bottom: 4px">Relative cost</div><div style="font-weight: 700">{{ cur.cost }}</div></div>
+</div>
+</div>
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #E3F6EC; border-radius: 20px; padding: 24px">
+<div style="font-weight: 600; font-size: 20px; margin-bottom: 8px">Keep perspective</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">{{ cur.perspective }}</p>
+</div>
+<div style="background: #FFF3D6; border-radius: 20px; padding: 24px">
+<div style="font-weight: 600; font-size: 20px; margin-bottom: 8px">Make it fun</div>
+<p style="margin: 0 0 12px; font-size: 15px; line-height: 1.55">{{ cur.fun }}</p>
+<button onClick="{{ goFun }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">See challenges and badges</button>
+</div>
+</aside>
+</section>
+
+<section style="margin-top: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px">
+<div>
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Tip cards: Level {{ cur.n }}, {{ topicLabel }}</h2>
+<p style="margin: 0; color: #5F6368; font-size: 15px">Every tip is rated on its own. Collect the ones you will use for +10 XP each. <strong style="color: #2F6FDF">{{ questsLeft }}</strong></p>
+</div>
+<button onClick="{{ goLearn }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">See the full deck</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{ prepTips }}" as="t" hint-placeholder-count="2">
+<div style="position: relative; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 0 #D7DAE0; display: flex; flex-direction: column">
+<div style="{{ t.bandStyle }}">{{ t.topicLabel }}</div>
+<div style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
+<div style="font-size: 19px; font-weight: 800; text-align: center; line-height: 1.2">{{ t.title }}</div>
+<div style="height: 56px; display: flex; align-items: center; justify-content: center; color: {{ t.color }}">
+<sc-if value="{{ t.isMoney }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 9v.01M18 15v.01"></path></svg></sc-if>
+<sc-if value="{{ t.isComms }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v9"></path><circle cx="12" cy="10" r="2"></circle><path d="M8.5 6.5a5 5 0 0 0 0 7M15.5 6.5a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"></path></svg></sc-if>
+<sc-if value="{{ t.isFood }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"></path><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"></path></svg></sc-if>
+<sc-if value="{{ t.isFamily }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4 4 0 0 1 8 0"></path></svg></sc-if>
+</div>
+<span style="{{ t.flagStyle }}">{{ t.flag }}</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; flex-grow: 1; color: #1A1A1A">{{ t.text }}</p>
+<div style="font-size: 12px; color: #5F6368; padding-right: 48px">Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></div>
+<button onClick="{{ t.collect }}" aria-pressed="{{ t.pressed }}" style="{{ t.btnStyle }}">{{ t.btnLabel }}</button>
+</div>
+<span style="position: absolute; right: 12px; bottom: 66px; width: 42px; height: 42px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">LV{{ t.lvl }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin-top: 32px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 2px 0 #E6E8EC">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Check in with loved ones far away</h2>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px; line-height: 1.55; max-width: 720px">Text instead of calling when networks are busy. Every message covers three things: the facts, how you feel, and what you need. Edit the boxes to build yours.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<label for="f-facts" style="font-weight: 800; font-size: 14px">1. Facts <span style="font-weight: 600; color: #5F6368">who is OK, what is down, what you have</span></label>
+<textarea id="f-facts" rows="2" value="{{ facts }}" onChange="{{ setFacts }}" style="border: 2px solid #E6E8EC; border-radius: 12px; padding: 10px 12px; font-size: 15px; resize: vertical"></textarea>
+<label for="f-feel" style="font-weight: 800; font-size: 14px">2. Feelings <span style="font-weight: 600; color: #5F6368">one honest line</span></label>
+<textarea id="f-feel" rows="2" value="{{ feelings }}" onChange="{{ setFeelings }}" style="border: 2px solid #E6E8EC; border-radius: 12px; padding: 10px 12px; font-size: 15px; resize: vertical"></textarea>
+<label for="f-needs" style="font-weight: 800; font-size: 14px">3. Needs <span style="font-weight: 600; color: #5F6368">specific asks, and when you will next check in</span></label>
+<textarea id="f-needs" rows="2" value="{{ needs }}" onChange="{{ setNeeds }}" style="border: 2px solid #E6E8EC; border-radius: 12px; padding: 10px 12px; font-size: 15px; resize: vertical"></textarea>
+</div>
+<div style="flex: 1 1 300px; min-width: 0">
+<div style="font-weight: 800; font-size: 14px; margin-bottom: 10px">Your message</div>
+<div style="background: #1458B8; color: #FFFFFF; border-radius: 20px 20px 4px 20px; padding: 16px 18px; font-size: 15px; line-height: 1.5">{{ message }}</div>
+<div style="font-size: 13px; color: #5F6368; margin-top: 8px">{{ charCount }} characters</div>
+<div style="margin-top: 20px; font-size: 14px; line-height: 1.55; background: #F7F8FA; border-radius: 14px; padding: 16px">
+<strong>Before anything happens:</strong> pick one out-of-town contact everyone reports to, agree a daily check-in time, and give each relative a role: the relay, the keeper of document copies, the host if you need to leave.
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showLearn }}" hint-placeholder-val="{{ false }}">
+<section style="margin-top: 32px">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Quick explainers</h2>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Two-minute answers to the questions people worry about most.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 22px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-size: 13px; font-weight: 800; color: #1458B8">MONEY</div>
+<div style="font-weight: 800; font-size: 18px; margin: 6px 0 8px">Is my money safe if a bank fails?</div>
+<p style="font-size: 14px; line-height: 1.55; margin: 0 0 12px">FDIC insurance covers at least $250,000 per depositor, per ownership category, at each insured bank. No depositor has lost insured money since 1933. Keep some cash anyway, for access when cards are down.</p>
+<a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance" style="font-size: 14px; font-weight: 700">FDIC</a>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 22px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-size: 13px; font-weight: 800; color: #1458B8">COMMUNICATIONS</div>
+<div style="font-weight: 800; font-size: 18px; margin: 6px 0 8px">Why text instead of call?</div>
+<p style="font-size: 14px; line-height: 1.55; margin: 0 0 12px">In an emergency, networks jam. Texts are more likely to get through, keep lines free for 911, and save battery. Keep calls short and don't redial over and over.</p>
+<a href="https://www.fcc.gov/sites/default/files/communicating_during_an_emergency_english.pdf" style="font-size: 14px; font-weight: 700">FCC</a>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 22px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-size: 13px; font-weight: 800; color: #1458B8">FOOD AND WATER</div>
+<div style="font-weight: 800; font-size: 18px; margin: 6px 0 8px">How much water do I need?</div>
+<p style="font-size: 14px; line-height: 1.55; margin: 0 0 12px">At least 1 gallon per person per day, for 3 days, and 2 weeks if you can. More for hot climates, pregnancy, illness and pets. Replace stored water every 6 months.</p>
+<a href="https://cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html" style="font-size: 14px; font-weight: 700">CDC</a>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<div>
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">The tip deck</h2>
+<p style="margin: 0; color: #5F6368; font-size: 15px">Sample cards from 25 scored sources. Each tip gets its own rating. Filter, then collect.</p>
+</div>
+<div style="font-size: 22px; font-weight: 700; color: #C77A00">{{ collectedCount }} of {{ tipTotal }} collected</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 10px">
+<sc-for list="{{ lvlChips }}" as="ch" hint-placeholder-count="6">
+<button onClick="{{ ch.pick }}" aria-pressed="{{ ch.pressed }}" style="{{ ch.style }}">{{ ch.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px">
+<sc-for list="{{ topicChips }}" as="ch" hint-placeholder-count="5">
+<button onClick="{{ ch.pick }}" aria-pressed="{{ ch.pressed }}" style="{{ ch.style }}">{{ ch.label }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; font-size: 12px; font-weight: 800">
+<span style="background: #E3F6EC; color: #17633F; padding: 4px 10px; border-radius: 999px">Matches official guidance</span>
+<span style="background: #E4EEFB; color: #1F4E8C; padding: 4px 10px; border-radius: 999px">Goes further, reasonable</span>
+<span style="background: #FCEFD9; color: #7A420A; padding: 4px 10px; border-radius: 999px">Goes further, use caution</span>
+<span style="background: #FBE4E1; color: #8E271E; padding: 4px 10px; border-radius: 999px">Conflicts with evidence</span>
+</div>
+<div style="font-size: 14px; font-weight: 700; color: #5F6368; margin-bottom: 12px">Showing {{ deckCount }} cards</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
+<sc-for list="{{ deck }}" as="t" hint-placeholder-count="6">
+<div style="position: relative; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 0 #D7DAE0; display: flex; flex-direction: column">
+<div style="{{ t.bandStyle }}">{{ t.topicLabel }}</div>
+<div style="padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
+<div style="font-size: 19px; font-weight: 800; text-align: center; line-height: 1.2">{{ t.title }}</div>
+<div style="height: 56px; display: flex; align-items: center; justify-content: center; color: {{ t.color }}">
+<sc-if value="{{ t.isMoney }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle><path d="M6 9v.01M18 15v.01"></path></svg></sc-if>
+<sc-if value="{{ t.isComms }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v9"></path><circle cx="12" cy="10" r="2"></circle><path d="M8.5 6.5a5 5 0 0 0 0 7M15.5 6.5a5 5 0 0 1 0 7M5.5 3.5a9 9 0 0 0 0 13M18.5 3.5a9 9 0 0 1 0 13"></path></svg></sc-if>
+<sc-if value="{{ t.isFood }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"></path><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"></path></svg></sc-if>
+<sc-if value="{{ t.isFamily }}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2.5 20a5.5 5.5 0 0 1 11 0M13.5 20a4 4 0 0 1 8 0"></path></svg></sc-if>
+</div>
+<span style="{{ t.flagStyle }}">{{ t.flag }}</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; flex-grow: 1; color: #1A1A1A">{{ t.text }}</p>
+<div style="font-size: 12px; color: #5F6368; padding-right: 48px">Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></div>
+<button onClick="{{ t.collect }}" aria-pressed="{{ t.pressed }}" style="{{ t.btnStyle }}">{{ t.btnLabel }}</button>
+</div>
+<span style="position: absolute; right: 12px; bottom: 66px; width: 42px; height: 42px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">LV{{ t.lvl }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showFun }}" hint-placeholder-val="{{ false }}">
+<section style="margin-top: 32px; background: #EEF3FE; border-top: 6px solid #2F6FDF; border-radius: 20px; padding: 24px 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">YOUR KIT ({{ collectedCount }})</div>
+<div style="font-size: 22px; font-weight: 800; color: #2F6FDF">{{ questsLeft }}</div>
+</div>
+<sc-if value="{{ kitEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 14px; border: 2px dashed #B9C6E4; border-radius: 14px; padding: 18px; color: #5F6368; font-style: italic">No cards in your kit yet. Collect tip cards in Prep or Learn.</div>
+</sc-if>
+<div style="margin-top: 14px; display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px">
+<sc-for list="{{ kit }}" as="k" hint-placeholder-count="3">
+<div style="position: relative; flex: none; width: 140px; height: 170px; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 0 #D7DAE0">
+<div style="{{ k.bandStyle }}">{{ k.topicLabel }}</div>
+<div style="padding: 10px 12px; font-size: 15px; font-weight: 800; text-align: center; line-height: 1.25">{{ k.title }}</div>
+<span style="position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">LV{{ k.lvl }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin-top: 32px; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 20px; padding: 28px; box-shadow: 0 3px 0 #E6E8EC">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<h2 style="font-weight: 700; font-size: 30px; margin: 0">Ask the <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">panel</span></h2>
+<span style="border: 2px solid #7B5CF0; color: #7B5CF0; border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em">PREVIEW</span>
+<span style="color: #5F6368; font-size: 16px">Describe what's happening. Pick up to five advisors. See how each would likely respond, and how we rate it.</span>
+</div>
+<label for="f-panel" style="display: block; margin-top: 20px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">YOUR SITUATION</label>
+<textarea id="f-panel" rows="2" value="{{ panelQ }}" onChange="{{ setPanelQ }}" style="margin-top: 8px; width: 100%; box-sizing: border-box; border: 2px solid #E6E8EC; border-radius: 12px; padding: 12px 14px; font-size: 16px; resize: vertical"></textarea>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 13px; color: #5F6368; font-weight: 700">Try:</span>
+<sc-for list="{{ panelSamples }}" as="p" hint-placeholder-count="3">
+<button onClick="{{ p.pick }}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 2px dashed #B9C6E4; background: #F7F9FD; color: #1F4E8C; font-size: 13px; font-weight: 700">{{ p.label }}</button>
+</sc-for>
+</div>
+<div style="margin-top: 22px; display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">ASKING</span>
+<span style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">{{ panelCount }} / 5</span>
+</div>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<sc-for list="{{ panelPicked }}" as="a" hint-placeholder-count="3">
+<button onClick="{{ a.toggle }}" aria-label="{{ a.removeLabel }}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 2px solid #D7DAE0; background: #FFFFFF; color: #1A1A1A; font-size: 15px; font-weight: 700">
+<span style="{{ a.avatarStyle }}">{{ a.initial }}</span>{{ a.name }}<span style="color: #8A8F98; font-size: 16px" aria-hidden="true">×</span>
+</button>
+</sc-for>
+<span style="flex: 1"></span>
+<span style="background: #FFF6E5; border: 2px solid #F2B33D; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 800; color: #7A420A">+10 XP per new situation · {{ panelSeenCount }} of 3 asked · all 3 earns the Second opinion badge</span>
+<button onClick="{{ askPanel }}" style="min-height: 50px; padding: 0 28px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 16px; box-shadow: 0 3px 0 #1F55B8">Ask them</button>
+</div>
+<div style="margin-top: 20px; background: #F7F9FD; border: 2px solid #E6E8EC; border-radius: 16px; padding: 18px 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 17px; font-weight: 800">Choose advisors</span>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">UP TO 5</span>
+</div>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ panelCats }}" as="c" hint-placeholder-count="5">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px">
+<sc-for list="{{ panelList }}" as="a" hint-placeholder-count="6">
+<button onClick="{{ a.toggle }}" aria-pressed="{{ a.pressed }}" style="{{ a.rowStyle }}">
+<span style="{{ a.avatarStyle }}">{{ a.initial }}</span>
+<span style="display: flex; flex-direction: column; text-align: left"><span style="font-size: 15px; font-weight: 800">{{ a.name }}</span><span style="font-size: 13px; color: #5F6368">{{ a.role }}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{ panelAsked }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 24px; font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">WHAT THEY'D LIKELY SAY · {{ panelTopic }}</div>
+<sc-if value="{{ panelNoneMatched }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 8px; font-size: 14px; color: #5F6368; font-style: italic">In this preview, answers come from the closest sample situation.</div>
+</sc-if>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px">
+<sc-for list="{{ panelAnswers }}" as="r" hint-placeholder-count="5">
+<div style="position: relative; display: flex; flex-direction: column; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 16px; overflow: hidden; box-shadow: 0 3px 0 #D7DAE0; padding-bottom: 56px">
+<div style="{{ r.bandStyle }}">{{ r.cat }}</div>
+<div style="padding: 14px 14px 0; display: flex; gap: 10px; align-items: center">
+<span style="{{ r.avatarStyle }}">{{ r.initial }}</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 800">{{ r.name }}</span><span style="font-size: 12px; color: #5F6368">{{ r.role }}</span></span>
+</div>
+<p style="margin: 12px 14px; font-size: 15px; line-height: 1.5">"{{ r.text }}"</p>
+<span style="{{ r.flagStyle }}">{{ r.flag }}</span>
+<sc-if value="{{ r.hasFact }}" hint-placeholder-val="{{ false }}"><div style="margin: 10px 14px 0; background: #FFF6E5; border-left: 4px solid #F2B33D; border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.45"><strong>The facts:</strong> {{ r.fact }}</div></sc-if>
+<span style="position: absolute; right: 12px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">LV{{ r.lvl }}</span>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 14px; font-size: 13px; color: #5F6368">Advisors are composite characters, not real people. Answers are editor-written samples for this preview.</div>
+</sc-if>
+</section>
+
+<section style="margin-top: 32px; background: #1A1A1A; color: #FFFFFF; border-radius: 20px; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0">What would you do?</h2>
+<span style="background: #F2B33D; color: #2F6FDF; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px">Scenario {{ scenNum }} of {{ scenTotal }} · Score {{ scenScore }}</span>
+</div>
+<p style="font-size: 18px; line-height: 1.5; margin: 16px 0 18px; max-width: 760px">{{ scen.q }}</p>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<sc-for list="{{ scenOpts }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.text }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ scenAnswered }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; max-width: 760px; background: #2C2C2C; border-radius: 14px; padding: 16px; font-size: 15px; line-height: 1.5">{{ scenFeedback }}</div>
+<button onClick="{{ nextScen }}" style="margin-top: 14px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">{{ nextLabel }}</button>
+</sc-if>
+</section>
+
+<section style="margin-top: 32px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div>
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Your badges</h2>
+<p style="margin: 0; color: #5F6368; font-size: 15px">Tap a badge to mark it earned. Each one is worth 100 XP.</p>
+</div>
+<div style="font-size: 24px; font-weight: 700; color: #C77A00">{{ earnedCount }} of {{ badgeTotal }} · {{ xp }} XP</div>
+</div>
+<div style="height: 14px; background: #EFF1F4; border-radius: 7px; margin: 16px 0 8px; overflow: hidden">
+<div style="height: 14px; width: {{ progressWidth }}; background: #F2B33D; border-radius: 7px"></div>
+</div>
+<div style="font-size: 13px; font-weight: 700; color: #5F6368; margin-bottom: 24px">Rank: {{ rank }}. {{ nextRank }}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+<sc-for list="{{ badges }}" as="b" hint-placeholder-count="8">
+<button onClick="{{ b.toggle }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">
+<span style="{{ b.medalStyle }}">{{ b.mark }}</span>
+<span style="font-weight: 800; font-size: 14px">{{ b.name }}</span>
+<span style="font-size: 12px; font-weight: 700; color: #5F6368">{{ b.state }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="margin-top: 32px">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Family challenges</h2>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Practice drills that feel like an adventure. Each one earns a badge.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{ challenges }}" as="c" hint-placeholder-count="3">
+<div style="background: #FFF3D6; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #7A420A"><span>{{ c.length }}</span><span>+100 XP</span></div>
+<div style="font-weight: 600; font-size: 22px">{{ c.name }}</div>
+<p style="font-size: 14px; line-height: 1.55; margin: 0; flex-grow: 1">{{ c.desc }}</p>
+<button onClick="{{ c.toggle }}" style="{{ c.btnStyle }}">{{ c.btnLabel }}</button>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin-top: 32px">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Hobbies that make you more prepared</h2>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Many preparedness skills are hobbies people already love.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Gardening</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: fresh food, a reason to meet neighbors</div></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Camp cooking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: cooking without power</div></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Ham radio</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: talking when networks fail, a friendly local club</div></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Camping and hiking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: shelter, water, navigation</div></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">First aid class</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: confidence to help anyone, anywhere</div></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Canning and baking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: a pantry you actually enjoy eating</div></div>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showGood }}" hint-placeholder-val="{{ false }}">
+<section style="margin-top: 32px">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 20px">Good news worth remembering</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-size: 28px; font-weight: 700; color: #6B3FA0">You woke up today</div>
+<p style="font-size: 14px; line-height: 1.5; margin: 8px 0">About 172,000 people worldwide do not each day. Preparing is a way of caring for the days ahead.</p>
+<a href="https://ourworldindata.org/births-and-deaths" style="font-size: 13px; font-weight: 700">Our World in Data</a>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-size: 28px; font-weight: 700; color: #6B3FA0">144 studies</div>
+<p style="font-size: 14px; line-height: 1.5; margin: 8px 0">reviewed in the 1950s found people in disasters pull together rather than panic.</p>
+<a href="https://www.scientificamerican.com/article/crowd-control/" style="font-size: 13px; font-weight: 700">Scientific American</a>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-size: 28px; font-weight: 700; color: #6B3FA0">1843, 1910, 2000</div>
+<p style="font-size: 14px; line-height: 1.5; margin: 8px 0">The Millerites, Halley's comet, Y2K: famous predicted doomsdays that came and went.</p>
+<a href="https://www.livescience.com/16606-failed-doomsday-predictions-apocalypse.html" style="font-size: 13px; font-weight: 700">Live Science</a>
+</div>
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-size: 28px; font-weight: 700; color: #6B3FA0">Since 1933</div>
+<p style="font-size: 14px; line-height: 1.5; margin: 8px 0">No depositor has lost a penny of FDIC-insured money.</p>
+<a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance" style="font-size: 13px; font-weight: 700">FDIC</a>
+</div>
+</div>
+</section>
+
+<section style="margin-top: 40px">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Stories of people helping people</h2>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Real moments when ordinary people became the first responders.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
+<div style="background: #F1EBFA; border-radius: 20px; padding: 22px">
+<div style="font-weight: 800; font-size: 18px; margin-bottom: 8px">London, 2005</div>
+<p style="font-size: 14px; line-height: 1.55; margin: 0 0 10px">After the transit bombings, researchers found survivors formed a shared bond and helped strangers, which they called "collective resilience."</p>
+<a href="https://www.scientificamerican.com/article/crowd-control/" style="font-size: 13px; font-weight: 700">Scientific American</a>
+</div>
+<div style="background: #F1EBFA; border-radius: 20px; padding: 22px">
+<div style="font-weight: 800; font-size: 18px; margin-bottom: 8px">New Orleans, 2005</div>
+<p style="font-size: 14px; line-height: 1.55; margin: 0 0 10px">Researchers studying Hurricane Katrina called widespread looting reports "disaster myths" and documented people organizing to survive together.</p>
+<a href="https://www.scientificamerican.com/article/crowd-control/" style="font-size: 13px; font-weight: 700">Scientific American</a>
+</div>
+<div style="background: #FFFFFF; border: 2px dashed #D7DAE0; border-radius: 20px; padding: 22px">
+<div style="font-weight: 800; font-size: 18px; margin-bottom: 8px">Your story here</div>
+<p style="font-size: 14px; line-height: 1.55; margin: 0">[Reader story submissions: a neighbor who checked on you, a blackout that turned into a great night, a skill that came in handy.]</p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<footer style="margin-top: 48px; font-size: 13px; color: #5F6368; line-height: 1.5">Prototype for discussion. Ratings and wording are samples, not final editorial judgments.</footer>
+</main>
+</div>
+
+  </template>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

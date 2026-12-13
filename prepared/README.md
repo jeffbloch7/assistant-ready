@@ -1,0 +1,9 @@
+# Glad We Prepared (draft)
+
+A hidden, self-contained section of assistantready.com at `/prepared/`.
+
+- Not linked from any AssistantReady page, and `noindex, nofollow` keeps it out of search results.
+- Everything it needs is in this folder (`index.html`, `app.js`, `prepared.css`, `icon.svg`), with relative links only.
+- To move it to its own domain (e.g. gladweprepared.com): copy this folder's files to the root of the new site, remove the `robots` noindex line when ready to launch, and delete the folder here.
+- Visitor progress (XP, collected tips, badges) is saved in the visitor's own browser (localStorage). Nothing is sent anywhere.
+- Page markup is in `index.html` inside `<template id="gwp-template">`. The content and behavior (levels, tips, panel answers, scenarios) are in the `Component` class in `app.js`.
