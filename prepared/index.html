@@ -131,7 +131,7 @@
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px">
 <div>
 <h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Tip cards: Level {{ cur.n }}, {{ topicLabel }}</h2>
-<p style="margin: 0; color: #5F6368; font-size: 15px">Every tip is rated on its own. Collect the ones you will use for +10 XP each. <strong style="color: #2F6FDF">{{ questsLeft }}</strong></p>
+<p style="margin: 0; color: #5F6368; font-size: 15px">Every tip is rated on its own. Add the ones you will use to your plan for +10 XP each. <strong style="color: #2F6FDF">{{ questsLeft }}</strong></p>
 </div>
 <button onClick="{{ goLearn }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">See the full deck</button>
 </div>
@@ -239,9 +239,10 @@
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
 <div>
 <h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">The tip deck</h2>
-<p style="margin: 0; color: #5F6368; font-size: 15px">Sample cards from 25 scored sources. Each tip gets its own rating. Filter, then collect.</p>
+<p style="margin: 0; color: #5F6368; font-size: 15px">Sample cards from 25 scored sources. Each tip gets its own rating.</p>
+<p style="margin: 6px 0 0; color: #1A1A1A; font-size: 15px; font-weight: 600">Add tips to your plan to earn XP and track your next steps.</p>
 </div>
-<div style="font-size: 22px; font-weight: 700; color: #C77A00">{{ collectedCount }} of {{ tipTotal }} collected</div>
+<div style="font-size: 22px; font-weight: 700; color: #C77A00">{{ collectedCount }} of {{ tipTotal }} in my plan</div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 10px">
 <sc-for list="{{ lvlChips }}" as="ch" hint-placeholder-count="6">
@@ -287,11 +288,11 @@
 <sc-if value="{{ showFun }}" hint-placeholder-val="{{ false }}">
 <section style="margin-top: 32px; background: #EEF3FE; border-top: 6px solid #2F6FDF; border-radius: 20px; padding: 24px 28px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between">
-<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">YOUR KIT ({{ collectedCount }})</div>
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">MY PLAN ({{ collectedCount }})</div>
 <div style="font-size: 22px; font-weight: 800; color: #2F6FDF">{{ questsLeft }}</div>
 </div>
 <sc-if value="{{ kitEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="margin-top: 14px; border: 2px dashed #B9C6E4; border-radius: 14px; padding: 18px; color: #5F6368; font-style: italic">No cards in your kit yet. Collect tip cards in Prep or Learn.</div>
+<div style="margin-top: 14px; border: 2px dashed #B9C6E4; border-radius: 14px; padding: 18px; color: #5F6368; font-style: italic">Your plan is empty so far. Tap "Add to my plan" on any tip card in Prep or Learn.</div>
 </sc-if>
 <div style="margin-top: 14px; display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px">
 <sc-for list="{{ kit }}" as="k" hint-placeholder-count="3">
@@ -498,6 +499,6 @@
 </div>
 
   </template>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
