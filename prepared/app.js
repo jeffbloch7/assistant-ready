@@ -7,7 +7,7 @@
   'use strict';
 
   var STORE_KEY = 'gladweprepared.v1';
-  var SAVED_KEYS = ['level', 'topic', 'earned', 'collected', 'panelSeen', 'facts', 'feelings', 'needs'];
+  var SAVED_KEYS = ['level', 'topic', 'earned', 'collected', 'panelSeen', 'facts', 'feelings', 'needs', 'checked'];
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   var ONE_HOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
 
@@ -87,7 +87,10 @@
       }
       if (attr.value.indexOf('{{') === -1) return;
       var val = fill(attr.value, scope);
-      if (name === 'value' && (tag === 'textarea' || tag === 'input')) {
+      if (name === 'checked' || name === 'disabled') {
+        el.removeAttribute(name);
+        el[name] = val === 'true';
+      } else if (name === 'value' && (tag === 'textarea' || tag === 'input')) {
         el.removeAttribute('value');
         el.value = val;
         el.__gwpValue = val;
@@ -250,6 +253,20 @@ class Component extends DCLogic {
     });
     const topicLabel = T.find((t) => t[0] === s.topic)[1];
     const actions = curRaw[s.topic].map((t) => ({ text: t }));
+    const checked = s.checked || {};
+    const checklist = T.map(([k, label]) => {
+      const items = curRaw[k].map((text, i) => {
+        const id = 'ck-' + curRaw.n + '-' + k + '-' + i;
+        const on = !!checked[id];
+        return { id, text, on: on ? 'true' : 'false',
+          textStyle: on ? 'text-decoration: line-through; color: #5F6368' : '',
+          toggle: () => { const c = Object.assign({}, this.state.checked); c[id] = !c[id]; this.setState({ checked: c }); } };
+      });
+      return { label, items, headStyle: 'margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:' + ({ money: '#17784A', comms: '#1458B8', food: '#B35C00', family: '#6B3FA0' })[k] };
+    });
+    const checkIds = checklist.reduce((all, g) => all.concat(g.items), []);
+    const checkDone = checkIds.filter((it) => it.on === 'true').length;
+    const checkNote = curRaw.n > 1 ? 'It builds on Level ' + (curRaw.n - 1) + ', so finish that one first.' : 'This is the starting point most experts agree on.';
 
     const E = [
       { level: 1, f: 'match', title: 'Build a Kit', who: 'FEMA, Ready.gov', url: 'https://www.ready.gov/kit', summary: 'The national baseline list: water, food, radio, light, first aid, and some cash for several days.' },
@@ -471,6 +488,8 @@ class Component extends DCLogic {
       askPanel: () => this.setState({ panelAsked: true, panelSeen: markSeen(this.state.panelQ) }),
       panelXp, panelSeenCount: Object.keys(s.panelSeen).length,
       prepTips, deck, kit, kitEmpty: kit.length === 0, questsLeft, deckCount: deck.length, lvlChips, topicChips, collectedCount, tipTotal: TIPS.length,
+      checklist, checkDone, checkTotal: checkIds.length, checkNote,
+      printList: () => { try { window.print(); } catch (e) { /* printing not allowed here */ } },
       goLearn: () => this.setState({ area: 'learn', deckLevel: this.state.level, deckTopic: 'all' }),
       scen: { q: scenRaw.q }, scenOpts, scenAnswered: answered, scenFeedback, scenNum: s.scenIdx + 1, scenTotal: SC.length, scenScore: s.scenScore,
       nextLabel: lastScen ? 'Play again' : 'Next scenario',

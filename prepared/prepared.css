@@ -1,4 +1,8 @@
 /* Glad We Prepared: page basics. Most styling is inline in index.html. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/inter-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap; src: url("fonts/inter-800.woff2") format("woff2"); }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: #F7F8FA; -webkit-font-smoothing: antialiased; }
 a { color: #1458B8; }
@@ -8,4 +12,15 @@ textarea { font-family: inherit; }
 :focus-visible { outline: 3px solid #2F6FDF; outline-offset: 3px; }
 @media (max-width: 600px) {
   h1 { font-size: 40px !important; }
+}
+.gwp-print-only { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; }
+  #gwp-app > div > header, #gwp-app > div > div, #gwp-app main > :not(.gwp-print) { display: none !important; }
+  #gwp-app > div, #gwp-app main { background: #fff !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .gwp-print { margin: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  .gwp-print-only { display: block; }
+  .gwp-noprint { display: none !important; }
+  .gwp-print h2 { font-size: 22px !important; }
 }
