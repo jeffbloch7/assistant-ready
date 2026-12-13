@@ -131,6 +131,15 @@
     }
   }
 
+  // Jump to a section after switching areas: smooth scroll (unless reduced motion), then move focus there.
+  window.gwpGo = function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    el.focus({ preventScroll: true });
+  };
+
   // Save codes: the visitor's saved progress as text they can copy or download.
   // Nothing is sent anywhere; the code itself carries the data.
   var CODE_PREFIX = 'GWP1-';
@@ -616,8 +625,9 @@ class Component extends DCLogic {
     const message = [s.facts, s.feelings, s.needs].filter((x) => x && x.trim()).join(' ');
     return {
       areas, showPrep: s.area === 'prep', showLearn: s.area === 'learn', showFun: s.area === 'fun', showGood: s.area === 'good',
-      goFun: () => this.setState({ area: 'fun' }),
-      goPrep: () => this.setState({ area: 'prep' }),
+      goPrep: () => { this.setState({ area: 'prep' }); window.gwpGo('gwp-levels'); },
+      goScenario: () => { this.setState({ area: 'fun' }); window.gwpGo('gwp-scenario'); },
+      goBadges: () => { this.setState({ area: 'fun' }); window.gwpGo('gwp-badges'); },
       levels, cur, topics, topicLabel, actions, experts,
       fillWidth: ((s.level - 1) * 20) + '%',
       badges, challenges, earnedCount, badgeTotal: B.length,
@@ -666,7 +676,7 @@ class Component extends DCLogic {
         file.text().then((txt) => this.setState({ restoreText: txt.slice(txt.indexOf('GWP1-') >= 0 ? txt.indexOf('GWP1-') : 0).trim() }));
       },
       printList: () => { try { window.print(); } catch (e) { /* printing not allowed here */ } },
-      goLearn: () => this.setState({ area: 'learn', deckLevel: this.state.level, deckTopic: 'all' }),
+      goLearn: () => { this.setState({ area: 'learn', deckLevel: this.state.level, deckTopic: 'all' }); window.gwpGo('gwp-deck'); },
       scen: { q: scenRaw.q }, scenOpts, scenAnswered: answered, scenFeedback, scenNum: s.scenIdx + 1, scenTotal: SC.length, scenScore: s.scenScore,
       nextLabel: lastScen ? 'Play again' : 'Next scenario',
       nextScen: () => this.setState(lastScen ? { scenIdx: 0, scenPick: null, scenScore: 0 } : { scenIdx: this.state.scenIdx + 1, scenPick: null })
