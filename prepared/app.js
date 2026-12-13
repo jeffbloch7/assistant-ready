@@ -7,7 +7,7 @@
   'use strict';
 
   var STORE_KEY = 'gladweprepared.v1';
-  var SAVED_KEYS = ['level', 'topic', 'earned', 'collected', 'panelSeen', 'facts', 'feelings', 'needs', 'checked'];
+  var SAVED_KEYS = ['level', 'topic', 'earned', 'collected', 'panelSeen', 'facts', 'feelings', 'needs', 'checked', 'showCost'];
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   var ONE_HOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
 
@@ -417,10 +417,58 @@ class Component extends DCLogic {
       m1c: 'Copies of key papers', c1b: 'A radio that needs no grid', c1c: 'One out-of-town contact', f1b: 'No-cook food', f1c: 'Bottled water is easy', y1c: 'A week of medicine', y1d: 'Skip the doomsday gear',
       m2b: 'Accounts on paper', m2c: 'A goal you can hit', c2b: 'Short calls, more texts', c2c: 'Write the family plan',
       c3b: 'Find a radio club', y3b: 'First aid and CPR', y3c: 'Kids on the team' };
+    const COST = {
+      m1a: 'Free (uses cash you already have)',
+      m1b: 'Free',
+      m1c: 'Free to $20 (copies, a folder or zip bag)',
+      c1:  '$20 to $50 (power bank)',
+      c1b: '$25 to $60 (crank or battery radio)',
+      c1c: 'Free',
+      f1:  '$50 to $100 (3 days of food and water)',
+      f1b: '$5 to $15 (manual can opener)',
+      f1c: '$15 to $30 (12 gallons of bottled water)',
+      y1a: 'Free class; optional tourniquet $30',
+      y1b: 'Free',
+      y1c: 'Usually just your normal copay, if your plan allows early refills',
+      y1d: 'Free to $100',
+      m2:  'Free (any amount you choose to save)',
+      m2b: 'Free',
+      m2c: 'Free',
+      c2:  '$30 to $80 (pair of two-way radios)',
+      c2b: 'Free',
+      c2c: 'Free',
+      f2a: '$10 to $25 extra per shopping trip',
+      f2b: '$5 to $15 extra per shopping trip',
+      f2c: '$30 to $60 (56 gallons for 4 people, 2 weeks)',
+      f2d: '$150 to $400 total for 2 weeks',
+      y2a: 'Free (CERT classes are free)',
+      y2b: 'Free to $10 a week',
+      y2c: 'Free',
+      m3a: 'Free (savings you set aside, not spent)',
+      m3b: 'Free (saves money over time)',
+      c3:  'About $50 ($35 FCC fee plus about $15 exam fee) plus a $30 to $60 handheld radio',
+      c3b: 'Free to $50 (club dues or class)',
+      f3a: '$600 to $1,500 for a family, bought gradually',
+      f3b: 'Free (habit, no added cost)',
+      f3c: '$100 to $1,000 (from a camp stove and lanterns up to a portable power station)',
+      y3:  'Free',
+      y3b: '$40 to $130 per person (classes vary by format and location)',
+      y3c: 'Free',
+      m4:  'Hundreds of dollars per coin; gold prices change daily',
+      c4:  'Free to $50 a year',
+      f4:  '$2,000 to $6,000 for a family, plus storage space',
+      y4:  'Free',
+      m5:  'Not recommended',
+      c5:  '$500 or more per household',
+      f5:  'Tens of thousands of dollars or more',
+      y5:  'Free'
+    };
     const tipView = (r) => {
       const [id, lvl, tk, f, text, src, url] = r;
       const on = !!s.collected[id];
-      return { lvl, text, src, url, title: TITLES[id], color: TOPIC[tk][1], isMoney: tk === 'money', isComms: tk === 'comms', isFood: tk === 'food', isFamily: tk === 'family', topicLabel: TOPIC[tk][0], flag: FLAGS[f][0], flagStyle: pill(f) + ';align-self:flex-start',
+      const cost = COST[id] || '';
+      const free = /^free/i.test(cost);
+      return { showCost: !!s.showCost && !!cost, cost, costStyle: 'margin-right:48px;font-size:13px;line-height:1.4;font-weight:700;padding:6px 10px;border-radius:10px;' + (free ? 'background:#E3F6EC;color:#17633F' : 'background:#F7F8FA;color:#3B4A6B'), lvl, text, src, url, title: TITLES[id], color: TOPIC[tk][1], isMoney: tk === 'money', isComms: tk === 'comms', isFood: tk === 'food', isFamily: tk === 'family', topicLabel: TOPIC[tk][0], flag: FLAGS[f][0], flagStyle: pill(f) + ';align-self:flex-start',
         bandStyle: 'padding:8px 10px;text-align:center;color:#FFFFFF;font-weight:800;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;background:' + TOPIC[tk][1],
         pressed: on ? 'true' : 'false', btnLabel: on ? 'In my plan · +10 XP' : 'Add to my plan',
         helpOpen: s.helpTip === id ? 'true' : 'false', showHelp: s.helpTip === id,
@@ -535,6 +583,9 @@ class Component extends DCLogic {
       askPanel: () => this.setState({ panelAsked: true, panelSeen: markSeen(this.state.panelQ) }),
       panelXp, panelSeenCount: Object.keys(s.panelSeen).length,
       prepTips, deck, kit, kitEmpty: kit.length === 0, questsLeft, deckCount: deck.length, lvlChips, topicChips, collectedCount, tipTotal: TIPS.length,
+      showCost: !!s.showCost, costPressed: s.showCost ? 'true' : 'false', costLabel: s.showCost ? 'Hide cost estimates' : 'Show cost estimates',
+      toggleCost: () => this.setState({ showCost: !this.state.showCost }),
+      costToggleStyle: 'min-height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:800;' + (s.showCost ? 'background:#1E8C57;color:#fff;border:2px solid #1E8C57' : 'background:#fff;color:#1E8C57;border:2px solid #BFE3CF'),
       checklist, checkDone, checkTotal: checkIds.length, checkNote,
       saveCode: s.saveCode || '', hasSaveCode: !!s.saveCode, saveMsg: s.saveMsg || '', restoreText: s.restoreText || '',
       makeCode: () => this.setState({ saveCode: window.gwpEncode(this.state), saveMsg: 'Here is your save code. Copy it or download it, and keep it somewhere safe.' }),

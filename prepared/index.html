@@ -135,6 +135,10 @@
 </div>
 <button onClick="{{ goLearn }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">See the full deck</button>
 </div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 16px">
+<button onClick="{{ toggleCost }}" aria-pressed="{{ costPressed }}" style="{{ costToggleStyle }}">{{ costLabel }}</button>
+<sc-if value="{{ showCost }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5F6368">Rough US estimates for a family of 4. Prices vary; many steps are free.</span></sc-if>
+</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
 <sc-for list="{{ prepTips }}" as="t" hint-placeholder-count="2">
 <div style="position: relative; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 0 #D7DAE0; display: flex; flex-direction: column">
@@ -149,6 +153,7 @@
 </div>
 <span style="{{ t.flagStyle }}">{{ t.flag }}</span>
 <p style="margin: 0; font-size: 14px; line-height: 1.45; flex-grow: 1; color: #1A1A1A">{{ t.text }}</p>
+<sc-if value="{{ t.showCost }}" hint-placeholder-val="{{ false }}"><div style="{{ t.costStyle }}">Cost: {{ t.cost }}</div></sc-if>
 <div style="font-size: 12px; color: #5F6368; padding-right: 48px">Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></div>
 <div style="display: flex; gap: 8px; align-items: center">
 <button onClick="{{ t.collect }}" aria-pressed="{{ t.pressed }}" style="{{ t.btnStyle }}">{{ t.btnLabel }}</button>
@@ -266,6 +271,10 @@
 <span style="background: #FCEFD9; color: #7A420A; padding: 4px 10px; border-radius: 999px">Goes further, use caution</span>
 <span style="background: #FBE4E1; color: #8E271E; padding: 4px 10px; border-radius: 999px">Conflicts with evidence</span>
 </div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px">
+<button onClick="{{ toggleCost }}" aria-pressed="{{ costPressed }}" style="{{ costToggleStyle }}">{{ costLabel }}</button>
+<sc-if value="{{ showCost }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5F6368">Rough US estimates for a family of 4. Prices vary; many steps are free.</span></sc-if>
+</div>
 <div style="font-size: 14px; font-weight: 700; color: #5F6368; margin-bottom: 12px">Showing {{ deckCount }} cards</div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px">
 <sc-for list="{{ deck }}" as="t" hint-placeholder-count="6">
@@ -281,6 +290,7 @@
 </div>
 <span style="{{ t.flagStyle }}">{{ t.flag }}</span>
 <p style="margin: 0; font-size: 14px; line-height: 1.45; flex-grow: 1; color: #1A1A1A">{{ t.text }}</p>
+<sc-if value="{{ t.showCost }}" hint-placeholder-val="{{ false }}"><div style="{{ t.costStyle }}">Cost: {{ t.cost }}</div></sc-if>
 <div style="font-size: 12px; color: #5F6368; padding-right: 48px">Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></div>
 <div style="display: flex; gap: 8px; align-items: center">
 <button onClick="{{ t.collect }}" aria-pressed="{{ t.pressed }}" style="{{ t.btnStyle }}">{{ t.btnLabel }}</button>
@@ -540,6 +550,6 @@
 </div>
 
   </template>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
