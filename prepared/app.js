@@ -224,7 +224,7 @@ class Component extends DCLogic {
         money: ['Keep small bills at home, since ATMs and cards may not work.', 'Know where copies of your ID and insurance are.'],
         comms: ['Battery or hand-crank radio.', 'Charged power bank for each phone.', 'Text instead of calling when networks are busy.'],
         food: ['3 days of food you can eat without cooking.', '1 gallon of water per person per day, for 3 days.', 'Flashlight and a first-aid kit.'],
-        family: ['Choose one out-of-town contact for everyone to report to.', "Print everyone's phone numbers."] },
+        family: ['Choose one out-of-town contact for everyone to report to.', "Print everyone's phone numbers.", 'Lock doors and windows, and keep entry lights on at night.'] },
       { n: 2, name: 'Two weeks steady', flagKey: 'match', cost: 'Low to medium',
         scenario: 'A regional disaster leaves banks, cards or the internet down for one to two weeks.',
         ai: ['Turn on automatic updates for phones and computers.', 'Use a password manager.', 'Make social media private.', 'Walk older relatives through scam warning signs.'],
@@ -234,7 +234,7 @@ class Component extends DCLogic {
         money: ['Cash for about two weeks of basics, in small bills.', 'Paper copy of account numbers and who to call for each bill.', "Fill in FEMA's Emergency Financial First Aid Kit."],
         comms: ['Walkie-talkies or GMRS radios for the household and neighbors.', 'Printed contact list and local map.'],
         food: ['Two weeks of water; replace stored water every 6 months.', 'Two weeks of shelf-stable food.', 'A 7-day supply of medicine.'],
-        family: ['Agree a daily check-in time.', 'Give each relative a role: relay, document keeper, host.', 'Save a Facts, Feelings, Needs message template.'] },
+        family: ['Agree a daily check-in time.', 'Give each relative a role: relay, document keeper, host.', 'Save a Facts, Feelings, Needs message template.', 'Get to know your neighbors and agree to watch out for each other.', 'Take photos of your valuables for a simple home inventory.'] },
       { n: 3, name: 'Three-month cushion', flagKey: 'reasonable', cost: 'Medium',
         scenario: 'A job loss, a price spike, or months of patchy store shelves.',
         ai: [],
@@ -384,6 +384,9 @@ class Component extends DCLogic {
       ['y1b', 1, 'family', 'match', 'When someone is upset, listen and comfort without pushing them to talk.', 'NCTSN Psychological First Aid', 'https://www.nctsn.org/resources/psychological-first-aid-pfa-field-operations-guide-2nd-edition'],
       ['y1c', 1, 'family', 'match', 'Keep at least a 7-day supply of any medicines your family takes.', 'American Red Cross', 'https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html'],
       ['y1d', 1, 'family', 'match', 'Start with a basic plan and kit, and skip the doomsday gear.', 'The Prepared', 'https://theprepared.com'],
+      ['yh1', 1, 'family', 'match', 'Lock every door and window, including sliding doors, and use a deadbolt on outside doors.', 'National Neighborhood Watch Institute', 'https://www.nnwi.org/wp-content/v5-home/handbooks/home-personal-security-handbook-read.html'],
+      ['yh2', 1, 'family', 'match', 'Keep entry lights on at night, or use timers, so your home always looks lived-in.', 'National Neighborhood Watch Institute', 'https://www.nnwi.org/wp-content/v5-home/handbooks/home-personal-security-handbook-read.html'],
+      ['yh3', 1, 'family', 'match', 'Skip the spare key under the mat, and wait until you are home to post trip photos.', 'Fairfax County, Virginia', 'https://www.fairfaxcounty.gov/news/8-ways-keep-burglars-away-your-home-summer'],
       ['m2', 2, 'money', 'match', 'Start small: set up automatic transfers into an emergency savings account.', 'CFPB', 'https://www.consumerfinance.gov/start-small-save-up/start-saving/an-essential-guide-to-building-an-emergency-fund/'],
       ['m2b', 2, 'money', 'match', 'Write account numbers and bank phone numbers on paper, in case apps and websites are down.', 'FEMA and Operation HOPE', 'https://www.ready.gov/financial-preparedness'],
       ['m2c', 2, 'money', 'match', 'Pick a small, specific savings goal, and celebrate when you reach it.', 'CFPB', 'https://www.consumerfinance.gov/start-small-save-up/start-saving/an-essential-guide-to-building-an-emergency-fund/'],
@@ -397,6 +400,9 @@ class Component extends DCLogic {
       ['y2a', 2, 'family', 'match', 'Take free CERT training so you can help your neighborhood until responders arrive.', 'FEMA CERT', 'https://www.fema.gov/cert'],
       ['y2b', 2, 'family', 'match', 'Do one small preparedness task each week for a year.', 'Be Ready Utah', 'https://beready.utah.gov'],
       ['y2c', 2, 'family', 'match', 'Prepare first for the events most likely where you live.', 'City Prepping', 'https://www.youtube.com/@CityPrepping'],
+      ['yh4', 2, 'family', 'match', "Know your neighbors and agree to watch each other's homes, or start a Neighborhood Watch.", 'National Neighborhood Watch Institute', 'https://www.nnwi.org/wp-content/v5-home/handbooks/home-personal-security-handbook-read.html'],
+      ['yh5', 2, 'family', 'match', 'Photograph your valuables and keep a simple home inventory with your key documents.', 'National Neighborhood Watch Institute', 'https://www.nnwi.org/wp-content/v5-home/handbooks/home-personal-security-handbook-read.html'],
+      ['yh6', 2, 'family', 'match', 'If you keep firearms, store them locked and unloaded, with ammunition locked separately.', 'Project ChildSafe (NSSF)', 'https://projectchildsafe.org/in-your-home/'],
       ['m3a', 3, 'money', 'reasonable', 'Keep 2 to 4 weeks of cash at home and split your money across two banks.', 'Michał Zalewski', 'https://lcamtuf.coredump.cx/prep/'],
       ['m3b', 3, 'money', 'reasonable', 'Pay off debt. It is everyday preparedness that helps in any crisis.', 'The Survival Podcast', 'https://www.thesurvivalpodcast.com'],
       ['c3', 3, 'comms', 'reasonable', 'Earn an entry ham radio license to talk without cell or internet networks.', 'ARRL', 'https://www.arrl.org'],
@@ -433,7 +439,8 @@ class Component extends DCLogic {
       m2b: 'Accounts on paper', m2c: 'A goal you can hit', c2b: 'Short calls, more texts', c2c: 'Write the family plan',
       c3b: 'Find a radio club', y3b: 'First aid and CPR', y3c: 'Kids on the team',
       a1a: 'Family code word', a1b: 'Hang up and call back', a1c: 'Red-flag payments', a1d: 'Two-step sign-in',
-      a2a: 'Automatic updates', a2b: 'One password per account', a2c: 'Share less publicly', a2d: 'Pause before you share', a2e: 'Look out for elders' };
+      a2a: 'Automatic updates', a2b: 'One password per account', a2c: 'Share less publicly', a2d: 'Pause before you share', a2e: 'Look out for elders',
+      yh1: 'Lock up', yh2: 'Lights on', yh3: 'No key under the mat', yh4: 'Neighbors watching out', yh5: 'Photo inventory', yh6: 'Firearms: store safely' };
     const COST = {
       m1a: 'Free (uses cash you already have)',
       m1b: 'Free',
@@ -481,7 +488,11 @@ class Component extends DCLogic {
       y5:  'Free',
       a1a: 'Free', a1b: 'Free', a1c: 'Free', a1d: 'Free', a2a: 'Free',
       a2b: 'Free to $40 a year (many good password managers have free versions)',
-      a2c: 'Free', a2d: 'Free', a2e: 'Free'
+      a2c: 'Free', a2d: 'Free', a2e: 'Free',
+      yh1: 'Free; a deadbolt is about $25 to $60 plus installation',
+      yh2: '$10 to $40 (light timer or motion light)',
+      yh3: 'Free', yh4: 'Free', yh5: 'Free',
+      yh6: 'Free cable locks are often available from local police; safes vary widely'
     };
     const tipView = (r) => {
       const [id, lvl, tk, f, text, src, url] = r;
