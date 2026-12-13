@@ -9,7 +9,7 @@
   <meta name="description" content="Small steps. Less worry. Calm, rated advice for outages of banks, internet and food supply.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="prepared.css?v=2">
+  <link rel="stylesheet" href="prepared.css?v=3">
 </head>
 <body>
   <div id="gwp-app"><noscript><p style="padding:24px;font-family:sans-serif">Glad We Prepared needs JavaScript turned on.</p></noscript></div>
@@ -19,7 +19,7 @@
 <header style="background: #FFFFFF; color: #1A1A1A; border-bottom: 1px solid #ECEDEF">
 <div style="max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px"><span style="width: 30px; height: 30px; border-radius: 9px; background: #1A1A1A; color: #F2B33D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px">★</span><span style="display: flex; flex-direction: column; gap: 2px; line-height: 1.1"><span style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em">Glad We <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">Prepared</span></span><span style="font-size: 13px; font-weight: 600; color: #5F6368">Prepared, not scared.</span></span></div>
-<button onClick="{{ goFun }}" style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px solid #F2B33D; border-radius: 999px; padding: 5px 16px 5px 5px; color: #1A1A1A; min-height: 44px">
+<button onClick="{{ goBadges }}" style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px solid #F2B33D; border-radius: 999px; padding: 5px 16px 5px 5px; color: #1A1A1A; min-height: 44px">
 <span style="width: 32px; height: 32px; border-radius: 50%; background: #F2B33D; color: #1A1A1A; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">{{ rankLetter }}</span>
 <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
 <span style="font-size: 13px; font-weight: 700">{{ xp }} XP · Rank: {{ rank }}</span>
@@ -33,7 +33,7 @@
 <p style="font-size: 21px; line-height: 1.5; margin: 0 auto 32px; max-width: 640px; color: #6B6B6B">Most emergencies are short, and people help each other far more often than they panic. Small steps. Less worry.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
 <button onClick="{{ goPrep }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #2F6FDF; color: #FFFFFF; font-size: 17px; font-weight: 600">Find my level</button>
-<button onClick="{{ goFun }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-size: 17px; font-weight: 600">Play the scenario game</button>
+<button onClick="{{ goScenario }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-size: 17px; font-weight: 600">Play the scenario game</button>
 <a href="#offline" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #F2B33D; background: #FFF6E5; color: #1A1A1A; font-size: 17px; font-weight: 600; text-decoration: none">Take it offline</a>
 </div>
 </div>
@@ -92,7 +92,7 @@
 </section>
 
 <section style="margin-top: 32px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 2px 0 #E6E8EC">
-<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Choose your level</h2>
+<h2 id="gwp-levels" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Choose your level</h2>
 <p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Five levels, from simple to extreme. Each one is tied to the situation it protects against.</p>
 <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #5F6368; margin-bottom: 10px">
 <span>Easy mode</span>
@@ -145,7 +145,7 @@
 <div style="background: #FFF3D6; border-radius: 20px; padding: 24px">
 <div style="font-weight: 600; font-size: 20px; margin-bottom: 8px">Make it fun</div>
 <p style="margin: 0 0 12px; font-size: 15px; line-height: 1.55">{{ cur.fun }}</p>
-<button onClick="{{ goFun }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">See challenges and badges</button>
+<button onClick="{{ goBadges }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">See challenges and badges</button>
 </div>
 </aside>
 </section>
@@ -273,7 +273,7 @@
 <section style="margin-top: 40px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
 <div>
-<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">The tip deck</h2>
+<h2 id="gwp-deck" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 4px">The tip deck</h2>
 <p style="margin: 0; color: #5F6368; font-size: 15px">Sample cards from 25 scored sources. Each tip gets its own rating.</p>
 <p style="margin: 6px 0 0; color: #1A1A1A; font-size: 15px; font-weight: 600">Add tips to your plan to earn XP and track your next steps.</p>
 </div>
@@ -454,7 +454,7 @@
 
 <section style="margin-top: 32px; background: #1A1A1A; color: #FFFFFF; border-radius: 20px; padding: 28px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
-<h2 style="font-weight: 600; font-size: 28px; margin: 0">What would you do?</h2>
+<h2 id="gwp-scenario" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0">What would you do?</h2>
 <span style="background: #F2B33D; color: #2F6FDF; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px">Scenario {{ scenNum }} of {{ scenTotal }} · Score {{ scenScore }}</span>
 </div>
 <p style="font-size: 18px; line-height: 1.5; margin: 16px 0 18px; max-width: 760px">{{ scen.q }}</p>
@@ -472,7 +472,7 @@
 <section style="margin-top: 32px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 2px 0 #E6E8EC">
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
 <div>
-<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Your badges</h2>
+<h2 id="gwp-badges" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Your badges</h2>
 <p style="margin: 0; color: #5F6368; font-size: 15px">Tap a badge to mark it earned. Each one is worth 100 XP.</p>
 </div>
 <div style="font-size: 24px; font-weight: 700; color: #C77A00">{{ earnedCount }} of {{ badgeTotal }} · {{ xp }} XP</div>
@@ -575,6 +575,6 @@
 </div>
 
   </template>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
