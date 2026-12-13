@@ -395,7 +395,9 @@ class Component extends DCLogic {
       return { lvl, text, src, url, title: TITLES[id], color: TOPIC[tk][1], isMoney: tk === 'money', isComms: tk === 'comms', isFood: tk === 'food', isFamily: tk === 'family', topicLabel: TOPIC[tk][0], flag: FLAGS[f][0], flagStyle: pill(f) + ';align-self:flex-start',
         bandStyle: 'padding:8px 10px;text-align:center;color:#FFFFFF;font-weight:800;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;background:' + TOPIC[tk][1],
         pressed: on ? 'true' : 'false', btnLabel: on ? 'In my plan · +10 XP' : 'Add to my plan',
-        btnStyle: 'min-height:44px;border-radius:999px;font-weight:800;font-size:14px;border:none;' + (on ? 'background:#2BB673;color:#fff;box-shadow:0 3px 0 #1E8C57' : 'background:#2F6FDF;color:#fff;box-shadow:0 3px 0 #1F55B8'),
+        helpOpen: s.helpTip === id ? 'true' : 'false', showHelp: s.helpTip === id,
+        toggleHelp: () => this.setState({ helpTip: this.state.helpTip === id ? null : id }),
+        btnStyle: 'flex:1;min-height:44px;border-radius:999px;font-weight:800;font-size:14px;border:none;' + (on ? 'background:#2BB673;color:#fff;box-shadow:0 3px 0 #1E8C57' : 'background:#2F6FDF;color:#fff;box-shadow:0 3px 0 #1F55B8'),
         collect: () => { const c = Object.assign({}, this.state.collected); c[id] = !c[id]; this.setState({ collected: c }); } };
     };
     const prepTips = TIPS.filter((r) => r[1] === s.level && r[2] === s.topic).map(tipView);

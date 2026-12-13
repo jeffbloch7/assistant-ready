@@ -150,7 +150,13 @@
 <span style="{{ t.flagStyle }}">{{ t.flag }}</span>
 <p style="margin: 0; font-size: 14px; line-height: 1.45; flex-grow: 1; color: #1A1A1A">{{ t.text }}</p>
 <div style="font-size: 12px; color: #5F6368; padding-right: 48px">Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></div>
+<div style="display: flex; gap: 8px; align-items: center">
 <button onClick="{{ t.collect }}" aria-pressed="{{ t.pressed }}" style="{{ t.btnStyle }}">{{ t.btnLabel }}</button>
+<button onClick="{{ t.toggleHelp }}" aria-expanded="{{ t.helpOpen }}" aria-label="What does Add to my plan do?" title="What does Add to my plan do?" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #D7DAE0; background: #FFFFFF; color: #2F6FDF; font-size: 18px; font-weight: 800">?</button>
+</div>
+<sc-if value="{{ t.showHelp }}" hint-placeholder-val="{{ false }}">
+<div role="note" style="position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 2; background: #1A1A1A; color: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,0.18)">Saves this tip to <strong>My plan</strong> in the Fun area, so you can come back and act on it. Earns +10 XP. Tap again to remove it. Saved only on this device.</div>
+</sc-if>
 </div>
 <span style="position: absolute; right: 12px; bottom: 66px; width: 42px; height: 42px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">LV{{ t.lvl }}</span>
 </div>
@@ -276,7 +282,13 @@
 <span style="{{ t.flagStyle }}">{{ t.flag }}</span>
 <p style="margin: 0; font-size: 14px; line-height: 1.45; flex-grow: 1; color: #1A1A1A">{{ t.text }}</p>
 <div style="font-size: 12px; color: #5F6368; padding-right: 48px">Source: <a href="{{ t.url }}" style="font-weight: 700">{{ t.src }}</a></div>
+<div style="display: flex; gap: 8px; align-items: center">
 <button onClick="{{ t.collect }}" aria-pressed="{{ t.pressed }}" style="{{ t.btnStyle }}">{{ t.btnLabel }}</button>
+<button onClick="{{ t.toggleHelp }}" aria-expanded="{{ t.helpOpen }}" aria-label="What does Add to my plan do?" title="What does Add to my plan do?" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #D7DAE0; background: #FFFFFF; color: #2F6FDF; font-size: 18px; font-weight: 800">?</button>
+</div>
+<sc-if value="{{ t.showHelp }}" hint-placeholder-val="{{ false }}">
+<div role="note" style="position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 2; background: #1A1A1A; color: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,0.18)">Saves this tip to <strong>My plan</strong> in the Fun area, so you can come back and act on it. Earns +10 XP. Tap again to remove it. Saved only on this device.</div>
+</sc-if>
 </div>
 <span style="position: absolute; right: 12px; bottom: 66px; width: 42px; height: 42px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">LV{{ t.lvl }}</span>
 </div>
@@ -499,6 +511,6 @@
 </div>
 
   </template>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
