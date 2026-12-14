@@ -196,9 +196,23 @@ const HISTORY = {
   maria: { yr: '2017 to 2018', h: 'Nearly 11 months to restore power', t: 'After Hurricane Maria, it took almost a year, tens of thousands of new poles and about $3 billion to bring power back to every customer in Puerto Rico.', src: 'NPR (via NHPR)', url: 'https://www.nhpr.org/2018-08-15/11-months-after-hurricane-maria-hit-puerto-rico-officials-say-all-power-is-restored' },
   covid: { yr: '2020', h: 'Empty shelves, but enough food', t: 'Flour, yeast and ground beef ran short in spring 2020, yet experts said there was no overall shortage of food. Supply chains built for restaurants had to switch to home-size packages, and stocking up led to more stocking up.', src: 'Philadelphia Inquirer', url: 'https://www.inquirer.com/health/coronavirus/coronavirus-covid-19-supermarkets-why-grocery-stores-shelves-empty-20200414.html' },
   texas: { yr: '2021', h: 'A Texas freeze, millions without heat', t: 'A February winter storm left more than 4.5 million Texas homes without power, many for days. It was blamed for at least 246 deaths.', src: 'CBS News Texas', url: 'https://www.cbsnews.com/texas/news/north-texas-winter-storms-2021-freeze-history-2026' },
+  jackson: { yr: '2022', h: 'A city without clean water', t: 'In Jackson, Mississippi, flooding on the Pearl River disrupted the main water treatment plant, leaving more than 150,000 people without clean water. The city was already under a boil-water notice.', src: 'NPR', url: 'https://www.npr.org/2022/08/31/1120166328/jackson-mississippi-water-crisis' },
+  joplin: { yr: '2011', h: 'An EF-5 tornado in Joplin', t: 'On May 22, 2011, a tornado with winds over 200 mph struck Joplin, Missouri, killing 158 people and injuring more than 1,000. Since then, the Weather Service has worked on better radar and new ways to alert the public.', src: 'National Weather Service', url: 'https://www.weather.gov/news/052212-joplin' },
+  northridge: { yr: '1994', h: 'The Northridge earthquake', t: 'A magnitude 6.7 earthquake near Los Angeles killed 33 people, injured more than 7,000 and left 20,000 people homeless. Damaged freeways disrupted travel for months.', src: 'U.S. Geological Survey', url: 'https://www.usgs.gov/centers/earthquake-science-center/science/m67-january-17-1994-northridge-california-earthquake' },
+  rita: { yr: '2005', h: 'More than 3 million people on the road', t: 'Before Hurricane Rita, more than 3 million people left south and southeast Texas. Trips averaged 18 to 24 hours in jams that stretched for hundreds of miles, and 73 people died before the storm even arrived.', src: 'Texas Tribune', url: 'https://apps.texastribune.org/road-from-rita/taking-on-traffic' },
+  irma: { yr: '2017', h: 'When the air conditioning failed', t: 'After Hurricane Irma, a nursing home in Hollywood, Florida lost its air conditioning, and eight residents died. Power for medical needs is worth planning for.', src: 'NPR', url: 'https://www.npr.org/sections/thetwo-way/2017/09/13/550695498/at-least-6-dead-at-florida-nursing-home-without-power-after-irma' },
+  harvey: { yr: '2017', h: 'Sixty inches of rain', t: 'Hurricane Harvey dropped 60.58 inches of rain in Nederland, Texas, the most from a tropical storm in U.S. history, and flooded more than 300,000 buildings in southeast Texas.', src: 'NPR, citing the National Hurricane Center', url: 'https://www.npr.org/sections/thetwo-way/2018/01/25/580689546/harvey-the-most-significant-tropical-cyclone-rainfall-event-in-u-s-history' },
   pipeline: { yr: '2021', h: 'A cyberattack drained gas stations', t: 'A ransomware attack shut down the Colonial Pipeline. By May 11, almost 30% of North Carolina gas stations were dry, and about 70% in its largest metro areas. Panic buying made it worse.', src: 'Washington Times, citing GasBuddy data', url: 'https://m.washingtontimes.com/news/2021/may/12/nearly-70-gas-stations-go-dry-across-north-carolin/' }
 };
-const HISTORY_ORDER = ['sugar', 'embargo', 'blackout', 'maria', 'covid', 'texas', 'pipeline'];
+const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'covid', 'texas', 'pipeline', 'jackson'];
+
+const SCAM_LINKS = [
+  { name: 'FTC: report fraud', url: 'https://reportfraud.ftc.gov/', what: 'Report a scam to the Federal Trade Commission and get next steps.' },
+  { name: 'FTC: consumer advice', url: 'https://consumer.ftc.gov/', what: 'Plain-language guides to the latest scams, including family emergency and impostor scams.' },
+  { name: 'FBI: Internet Crime Complaint Center (IC3)', url: 'https://www.ic3.gov/', what: 'Report online crime to the FBI, and read its public warnings about AI voice and video scams.' },
+  { name: 'AARP Fraud Watch Network', url: 'https://www.aarp.org/money/scams-fraud/fraud-watch-network/', what: 'Scam alerts and a fraud helpline, with a focus on older adults.' },
+  { name: 'Scam Detector website checker (optional)', url: 'https://www.scam-detector.com/validator/', what: 'A quick check: enter a website address to see a trust score from 1 to 100. Scores are automated and can be wrong, so treat it as one clue, not the final word.', note: true }
+];
 
 const QUOTES = [
   { text: 'People outside the field are often surprised and alarmed to learn that we do not understand how our own AI creations work.', who: 'Dario Amodei, CEO of Anthropic', where: '"The Urgency of Interpretability," April 2025', url: 'https://darioamodei.com/post/the-urgency-of-interpretability' },
@@ -296,7 +310,7 @@ const GUIDES = [
     ],
     warn: ['Boiling is the most reliable way to kill germs. Bleach doesn\'t kill every parasite.',
       'No home method removes fuel, chemicals or algae toxins. Find another source.'],
-    fact: null,
+    fact: 'jackson',
     sources: [['EPA: emergency disinfection of drinking water', 'https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water'], ['CDC: emergency water supply', 'https://www.cdc.gov/water-emergency/about/index.html']] },
 
   { id: 'heat', color: '#8E271E', time: '3 min read', sits: ['winter', 'power'],
@@ -321,6 +335,28 @@ const GUIDES = [
     fact: 'texas',
     sources: [['CDC: winter storm safety', 'https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html'], ['Ready.gov: winter weather', 'https://www.ready.gov/winter-weather']] },
 
+  { id: 'medical', color: '#B4235A', time: '3 min read', sits: ['power', 'winter', 'hurricane', 'tornado', 'quake'],
+    title: 'Plan for medical needs during an outage',
+    summary: 'Keep powered equipment running and medicines safe, or know when to move.',
+    now: ['Charge medical devices and their backup batteries fully as soon as a storm is forecast.',
+      'Keep insulin and other refrigerated medicines in a cooler with ice, without letting them freeze.',
+      'If someone depends on powered equipment and you have no backup power, move early to a place that has power. In an emergency, call 911.',
+      'Keep at least a 7-day supply of medicines on hand.'],
+    sections: [
+      { h: 'Plan ahead', items: ["Write down each device's model and serial numbers. Ask the maker, or check the manual, whether it can run on batteries or a generator.",
+        'Ask your doctor about a backup plan, and about manual options, such as a manual wheelchair instead of a power chair.',
+        'Ask your power company whether it keeps a list of customers who rely on medical equipment.',
+        'Keep a printed list of medicines, doses, doctors and your pharmacy with your kit.'] },
+      { h: 'During an outage', items: ['Charge small devices from a car or power bank. See the car charging guide.',
+        'Check on neighbors who use oxygen or other powered equipment.',
+        'Heat is dangerous for older adults when the air conditioning fails. If the home gets too hot, move to a cooler place, such as a cooling center or a friend\'s home.'] }
+    ],
+    warn: ['Never run a generator indoors to power medical equipment. Keep it outside, more than 20 feet from windows, doors and vents.',
+      'Oxygen makes fires burn hotter and faster. Keep it away from candles, stoves and heaters.',
+      'This guide is general information. Talk with your doctor about your own medical needs.'],
+    fact: 'irma',
+    sources: [['CDC: #PrepYourHealth for power outages', 'https://blogs.cdc.gov/publichealthmatters/?p=12870'], ['CDC: carbon monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'], ['American Red Cross: survival kit', 'https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html']] },
+
   { id: 'cook', color: '#6B3FA0', time: '3 min read', sits: ['power', 'winter', 'hurricane', 'quake', 'tornado'],
     title: 'Cook and eat when the power is out',
     summary: 'Safe ways to make meals without electricity, and what to eat first.',
@@ -339,6 +375,50 @@ const GUIDES = [
     fact: 'covid',
     sources: [['CDC: carbon monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'], ['FoodSafety.gov', 'https://www.foodsafety.gov/blog/three-ways-keep-food-safe-when-you-lose-power'], ['Ready.gov: build a kit', 'https://www.ready.gov/kit']] },
 
+  { id: 'flood', color: '#1F4E8C', time: '3 min read', sits: ['hurricane', 'power', 'winter'],
+    title: 'Deal with a flooded basement safely',
+    summary: 'Avoid shocks and gas leaks first, then pump out and dry out.',
+    now: ['Stay out of the water if the power might be on. Never touch switches or plugs while standing in water.',
+      'If you can reach the main breaker from a dry spot, turn the power off. If you would have to walk through water, call an electrician.',
+      "If you smell gas, leave right away and call the gas company from outside. Don't flip any switches.",
+      'Wear rubber boots, and use flashlights, not candles.'],
+    sections: [
+      { h: 'Getting the water out', items: ['Once the electricity is safe, remove water with a wet-dry shop vacuum, a transfer pump or a sump pump.',
+        'Run gas-powered pumps and generators outdoors only, more than 20 feet from doors, windows and vents.'] },
+      { h: 'Drying out', items: ['Dry everything as soon as possible. Open windows and doors if the weather allows, and run fans and dehumidifiers, with fans blowing air out a window or door.',
+        'If the house was closed up for several days, assume there is mold. Air it out for at least 30 minutes before staying inside.',
+        'Have an electrician check the wiring, and a professional check the heating and cooling system, before you turn them back on.',
+        'Throw away any food that touched flood water.'] },
+      { h: 'Be ready next time', items: ['Test your sump pump before storm season, and consider a battery backup for it.',
+        'Keep important papers off the basement floor, in waterproof containers.',
+        'Direct water away from your foundation, and keep crawl spaces drained.'] }
+    ],
+    warn: ['Flood water can carry sewage and chemicals. Wash your hands and anything it touched.',
+      'Never connect a generator to your home wiring without a transfer switch or approved interlock.'],
+    fact: 'harvey',
+    sources: [['CDC: reentering your flooded home', 'https://cdc.gov/floods/safety/reentering-your-flooded-home-safety.html']] },
+
+  { id: 'evacuate', color: '#17633F', time: '3 min read', sits: ['hurricane', 'quake'],
+    title: 'Evacuate quickly, with family and pets',
+    summary: 'What to grab, when to go, and how to stay safe on the road.',
+    now: ['Never ignore an order to evacuate.',
+      'Take only what you need: phone, chargers, medicines, ID, cash and your car emergency kit.',
+      'Bring your pets, and know ahead of time where you can stay with them.',
+      'Follow the routes officials give you. Turn around if a road is flooded: 12 inches of rushing water can carry away most cars.'],
+    sections: [
+      { h: 'Before you leave', items: ['If there is time, turn off the gas, electricity and water, and unplug appliances.',
+        'Text your out-of-town contact where you are going and when you expect to arrive.',
+        'During storm season, keep your gas tank at least half full so you can leave without waiting in line.'] },
+      { h: 'Pets', items: ['Pack food, water, medicine, a leash or carrier, and a recent photo of each pet.',
+        'Some shelters only accept service animals, so line up pet-friendly hotels, friends or family in advance.'] },
+      { h: 'On the road', items: ['Leave early if you can. Leaving before the rush is safer and faster.',
+        'Never drive through flood water. More than half of flood drownings happen when a vehicle is driven into dangerous flood water.',
+        'Six inches of fast-moving water can knock an adult off their feet.'] }
+    ],
+    warn: ['Turn around, don\'t drown. You can\'t tell how deep water is or whether the road underneath is gone.'],
+    fact: 'rita',
+    sources: [['CDC: be prepared to evacuate', 'https://cdc.gov/natural-disasters/psa-toolkit/be-prepared-in-case-you-need-to-evacuate.html'], ['National Weather Service: Turn Around Don\'t Drown', 'https://www.weather.gov/safety/flood-turn-around-dont-drown'], ['Ready.gov: evacuation', 'https://ready.gov/evacuation']] },
+
   { id: 'tornado', color: '#3B4A6B', time: '2 min read', sits: ['tornado'],
     title: 'Tornado warning: where to take shelter',
     summary: 'Where to go at home, in a mobile home, in a car or outdoors.',
@@ -355,7 +435,7 @@ const GUIDES = [
         'After the storm, stay clear of downed power lines and text loved ones instead of calling.'] }
     ],
     warn: ['Head injuries are a common cause of tornado deaths. Protect your head with whatever you have, even your arms.'],
-    fact: null,
+    fact: 'joplin',
     sources: [['CDC: stay safe during a tornado', 'https://cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html'], ['Ready.gov: tornadoes', 'https://ready.gov/tornado']] },
 
   { id: 'quake', color: '#7A420A', time: '2 min read', sits: ['quake'],
@@ -378,7 +458,7 @@ const GUIDES = [
         'Keep shoes and a flashlight by the bed.'] }
     ],
     warn: ['Tap water may be unsafe after a strong quake. Use stored water, or treat it. See the water guide.'],
-    fact: null,
+    fact: 'northridge',
     sources: [['Ready.gov: earthquakes', 'https://www.ready.gov/earthquakes']] }
 ];
 
@@ -835,6 +915,7 @@ class Component extends DCLogic {
     });
     const history = HISTORY_ORDER.map((k) => HISTORY[k]);
     const quotes = QUOTES;
+    const scamLinks = SCAM_LINKS.map((l) => Object.assign({ note: false }, l));
     return {
       areas, showHowto: s.area === 'howto', showPrep: s.area === 'prep', showLearn: s.area === 'learn', showGood: s.area === 'good',
       goPrep: () => { this.setState({ area: 'prep' }); window.gwpGo('gwp-levels'); },
@@ -842,7 +923,7 @@ class Component extends DCLogic {
       goAiTips: () => { this.setState({ area: 'learn', deckLevel: 'all', deckTopic: 'ai' }); window.gwpGo('gwp-deck'); },
       levels, cur, topics, topicLabel, actions, experts,
       fillWidth: ((s.level - 1) * 20) + '%',
-      shareSite, shareList, shareMsg, sitChips, guides, guideCount: guides.length, history, quotes,
+      shareSite, shareList, shareMsg, sitChips, guides, guideCount: guides.length, history, quotes, scamLinks,
       facts: s.facts, feelings: s.feelings, needs: s.needs,
       setFacts: (e) => this.setState({ facts: e.target.value }),
       setFeelings: (e) => this.setState({ feelings: e.target.value }),

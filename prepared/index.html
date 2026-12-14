@@ -60,6 +60,15 @@
 <section id="gwp-howto" style="margin-top: 32px">
 <h2 id="gwp-guides" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 6px">How-to guides</h2>
 <p style="margin: 0 0 16px; color: #5F6368; font-size: 15px; line-height: 1.55; max-width: 760px">Practical steps for power outages, winter storms, tornadoes, earthquakes and other everyday emergencies. Each guide starts with what to do right now, then the details. Every number comes from the linked source.</p>
+<div style="background: #1A1A1A; color: #FFFFFF; border-radius: 18px; padding: 18px 20px; margin-bottom: 18px">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #F2B33D; margin-bottom: 8px">POWER JUST WENT OUT? START HERE</div>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5">
+<li>Keep the fridge and freezer closed. <a href="#guide-freezer" style="color: #9CC2FF; font-weight: 700">Food safety guide</a></li>
+<li>Check on anyone who relies on medical equipment or medicine. <a href="#guide-medical" style="color: #9CC2FF; font-weight: 700">Medical needs guide</a></li>
+<li>Use flashlights, not candles, and never run a generator, grill or car indoors. <a href="#guide-generator" style="color: #9CC2FF; font-weight: 700">Generator guide</a></li>
+<li>Save phone battery and text your family instead of calling. <a href="#guide-car" style="color: #9CC2FF; font-weight: 700">Charging guide</a></li>
+</ol>
+</div>
 <div class="gwp-noprint" role="group" aria-label="Filter guides by situation" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px">
 <sc-for list="{{ sitChips }}" as="c" hint-placeholder-count="6">
 <button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.label }}</button>
@@ -79,6 +88,12 @@
 </button></h3>
 <sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 0 20px 22px; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{ g.hasFact }}" hint-placeholder-val="{{ false }}">
+<div style="background: #F1EBFA; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #6B3FA0; margin-bottom: 6px">THIS HAPPENED BEFORE · {{ g.fact.yr }}</div>
+<strong>{{ g.fact.h }}.</strong> {{ g.fact.t }} <a href="{{ g.fact.url }}" style="font-weight: 700">{{ g.fact.src }}</a>
+</div>
+</sc-if>
 <div style="background: #FFF6E5; border: 2px solid #F2B33D; border-radius: 14px; padding: 16px 18px">
 <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #7A420A; margin-bottom: 8px">DO THIS NOW</div>
 <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; font-weight: 600">
@@ -100,12 +115,6 @@
 <sc-for list="{{ g.warn }}" as="w" hint-placeholder-count="2"><li>{{ w.text }}</li></sc-for>
 </ul>
 </div>
-<sc-if value="{{ g.hasFact }}" hint-placeholder-val="{{ false }}">
-<div style="background: #F1EBFA; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5">
-<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #6B3FA0; margin-bottom: 6px">IT HAS HAPPENED BEFORE · {{ g.fact.yr }}</div>
-<strong>{{ g.fact.h }}.</strong> {{ g.fact.t }} <a href="{{ g.fact.url }}" style="font-weight: 700">{{ g.fact.src }}</a>
-</div>
-</sc-if>
 <div style="font-size: 13px; color: #5F6368; line-height: 1.6">Sources: <sc-for list="{{ g.sources }}" as="src" hint-placeholder-count="2"><a href="{{ src.url }}" style="font-weight: 700; margin-right: 12px">{{ src.name }}</a></sc-for></div>
 <div class="gwp-noprint" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start">
 <div class="gwp-noprint" style="position: relative">
@@ -413,6 +422,15 @@
 </figure>
 </sc-for>
 </div>
+<div style="margin-top: 24px">
+<h3 style="font-size: 20px; margin: 0 0 6px">Check it, report it</h3>
+<p style="margin: 0 0 12px; color: #5F6368; font-size: 15px; line-height: 1.55">Got a suspicious call, text or website? These are the places to check and report.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px">
+<sc-for list="{{ scamLinks }}" as="l" hint-placeholder-count="4">
+<li style="background: #F7F9FD; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.5"><a href="{{ l.url }}" style="font-weight: 800">{{ l.name }}</a><br>{{ l.what }}</li>
+</sc-for>
+</ul>
+</div>
 <button onClick="{{ goAiTips }}" style="margin-top: 18px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0F7C8C; background: #FFFFFF; color: #0F7C8C; font-weight: 800; font-size: 14px">See the AI-era safety tips</button>
 </section>
 
@@ -651,6 +669,6 @@
 </div>
 
   </template>
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>
