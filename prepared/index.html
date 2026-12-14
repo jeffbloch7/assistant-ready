@@ -9,7 +9,7 @@
   <meta name="description" content="Small steps. Less worry. Calm, rated advice for outages of banks, internet and food supply.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="prepared.css?v=3">
+  <link rel="stylesheet" href="prepared.css?v=4">
 </head>
 <body>
   <div id="gwp-app"><noscript><p style="padding:24px;font-family:sans-serif">Glad We Prepared needs JavaScript turned on.</p></noscript></div>
@@ -19,21 +19,26 @@
 <header style="background: #FFFFFF; color: #1A1A1A; border-bottom: 1px solid #ECEDEF">
 <div style="max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px"><span style="width: 30px; height: 30px; border-radius: 9px; background: #1A1A1A; color: #F2B33D; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px">★</span><span style="display: flex; flex-direction: column; gap: 2px; line-height: 1.1"><span style="font-size: 20px; font-weight: 800; letter-spacing: -0.01em">Glad We <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">Prepared</span></span><span style="font-size: 13px; font-weight: 600; color: #5F6368">Prepared, not scared.</span></span></div>
-<button onClick="{{ goBadges }}" style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 2px solid #F2B33D; border-radius: 999px; padding: 5px 16px 5px 5px; color: #1A1A1A; min-height: 44px">
-<span style="width: 32px; height: 32px; border-radius: 50%; background: #F2B33D; color: #1A1A1A; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">{{ rankLetter }}</span>
-<span style="display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
-<span style="font-size: 13px; font-weight: 700">{{ xp }} XP · Rank: {{ rank }}</span>
-<span style="display: block; width: 140px; height: 6px; background: #ECEDEF; border-radius: 3px; overflow: hidden"><span style="display: block; height: 6px; width: {{ progressWidth }}; background: #F2B33D"></span></span>
-</span>
-</button>
+<div class="gwp-noprint" style="position: relative">
+<button onClick="{{ shareSite.toggle }}" aria-expanded="{{ shareSite.expanded }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #1F55B8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>{{ shareSite.label }}</button>
+<sc-if value="{{ shareSite.open }}" hint-placeholder-val="{{ false }}">
+<div class="gwp-pop" role="group" aria-label="{{ shareSite.groupLabel }}" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #F7F9FD; border: 2px solid #DCE6F7; border-radius: 14px; padding: 12px; color: #1A1A1A; position: absolute; right: 0; top: 100%; z-index: 5; width: min(320px, calc(100vw - 48px)); box-shadow: 0 8px 24px rgba(0,0,0,0.12)">
+<a href="{{ shareSite.sms }}" style="{{ shareSite.pill }}">Text message</a>
+<a href="{{ shareSite.mail }}" style="{{ shareSite.pill }}">Email</a>
+<button onClick="{{ shareSite.copy }}" style="{{ shareSite.pill }}">{{ shareSite.copyLabel }}</button>
+<sc-if value="{{ shareSite.hasNative }}" hint-placeholder-val="{{ false }}"><button onClick="{{ shareSite.native }}" style="{{ shareSite.pill }}">More apps</button></sc-if>
+<span role="status" aria-live="polite" style="flex-basis: 100%; font-size: 13px; font-weight: 700; color: #17633F; word-break: break-all">{{ shareSite.msg }}</span>
+</div>
+</sc-if>
+</div>
 </div>
 </header>
 <div style="background: #FFFFFF; text-align: center; padding: 64px 24px 88px">
 <h1 style="font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 auto 20px; max-width: 900px; color: #1A1A1A">Someday you'll be <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">glad you prepared</span>.</h1>
-<p style="font-size: 21px; line-height: 1.5; margin: 0 auto 32px; max-width: 640px; color: #6B6B6B">Most emergencies are short, and people help each other far more often than they panic. Small steps. Less worry.</p>
+<p style="font-size: 21px; line-height: 1.5; margin: 0 auto 32px; max-width: 680px; color: #6B6B6B">Practical, step-by-step help for power outages, winter storms, tornadoes, earthquakes and empty shelves. Small steps. Less worry.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
-<button onClick="{{ goPrep }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #2F6FDF; color: #FFFFFF; font-size: 17px; font-weight: 600">Find my level</button>
-<button onClick="{{ goScenario }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-size: 17px; font-weight: 600">Scenario game</button>
+<button onClick="{{ goHowto }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #2F6FDF; color: #FFFFFF; font-size: 17px; font-weight: 600">How-to guides</button>
+<button onClick="{{ goPrep }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-size: 17px; font-weight: 600">Find my level</button>
 <a href="#offline" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #F2B33D; background: #FFF6E5; color: #1A1A1A; font-size: 17px; font-weight: 600; text-decoration: none">Go Offline: just in case</a>
 </div>
 </div>
@@ -51,14 +56,90 @@
 </sc-for>
 </nav>
 
-<sc-if value="{{ showPrep }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ showHowto }}" hint-placeholder-val="{{ true }}">
+<section id="gwp-howto" style="margin-top: 32px">
+<h2 id="gwp-guides" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 6px">How-to guides</h2>
+<p style="margin: 0 0 16px; color: #5F6368; font-size: 15px; line-height: 1.55; max-width: 760px">Practical steps for power outages, winter storms, tornadoes, earthquakes and other everyday emergencies. Each guide starts with what to do right now, then the details. Every number comes from the linked source.</p>
+<div class="gwp-noprint" role="group" aria-label="Filter guides by situation" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px">
+<sc-for list="{{ sitChips }}" as="c" hint-placeholder-count="6">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+<p class="gwp-noprint" style="margin: 0 0 16px; font-size: 13px; font-weight: 700; color: #5F6368">Showing {{ guideCount }} guides</p>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ guides }}" as="g" hint-placeholder-count="4">
+<article id="{{ g.anchor }}" tabindex="-1" class="{{ g.cls }}" style="{{ g.cardStyle }}">
+<h3 style="margin: 0"><button onClick="{{ g.toggle }}" aria-expanded="{{ g.expanded }}" style="width: 100%; text-align: left; background: none; border: none; padding: 18px 20px; color: #1A1A1A; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between">
+<span style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-size: 20px; font-weight: 800; line-height: 1.25">{{ g.title }}</span>
+<span style="font-size: 15px; font-weight: 400; color: #5F6368; line-height: 1.45">{{ g.summary }}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-size: 12px; font-weight: 700; color: #5F6368; margin-right: 4px">{{ g.time }}</span><sc-for list="{{ g.tags }}" as="tg" hint-placeholder-count="3"><span style="{{ g.tagStyle }}">{{ tg.label }}</span></sc-for></span>
+</span>
+<span class="gwp-noprint" style="flex: none; min-height: 40px; padding: 8px 14px; border-radius: 999px; background: #EEF3FE; color: #1F4E8C; font-size: 13px; font-weight: 800">{{ g.openLabel }}</span>
+</button></h3>
+<sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 20px 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="background: #FFF6E5; border: 2px solid #F2B33D; border-radius: 14px; padding: 16px 18px">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #7A420A; margin-bottom: 8px">DO THIS NOW</div>
+<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.5; font-weight: 600">
+<sc-for list="{{ g.now }}" as="n" hint-placeholder-count="3"><li>{{ n.text }}</li></sc-for>
+</ol>
+</div>
+<div>
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B; margin-bottom: 4px">STEP BY STEP</div>
+<sc-for list="{{ g.sections }}" as="sec" hint-placeholder-count="2">
+<h4 style="font-size: 17px; margin: 14px 0 6px">{{ sec.h }}</h4>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.55">
+<sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="2"><li>{{ it.text }}</li></sc-for>
+</ul>
+</sc-for>
+</div>
+<div style="background: #FBE4E1; border-left: 6px solid #B4544A; border-radius: 12px; padding: 14px 16px">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #8E271E; margin-bottom: 6px">STAY SAFE</div>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5">
+<sc-for list="{{ g.warn }}" as="w" hint-placeholder-count="2"><li>{{ w.text }}</li></sc-for>
+</ul>
+</div>
+<sc-if value="{{ g.hasFact }}" hint-placeholder-val="{{ false }}">
+<div style="background: #F1EBFA; border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.5">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: #6B3FA0; margin-bottom: 6px">IT HAS HAPPENED BEFORE · {{ g.fact.yr }}</div>
+<strong>{{ g.fact.h }}.</strong> {{ g.fact.t }} <a href="{{ g.fact.url }}" style="font-weight: 700">{{ g.fact.src }}</a>
+</div>
+</sc-if>
+<div style="font-size: 13px; color: #5F6368; line-height: 1.6">Sources: <sc-for list="{{ g.sources }}" as="src" hint-placeholder-count="2"><a href="{{ src.url }}" style="font-weight: 700; margin-right: 12px">{{ src.name }}</a></sc-for></div>
+<div class="gwp-noprint" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start">
+<div class="gwp-noprint" style="position: relative">
+<button onClick="{{ g.share.toggle }}" aria-expanded="{{ g.share.expanded }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #1F55B8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>{{ g.share.label }}</button>
+<sc-if value="{{ g.share.open }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="{{ g.share.groupLabel }}" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #F7F9FD; border: 2px solid #DCE6F7; border-radius: 14px; padding: 12px; color: #1A1A1A">
+<a href="{{ g.share.sms }}" style="{{ g.share.pill }}">Text message</a>
+<a href="{{ g.share.mail }}" style="{{ g.share.pill }}">Email</a>
+<button onClick="{{ g.share.copy }}" style="{{ g.share.pill }}">{{ g.share.copyLabel }}</button>
+<sc-if value="{{ g.share.hasNative }}" hint-placeholder-val="{{ false }}"><button onClick="{{ g.share.native }}" style="{{ g.share.pill }}">More apps</button></sc-if>
+<span role="status" aria-live="polite" style="flex-basis: 100%; font-size: 13px; font-weight: 700; color: #17633F; word-break: break-all">{{ g.share.msg }}</span>
+</div>
+</sc-if>
+</div>
+<button onClick="{{ g.print }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">Print this guide</button>
+<button onClick="{{ g.toggle }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">Close</button>
+</div>
+</div>
+</sc-if>
+</article>
+</sc-for>
+</div>
+<p style="margin: 18px 0 0; font-size: 13px; color: #5F6368; line-height: 1.5">These guides are general safety information, not a substitute for local officials, your utility or a licensed electrician. In an emergency, call 911.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{ showPrep }}" hint-placeholder-val="{{ false }}">
 <section style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 2 1 460px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 24px; box-shadow: 0 2px 0 #E6E8EC">
 <div style="font-weight: 600; font-size: 20px; margin-bottom: 14px">How it works</div>
 <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
 <li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #2F6FDF; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span><span style="font-size: 14px; line-height: 1.45"><strong>Pick your level.</strong> Start easy. No pressure.</span></li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #2F6FDF; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 14px; line-height: 1.45"><strong>Do a quest.</strong> One small step at a time.</span></li>
-<li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #2F6FDF; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 14px; line-height: 1.45"><strong>Earn badges.</strong> Celebrate progress with family, friends and neighbors.</span></li>
+<li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #2F6FDF; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span><span style="font-size: 14px; line-height: 1.45"><strong>Take one step at a time.</strong> Add tips to your plan and tick off the checklist.</span></li>
+<li style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #2F6FDF; color: #FFFFFF; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span><span style="font-size: 14px; line-height: 1.45"><strong>Share it.</strong> Send a guide or checklist to family, friends and neighbors.</span></li>
 </ol>
 </div>
 <div style="flex: 1 1 280px; min-width: 0; background: #1A1A1A; color: #FFFFFF; border-radius: 20px; padding: 24px">
@@ -75,8 +156,8 @@
 <h2 id="gwp-levels" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Choose your level</h2>
 <p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Five levels, from simple to extreme. Each one is tied to the situation it protects against.</p>
 <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #5F6368; margin-bottom: 10px">
-<span>Easy mode</span>
-<span>Expert mode</span>
+<span>Basic</span>
+<span>Advanced</span>
 </div>
 <div style="position: relative">
 <div style="position: absolute; left: 10%; right: 10%; top: 24px; height: 8px; background: #DDE6F2; border-radius: 4px"></div>
@@ -105,7 +186,7 @@
 <button onClick="{{ tp.pick }}" aria-pressed="{{ tp.pressed }}" style="{{ tp.style }}">{{ tp.label }}</button>
 </sc-for>
 </div>
-<h3 style="font-size: 15px; margin: 0 0 10px; color: #5F6368">Your quest: {{ topicLabel }}</h3>
+<h3 style="font-size: 15px; margin: 0 0 10px; color: #5F6368">What to do: {{ topicLabel }}</h3>
 <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5">
 <sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
 <li>{{ a.text }}</li>
@@ -123,9 +204,9 @@
 <p style="margin: 0; font-size: 15px; line-height: 1.55">{{ cur.perspective }}</p>
 </div>
 <div style="background: #FFF3D6; border-radius: 20px; padding: 24px">
-<div style="font-weight: 600; font-size: 20px; margin-bottom: 8px">Make it fun</div>
-<p style="margin: 0 0 12px; font-size: 15px; line-height: 1.55">{{ cur.fun }}</p>
-<button onClick="{{ goBadges }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">See challenges and badges</button>
+<div style="font-weight: 600; font-size: 20px; margin-bottom: 8px">Try a practice run</div>
+<p style="margin: 0 0 12px; font-size: 15px; line-height: 1.55">{{ cur.practice }}</p>
+<button onClick="{{ goHowto }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">See the how-to guides</button>
 </div>
 </aside>
 </section>
@@ -134,7 +215,7 @@
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 16px">
 <div>
 <h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Tip cards: Level {{ cur.n }}, {{ topicLabel }}</h2>
-<p style="margin: 0; color: #5F6368; font-size: 15px">Every tip is rated on its own. Add the ones you will use to your plan for +10 XP each. <strong style="color: #2F6FDF">{{ questsLeft }}</strong></p>
+<p style="margin: 0; color: #5F6368; font-size: 15px">Every tip is rated on its own. Add the ones you will use to your plan.</p>
 </div>
 <button onClick="{{ goLearn }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">See the full deck</button>
 </div>
@@ -164,7 +245,7 @@
 <button onClick="{{ t.toggleHelp }}" aria-expanded="{{ t.helpOpen }}" aria-label="What does Add to my plan do?" title="What does Add to my plan do?" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #D7DAE0; background: #FFFFFF; color: #2F6FDF; font-size: 18px; font-weight: 800">?</button>
 </div>
 <sc-if value="{{ t.showHelp }}" hint-placeholder-val="{{ false }}">
-<div role="note" style="position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 2; background: #1A1A1A; color: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,0.18)">Saves this tip to <strong>My plan</strong> in the Fun area, so you can come back and act on it. Earns +10 XP. Tap again to remove it. Saved only on this device.</div>
+<div role="note" style="position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 2; background: #1A1A1A; color: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,0.18)">Saves this tip to <strong>My plan</strong> at the bottom of the Prepare area, so you can come back and act on it. Tap again to remove it. Saved only on this device.</div>
 </sc-if>
 </div>
 <span style="position: absolute; right: 12px; bottom: 66px; width: 42px; height: 42px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">LV{{ t.lvl }}</span>
@@ -177,12 +258,24 @@
 <div class="gwp-print-only" style="font-size: 14px; font-weight: 700; color: #5F6368; margin-bottom: 8px">Glad We Prepared · Prepared, not scared.</div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between; margin-bottom: 18px">
 <div>
-<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Level {{ cur.n }} checklist: {{ cur.name }}</h2>
+<h2 id="gwp-checklist" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Level {{ cur.n }} checklist: {{ cur.name }}</h2>
 <p style="margin: 0; color: #5F6368; font-size: 15px; line-height: 1.5; max-width: 640px">Your shopping and to-do list for this level. Tick things off as you go, or print it and take it to the store. {{ checkNote }}</p>
 </div>
-<div class="gwp-noprint" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<span style="font-size: 15px; font-weight: 800; color: #1E8C57">{{ checkDone }} of {{ checkTotal }} done</span>
+<div class="gwp-noprint" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start">
+<span style="font-size: 15px; font-weight: 800; color: #1E8C57; min-height: 44px; display: inline-flex; align-items: center">{{ checkDone }} of {{ checkTotal }} done</span>
 <button onClick="{{ printList }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">Print checklist</button>
+<div class="gwp-noprint" style="position: relative">
+<button onClick="{{ shareList.toggle }}" aria-expanded="{{ shareList.expanded }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>{{ shareList.label }}</button>
+<sc-if value="{{ shareList.open }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="{{ shareList.groupLabel }}" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #F7F9FD; border: 2px solid #DCE6F7; border-radius: 14px; padding: 12px; color: #1A1A1A">
+<a href="{{ shareList.sms }}" style="{{ shareList.pill }}">Text message</a>
+<a href="{{ shareList.mail }}" style="{{ shareList.pill }}">Email</a>
+<button onClick="{{ shareList.copy }}" style="{{ shareList.pill }}">{{ shareList.copyLabel }}</button>
+<sc-if value="{{ shareList.hasNative }}" hint-placeholder-val="{{ false }}"><button onClick="{{ shareList.native }}" style="{{ shareList.pill }}">More apps</button></sc-if>
+<span role="status" aria-live="polite" style="flex-basis: 100%; font-size: 13px; font-weight: 700; color: #17633F; word-break: break-all">{{ shareList.msg }}</span>
+</div>
+</sc-if>
+</div>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
@@ -215,13 +308,72 @@
 <div style="flex: 1 1 300px; min-width: 0">
 <div style="font-weight: 800; font-size: 14px; margin-bottom: 10px">Your message</div>
 <div style="background: #1458B8; color: #FFFFFF; border-radius: 20px 20px 4px 20px; padding: 16px 18px; font-size: 15px; line-height: 1.5">{{ message }}</div>
-<div style="font-size: 13px; color: #5F6368; margin-top: 8px">{{ charCount }} characters</div>
+<div style="font-size: 13px; color: #5F6368; margin: 8px 0 12px">{{ charCount }} characters</div>
+<div class="gwp-noprint" style="position: relative">
+<button onClick="{{ shareMsg.toggle }}" aria-expanded="{{ shareMsg.expanded }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #1F55B8"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>{{ shareMsg.label }}</button>
+<sc-if value="{{ shareMsg.open }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="{{ shareMsg.groupLabel }}" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #F7F9FD; border: 2px solid #DCE6F7; border-radius: 14px; padding: 12px; color: #1A1A1A">
+<a href="{{ shareMsg.sms }}" style="{{ shareMsg.pill }}">Text message</a>
+<a href="{{ shareMsg.mail }}" style="{{ shareMsg.pill }}">Email</a>
+<button onClick="{{ shareMsg.copy }}" style="{{ shareMsg.pill }}">{{ shareMsg.copyLabel }}</button>
+<sc-if value="{{ shareMsg.hasNative }}" hint-placeholder-val="{{ false }}"><button onClick="{{ shareMsg.native }}" style="{{ shareMsg.pill }}">More apps</button></sc-if>
+<span role="status" aria-live="polite" style="flex-basis: 100%; font-size: 13px; font-weight: 700; color: #17633F; word-break: break-all">{{ shareMsg.msg }}</span>
+</div>
+</sc-if>
+</div>
 <div style="margin-top: 20px; font-size: 14px; line-height: 1.55; background: #F7F8FA; border-radius: 14px; padding: 16px">
 <strong>Before anything happens:</strong> pick one out-of-town contact everyone reports to, agree a daily check-in time, and give each relative a role: the relay, the keeper of document copies, the host if you need to leave.
 </div>
 </div>
 </div>
 </section>
+<section style="margin-top: 32px; background: #EEF3FE; border-top: 6px solid #2F6FDF; border-radius: 20px; padding: 24px 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">MY PLAN ({{ collectedCount }})</div>
+</div>
+<sc-if value="{{ kitEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 14px; border: 2px dashed #B9C6E4; border-radius: 14px; padding: 18px; color: #5F6368; font-style: italic">Your plan is empty so far. Tap "Add to my plan" on any tip card above, or in Learn.</div>
+</sc-if>
+<div style="margin-top: 14px; display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px">
+<sc-for list="{{ kit }}" as="k" hint-placeholder-count="3">
+<div style="position: relative; flex: none; width: 140px; height: 170px; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 0 #D7DAE0">
+<div style="{{ k.bandStyle }}">{{ k.topicLabel }}</div>
+<div style="padding: 10px 12px; font-size: 15px; font-weight: 800; text-align: center; line-height: 1.25">{{ k.title }}</div>
+<span style="position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">LV{{ k.lvl }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="margin-top: 24px; background: #FFFFFF; border-radius: 20px; padding: 24px 28px; box-shadow: 0 2px 0 #E6E8EC">
+<h2 style="font-weight: 600; font-size: 24px; margin: 0 0 4px">Save or move my plan</h2>
+<p style="margin: 0 0 16px; color: #5F6368; font-size: 15px; line-height: 1.5; max-width: 720px">Your plan, checklist ticks and message are saved in this browser. To keep a backup or move to another phone or computer, make a save code. No account needed, and nothing is sent to us.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 800; font-size: 14px">Save</div>
+<button onClick="{{ makeCode }}" style="align-self: flex-start; min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">Make my save code</button>
+<sc-if value="{{ hasSaveCode }}" hint-placeholder-val="{{ false }}">
+<label for="gwp-code" style="font-size: 13px; font-weight: 700; color: #5F6368">Your save code</label>
+<textarea id="gwp-code" rows="3" readonly value="{{ saveCode }}" style="border: 2px solid #E6E8EC; border-radius: 12px; padding: 10px 12px; font-size: 13px; word-break: break-all; resize: vertical"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{ copyCode }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">Copy code</button>
+<button onClick="{{ downloadCode }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">Download as a file</button>
+</div>
+</sc-if>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<label for="gwp-restore" style="font-weight: 800; font-size: 14px">Restore <span style="font-weight: 600; color: #5F6368">paste a code that starts with GWP1-</span></label>
+<textarea id="gwp-restore" rows="3" value="{{ restoreText }}" onChange="{{ setRestore }}" style="border: 2px solid #E6E8EC; border-radius: 12px; padding: 10px 12px; font-size: 13px; word-break: break-all; resize: vertical"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button onClick="{{ restoreCode }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #1E8C57; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #17633F">Restore my plan</button>
+<label for="gwp-file" style="font-size: 14px; font-weight: 700; color: #1458B8; cursor: pointer">or open a saved file</label>
+<input id="gwp-file" type="file" accept=".txt,text/plain" onChange="{{ openFile }}" style="font-size: 13px; max-width: 100%">
+</div>
+</div>
+</div>
+<p role="status" aria-live="polite" style="margin: 14px 0 0; font-size: 14px; font-weight: 700; color: #17633F">{{ saveMsg }}</p>
+</section>
+
 </sc-if>
 
 <sc-if value="{{ showLearn }}" hint-placeholder-val="{{ false }}">
@@ -250,12 +402,26 @@
 </div>
 </section>
 
+<section style="margin-top: 40px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 2px 0 #E6E8EC">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">What AI leaders are saying</h2>
+<p style="margin: 0 0 18px; color: #5F6368; font-size: 15px; line-height: 1.55; max-width: 760px">Even the people building AI say a lot is still unknown, and that the upside could be large. The practical response is the same as for storms: a few calm habits, like a family code word and two-step sign-in.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3">
+<figure style="margin: 0; background: #F7F9FD; border-left: 6px solid #0F7C8C; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<blockquote style="margin: 0; font-size: 17px; line-height: 1.5; font-weight: 600">"{{ q.text }}"</blockquote>
+<figcaption style="font-size: 13px; line-height: 1.5; color: #5F6368"><strong style="color: #1A1A1A">{{ q.who }}</strong><br><a href="{{ q.url }}" style="font-weight: 700">{{ q.where }}</a></figcaption>
+</figure>
+</sc-for>
+</div>
+<button onClick="{{ goAiTips }}" style="margin-top: 18px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #0F7C8C; background: #FFFFFF; color: #0F7C8C; font-weight: 800; font-size: 14px">See the AI-era safety tips</button>
+</section>
+
 <section style="margin-top: 40px">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
 <div>
 <h2 id="gwp-deck" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 4px">The tip deck</h2>
 <p style="margin: 0; color: #5F6368; font-size: 15px">Sample cards from 25 scored sources. Each tip gets its own rating.</p>
-<p style="margin: 6px 0 0; color: #1A1A1A; font-size: 15px; font-weight: 600">Add tips to your plan to earn XP and track your next steps.</p>
+<p style="margin: 6px 0 0; color: #1A1A1A; font-size: 15px; font-weight: 600">Add tips to your plan to keep track of your next steps.</p>
 </div>
 <div style="font-size: 22px; font-weight: 700; color: #C77A00">{{ collectedCount }} of {{ tipTotal }} in my plan</div>
 </div>
@@ -302,7 +468,7 @@
 <button onClick="{{ t.toggleHelp }}" aria-expanded="{{ t.helpOpen }}" aria-label="What does Add to my plan do?" title="What does Add to my plan do?" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #D7DAE0; background: #FFFFFF; color: #2F6FDF; font-size: 18px; font-weight: 800">?</button>
 </div>
 <sc-if value="{{ t.showHelp }}" hint-placeholder-val="{{ false }}">
-<div role="note" style="position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 2; background: #1A1A1A; color: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,0.18)">Saves this tip to <strong>My plan</strong> in the Fun area, so you can come back and act on it. Earns +10 XP. Tap again to remove it. Saved only on this device.</div>
+<div role="note" style="position: absolute; left: 12px; right: 12px; bottom: 70px; z-index: 2; background: #1A1A1A; color: #FFFFFF; border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,0.18)">Saves this tip to <strong>My plan</strong> at the bottom of the Prepare area, so you can come back and act on it. Tap again to remove it. Saved only on this device.</div>
 </sc-if>
 </div>
 <span style="position: absolute; right: 12px; bottom: 66px; width: 42px; height: 42px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">LV{{ t.lvl }}</span>
@@ -310,60 +476,9 @@
 </sc-for>
 </div>
 </section>
-</sc-if>
-
-<sc-if value="{{ showFun }}" hint-placeholder-val="{{ false }}">
-<section style="margin-top: 32px; background: #EEF3FE; border-top: 6px solid #2F6FDF; border-radius: 20px; padding: 24px 28px">
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between">
-<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.12em; color: #3B4A6B">MY PLAN ({{ collectedCount }})</div>
-<div style="font-size: 22px; font-weight: 800; color: #2F6FDF">{{ questsLeft }}</div>
-</div>
-<sc-if value="{{ kitEmpty }}" hint-placeholder-val="{{ false }}">
-<div style="margin-top: 14px; border: 2px dashed #B9C6E4; border-radius: 14px; padding: 18px; color: #5F6368; font-style: italic">Your plan is empty so far. Tap "Add to my plan" on any tip card in Prep or Learn.</div>
-</sc-if>
-<div style="margin-top: 14px; display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px">
-<sc-for list="{{ kit }}" as="k" hint-placeholder-count="3">
-<div style="position: relative; flex: none; width: 140px; height: 170px; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 0 #D7DAE0">
-<div style="{{ k.bandStyle }}">{{ k.topicLabel }}</div>
-<div style="padding: 10px 12px; font-size: 15px; font-weight: 800; text-align: center; line-height: 1.25">{{ k.title }}</div>
-<span style="position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 50%; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px">LV{{ k.lvl }}</span>
-</div>
-</sc-for>
-</div>
-</section>
-
-<section style="margin-top: 24px; background: #FFFFFF; border-radius: 20px; padding: 24px 28px; box-shadow: 0 2px 0 #E6E8EC">
-<h2 style="font-weight: 600; font-size: 24px; margin: 0 0 4px">Save or move my plan</h2>
-<p style="margin: 0 0 16px; color: #5F6368; font-size: 15px; line-height: 1.5; max-width: 720px">Your plan, badges, checklist ticks and message are saved in this browser. To keep a backup or move to another phone or computer, make a save code. No account needed, and nothing is sent to us.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<div style="font-weight: 800; font-size: 14px">Save</div>
-<button onClick="{{ makeCode }}" style="align-self: flex-start; min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">Make my save code</button>
-<sc-if value="{{ hasSaveCode }}" hint-placeholder-val="{{ false }}">
-<label for="gwp-code" style="font-size: 13px; font-weight: 700; color: #5F6368">Your save code</label>
-<textarea id="gwp-code" rows="3" readonly value="{{ saveCode }}" style="border: 2px solid #E6E8EC; border-radius: 12px; padding: 10px 12px; font-size: 13px; word-break: break-all; resize: vertical"></textarea>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<button onClick="{{ copyCode }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">Copy code</button>
-<button onClick="{{ downloadCode }}" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-weight: 800; font-size: 14px">Download as a file</button>
-</div>
-</sc-if>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
-<label for="gwp-restore" style="font-weight: 800; font-size: 14px">Restore <span style="font-weight: 600; color: #5F6368">paste a code that starts with GWP1-</span></label>
-<textarea id="gwp-restore" rows="3" value="{{ restoreText }}" onChange="{{ setRestore }}" style="border: 2px solid #E6E8EC; border-radius: 12px; padding: 10px 12px; font-size: 13px; word-break: break-all; resize: vertical"></textarea>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-<button onClick="{{ restoreCode }}" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #1E8C57; color: #FFFFFF; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 #17633F">Restore my plan</button>
-<label for="gwp-file" style="font-size: 14px; font-weight: 700; color: #1458B8; cursor: pointer">or open a saved file</label>
-<input id="gwp-file" type="file" accept=".txt,text/plain" onChange="{{ openFile }}" style="font-size: 13px; max-width: 100%">
-</div>
-</div>
-</div>
-<p role="status" aria-live="polite" style="margin: 14px 0 0; font-size: 14px; font-weight: 700; color: #17633F">{{ saveMsg }}</p>
-</section>
-
 <section style="margin-top: 32px; background: #FFFFFF; border: 2px solid #E6E8EC; border-radius: 20px; padding: 28px; box-shadow: 0 3px 0 #E6E8EC">
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<h2 style="font-weight: 700; font-size: 30px; margin: 0">Ask the <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">panel</span></h2>
+<h2 style="font-weight: 700; font-size: 30px; margin: 0">Compare <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">advice</span></h2>
 <span style="border: 2px solid #7B5CF0; color: #7B5CF0; border-radius: 8px; padding: 2px 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.12em">PREVIEW</span>
 <span style="color: #5F6368; font-size: 16px">Describe what's happening. Pick up to five advisors. See how each would likely respond, and how we rate it.</span>
 </div>
@@ -386,8 +501,7 @@
 </button>
 </sc-for>
 <span style="flex: 1"></span>
-<span style="background: #FFF6E5; border: 2px solid #F2B33D; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 800; color: #7A420A">+10 XP per new situation · {{ panelSeenCount }} of 3 asked · all 3 earns the Second opinion badge</span>
-<button onClick="{{ askPanel }}" style="min-height: 50px; padding: 0 28px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 16px; box-shadow: 0 3px 0 #1F55B8">Ask them</button>
+<button onClick="{{ askPanel }}" style="min-height: 50px; padding: 0 28px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 800; font-size: 16px; box-shadow: 0 3px 0 #1F55B8">Compare</button>
 </div>
 <div style="margin-top: 20px; background: #F7F9FD; border: 2px solid #E6E8EC; border-radius: 16px; padding: 18px 20px">
 <div style="display: flex; justify-content: space-between; align-items: baseline">
@@ -432,64 +546,9 @@
 </sc-if>
 </section>
 
-<section style="margin-top: 32px; background: #1A1A1A; color: #FFFFFF; border-radius: 20px; padding: 28px">
-<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
-<h2 id="gwp-scenario" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0">What would you do?</h2>
-<span style="background: #F2B33D; color: #2F6FDF; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px">Scenario {{ scenNum }} of {{ scenTotal }} · Score {{ scenScore }}</span>
-</div>
-<p style="font-size: 18px; line-height: 1.5; margin: 16px 0 18px; max-width: 760px">{{ scen.q }}</p>
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
-<sc-for list="{{ scenOpts }}" as="o" hint-placeholder-count="3">
-<button onClick="{{ o.pick }}" style="{{ o.style }}">{{ o.text }}</button>
-</sc-for>
-</div>
-<sc-if value="{{ scenAnswered }}" hint-placeholder-val="{{ false }}">
-<div style="margin-top: 16px; max-width: 760px; background: #2C2C2C; border-radius: 14px; padding: 16px; font-size: 15px; line-height: 1.5">{{ scenFeedback }}</div>
-<button onClick="{{ nextScen }}" style="margin-top: 14px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #2F6FDF; color: #FFFFFF; font-weight: 700; font-size: 14px; box-shadow: 0 3px 0 #1F55B8">{{ nextLabel }}</button>
-</sc-if>
-</section>
-
-<section style="margin-top: 32px; background: #FFFFFF; border-radius: 20px; padding: 28px; box-shadow: 0 2px 0 #E6E8EC">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
-<div>
-<h2 id="gwp-badges" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 4px">Your badges</h2>
-<p style="margin: 0; color: #5F6368; font-size: 15px">Tap a badge to mark it earned. Each one is worth 100 XP.</p>
-</div>
-<div style="font-size: 24px; font-weight: 700; color: #C77A00">{{ earnedCount }} of {{ badgeTotal }} · {{ xp }} XP</div>
-</div>
-<div style="height: 14px; background: #EFF1F4; border-radius: 7px; margin: 16px 0 8px; overflow: hidden">
-<div style="height: 14px; width: {{ progressWidth }}; background: #F2B33D; border-radius: 7px"></div>
-</div>
-<div style="font-size: 13px; font-weight: 700; color: #5F6368; margin-bottom: 24px">Rank: {{ rank }}. {{ nextRank }}</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
-<sc-for list="{{ badges }}" as="b" hint-placeholder-count="8">
-<button onClick="{{ b.toggle }}" aria-pressed="{{ b.pressed }}" style="{{ b.style }}">
-<span style="{{ b.medalStyle }}">{{ b.mark }}</span>
-<span style="font-weight: 800; font-size: 14px">{{ b.name }}</span>
-<span style="font-size: 12px; font-weight: 700; color: #5F6368">{{ b.state }}</span>
-</button>
-</sc-for>
-</div>
-</section>
-
 <section style="margin-top: 32px">
-<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Family challenges</h2>
-<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Practice drills that feel like an adventure. Each one earns a badge.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
-<sc-for list="{{ challenges }}" as="c" hint-placeholder-count="3">
-<div style="background: #FFF3D6; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #7A420A"><span>{{ c.length }}</span><span>+100 XP</span></div>
-<div style="font-weight: 600; font-size: 22px">{{ c.name }}</div>
-<p style="font-size: 14px; line-height: 1.55; margin: 0; flex-grow: 1">{{ c.desc }}</p>
-<button onClick="{{ c.toggle }}" style="{{ c.btnStyle }}">{{ c.btnLabel }}</button>
-</div>
-</sc-for>
-</div>
-</section>
-
-<section style="margin-top: 32px">
-<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Hobbies that make you more prepared</h2>
-<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Many preparedness skills are hobbies people already love.</p>
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Everyday skills that help in an emergency</h2>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Many of these are hobbies people already enjoy, and each one builds a useful skill.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
 <div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Gardening</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: fresh food, a reason to meet neighbors</div></div>
 <div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Camp cooking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: cooking without power</div></div>
@@ -500,6 +559,8 @@
 </div>
 </section>
 </sc-if>
+
+
 
 <sc-if value="{{ showGood }}" hint-placeholder-val="{{ false }}">
 <section style="margin-top: 32px">
@@ -525,6 +586,21 @@
 <p style="font-size: 14px; line-height: 1.5; margin: 8px 0">No depositor has lost a penny of FDIC-insured money.</p>
 <a href="https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance" style="font-size: 13px; font-weight: 700">FDIC</a>
 </div>
+</div>
+</section>
+
+<section style="margin-top: 40px">
+<h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">It has happened before, and people got through it</h2>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px; line-height: 1.55; max-width: 760px">Long stretches without gas, power or staple foods are not new. Each one ended, and each one is a reminder that a little preparation goes a long way.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{ history }}" as="h" hint-placeholder-count="4">
+<div style="background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 2px 0 #E6E8EC; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: #6B3FA0">{{ h.yr }}</div>
+<div style="font-weight: 800; font-size: 18px; line-height: 1.3">{{ h.h }}</div>
+<p style="font-size: 14px; line-height: 1.55; margin: 0; flex-grow: 1">{{ h.t }}</p>
+<a href="{{ h.url }}" style="font-size: 13px; font-weight: 700">{{ h.src }}</a>
+</div>
+</sc-for>
 </div>
 </section>
 
@@ -575,6 +651,6 @@
 </div>
 
   </template>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
