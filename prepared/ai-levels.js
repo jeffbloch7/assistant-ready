@@ -209,8 +209,6 @@
     body: [
       { h: 'Where the camps actually agree', html:
         '<p>Almost every camp worries about <strong>too much power in too few hands</strong>. They disagree about the cure: open access for everyone (full speed, normal tech) or strong rules and oversight (shut it down, safety-first, present harms). This shared worry is the best place to start a hard conversation.</p>' },
-      { h: 'How to argue well', html:
-        '<ol><li><strong>Steelman first.</strong> Say the other person\'s view so well that they say, "Yes, that\'s it." Then disagree.</li><li><strong>Ask for numbers.</strong> "How likely, and by when?"</li><li><strong>Find the crux.</strong> "If you learned X, would you change your mind?"</li><li><strong>Split facts from values.</strong> "Will AI take jobs?" is a fact question. "Is that acceptable?" is a values question.</li></ol>' },
       { h: 'Moves to watch for', html:
         '<p><strong>From worried people:</strong> "Any good behavior is just the AI hiding its plans" (nothing could ever prove them wrong). Movie plots used as evidence. "You just don\'t get it."</p>' +
         '<p><strong>From excited people:</strong> "It\'s inevitable" (many technologies, like human cloning, were held back). Cherry-picked history (ATMs, but never leaded gasoline or asbestos). "Critics just want to block competitors."</p>' +

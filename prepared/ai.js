@@ -150,7 +150,6 @@
       c.numbers.map(function (n) { return '<div><strong>' + esc(n[0]) + '</strong><span>' + esc(n[1]) + '</span></div>'; }).join('') + '</div></section>';
     h += '<section class="ai-card"><h2>Questions to ask each side</h2><div class="ai-asks">' +
       c.ask.map(function (a) { return '<div><h3>' + esc(a[0]) + '</h3>' + list(a[1]) + '</div>'; }).join('') + '</div></section>';
-    h += '<section class="ai-card"><h2>How to argue well</h2><ol><li><strong>Steelman first:</strong> say their view so well they agree with your summary.</li><li><strong>Ask for numbers:</strong> how likely, and by when?</li><li><strong>Find the crux:</strong> what would change your mind?</li><li><strong>Split facts from values:</strong> "will it happen?" is different from "is that OK?"</li><li><strong>Go deep on one point</strong> instead of firing off ten.</li></ol></section>';
     h += '<section class="ai-card"><h2>Key words</h2><dl class="ai-terms ai-terms-cols">';
     LEVELS.forEach(function (l) { l.terms.forEach(function (t) { h += '<dt>' + esc(t[0]) + ' <span class="ai-small">(Level ' + l.n + ')</span></dt><dd>' + esc(t[1]) + '</dd>'; }); });
     h += '</dl></section>';
