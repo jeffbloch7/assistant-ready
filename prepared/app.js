@@ -187,7 +187,7 @@
 const SITS = [
   ['all', 'All situations'], ['power', 'Power outage'], ['winter', 'Winter storm'],
   ['tornado', 'Tornado'], ['quake', 'Earthquake'], ['hurricane', 'Hurricane or flood'],
-  ['heatwave', 'Heat wave'], ['smoke', 'Wildfire smoke'], ['cyber', 'Bank or internet outage']
+  ['heatwave', 'Heat wave'], ['smoke', 'Wildfire smoke'], ['cyber', 'Bank or internet outage'], ['fraud', 'Scam or identity theft']
 ];
 
 const HISTORY = {
@@ -206,9 +206,11 @@ const HISTORY = {
   chicago: { yr: '1995', h: 'A heat wave that hit the isolated hardest', t: 'In July 1995, heat index values near 130°F gripped Chicago, and about 750 people died in five days. Most were older and low-income residents, many without air conditioning. Chicago now has its own heat warning system.', src: 'National Weather Service', url: 'https://vlab.noaa.gov/web/nws-heritage/-/great-chicago-heat-wave-of-1995' },
   smoke: { yr: '2023', h: 'Smoke from Canada turned New York orange', t: 'On June 7, 2023, smoke from Canadian wildfires gave New York City its worst air since EPA records began in 1999, for a time the worst of any city on Earth. At least 61.8 million Americans breathed heavy smoke that day.', src: 'Axios', url: 'https://www.axios.com/2023/06/08/wildfire-smoke-air-quality-record' },
   crowdstrike: { yr: '2024', h: 'One bad update stalled banks and airlines', t: 'On July 19, 2024, a faulty security update crashed about 8.5 million Windows computers. Banks, stores, rail networks and airlines around the world were disrupted. It was not an attack, just one mistake.', src: 'TechCrunch, citing Microsoft', url: 'https://techcrunch.com/2024/07/20/microsoft-says-8-5m-windows-devices-were-affected-by-crowdstrike-outage/' },
+  equifax: { yr: '2017', h: 'One breach exposed 147 million people', t: 'Hackers broke into Equifax, one of the three credit bureaus, and took names, birth dates and Social Security numbers of about 147 million people. The settlement was at least $575 million. A credit freeze is the best protection when data leaks.', src: 'Federal Trade Commission', url: 'https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach' },
+  ic3: { yr: '2024', h: 'A record $16.6 billion lost to online crime', t: 'Americans reported $16.6 billion in losses to the FBI in 2024, up 33% in a year. People 60 and over lost $4.8 billion. Fake investment schemes and tech support scams took the most money.', src: 'Axios, citing the FBI Internet Crime Report', url: 'https://axios.com/2025/04/23/fbi-internet-crime-loss-record-high-2024' },
   pipeline: { yr: '2021', h: 'A cyberattack drained gas stations', t: 'A ransomware attack shut down the Colonial Pipeline. By May 11, almost 30% of North Carolina gas stations were dry, and about 70% in its largest metro areas. Panic buying made it worse.', src: 'Washington Times, citing GasBuddy data', url: 'https://m.washingtontimes.com/news/2021/may/12/nearly-70-gas-stations-go-dry-across-north-carolin/' }
 };
-const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'chicago', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'covid', 'texas', 'pipeline', 'jackson', 'smoke', 'crowdstrike'];
+const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'chicago', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'equifax', 'covid', 'texas', 'pipeline', 'jackson', 'smoke', 'crowdstrike', 'ic3'];
 
 const SCAM_LINKS = [
   { name: 'FTC: report fraud', url: 'https://reportfraud.ftc.gov/', what: 'Report a scam to the Federal Trade Commission and get next steps.' },
@@ -548,7 +550,91 @@ const GUIDES = [
     ],
     warn: ['Smoke is hardest on children and teens, adults over 65, pregnant women, and anyone with heart or lung disease such as asthma or COPD. If you have trouble breathing or chest pain, get medical help.'],
     fact: 'smoke',
-    sources: [['EPA: wildfires and indoor air', 'https://epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq'], ['AirNow: when smoke is in the air', 'https://www.airnow.gov/wildfires/when-smoke-is-in-the-air/'], ['AirNow: be smoke ready', 'https://www.airnow.gov/wildfires/be-smoke-ready']] }
+    sources: [['EPA: wildfires and indoor air', 'https://epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq'], ['AirNow: when smoke is in the air', 'https://www.airnow.gov/wildfires/when-smoke-is-in-the-air/'], ['AirNow: be smoke ready', 'https://www.airnow.gov/wildfires/be-smoke-ready']] },
+
+  { id: 'freeze', color: '#4338CA', time: '2 min read', sits: ['fraud'],
+    title: 'Lock your credit at all 3 credit bureaus',
+    summary: 'A free credit freeze stops strangers from opening accounts in your name.',
+    now: ['Freeze your credit at Equifax, Experian and TransUnion. You must contact all three.',
+      'It is free to place and to lift, and it does not hurt your credit score.',
+      'Save the account login or PIN each bureau gives you. You need it to lift the freeze.',
+      'Freeze your children\'s credit too. It is free for kids under 16.'],
+    sections: [
+      { h: 'Where to freeze', items: ['Equifax: equifax.com/personal/credit-report-services or 800-685-1111',
+        'Experian: experian.com/help or 888-397-3742',
+        'TransUnion: transunion.com/credit-help or 888-909-8872'] },
+      { h: 'When you apply for credit', items: ['Ask the lender which bureau it uses, and lift the freeze at that one bureau for a day or two.',
+        'Freeze it again afterward. A freeze lasts until you lift it.'] },
+      { h: 'Freeze or fraud alert?', items: ['A freeze blocks new credit until you lift it. It is the strongest option.',
+        'A fraud alert asks lenders to check with you first. It is free, lasts one year, and you only have to contact one bureau, which tells the other two.',
+        'Identity theft victims with an FTC or police report can get an extended alert that lasts seven years.'] }
+    ],
+    warn: ['A freeze does not stop misuse of accounts you already have. Keep checking your bank and card statements.',
+      'Type the bureau addresses yourself instead of clicking links in emails or texts.'],
+    fact: 'equifax',
+    sources: [['FTC: credit freezes and fraud alerts', 'https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts'], ['FTC: bureau contacts', 'https://consumer.ftc.gov/consumer-alerts/2018/09/free-credit-freezes-are-here']] },
+
+  { id: 'idtheft', color: '#7E22CE', time: '2 min read', sits: ['fraud'],
+    title: 'If your identity is stolen',
+    summary: 'Report it, lock your credit, and follow a free recovery plan.',
+    now: ['Report it at IdentityTheft.gov. You get a free, personal recovery plan and can track your progress.',
+      'Freeze your credit at all three bureaus. See the credit freeze guide.',
+      'Call the fraud department of any company where an account was opened or misused.',
+      'Change passwords and turn on two-step sign-in for email and bank accounts.'],
+    sections: [
+      { h: 'Look for the damage', items: ['Get your free credit reports and look for accounts you don\'t recognize.',
+        'Check bank and card statements for charges or withdrawals you didn\'t make, and watch for bills you didn\'t expect.'] },
+      { h: 'Keep a record', items: ['Write down who you talked to, when, and what they said. Keep copies of letters and your IdentityTheft.gov report.',
+        'Your FTC report helps you dispute charges and get an extended seven-year fraud alert.'] },
+      { h: 'In Spanish', items: ['Report and get a recovery plan at RobodeIdentidad.gov.'] }
+    ],
+    warn: ['Government agencies will not call, text or email you asking for money or your Social Security number to "fix" identity theft. That is a scam.'],
+    fact: 'equifax',
+    sources: [['FTC: what to know about identity theft', 'https://consumer.ftc.gov/articles/what-know-about-identity-theft'], ['IdentityTheft.gov', 'https://www.identitytheft.gov/'], ['CFPB: identity theft', 'https://www.consumerfinance.gov/ask-cfpb/what-do-i-do-if-i-am-a-victim-of-identity-theft-en-31/']] },
+
+  { id: 'scammed', color: '#B91C1C', time: '3 min read', sits: ['fraud'],
+    title: 'If money is stolen online',
+    summary: 'Act fast, call whoever moved the money, and report it.',
+    now: ['Call the company you paid through right away and ask them to reverse the payment.',
+      'Use the phone number on the back of your card or in the official app, not one from an email or text.',
+      'Report it to the FTC at ReportFraud.ftc.gov and to the FBI at ic3.gov.',
+      'If you gave out personal details, go to IdentityTheft.gov.'],
+    sections: [
+      { h: 'By how you paid', items: ['Credit or debit card: call your card issuer or bank and ask for a refund. Federal law protects you from unauthorized card use.',
+        'Bank transfer or Zelle: call your bank or credit union and ask them to reverse it.',
+        'Payment app (Venmo, Cash App, PayPal): report it in the app and ask for a reversal.',
+        'Wire transfer (Western Union, MoneyGram): call the wire company, say you were tricked, and ask for a refund.',
+        'Gift card: call the number on the card, say a scammer got the number and PIN, and ask for a refund. Keep the card and receipt.',
+        'Cryptocurrency: contact the exchange or crypto ATM company and ask them to reverse it. Crypto has fewer protections.',
+        'Cash by mail: call the U.S. Postal Inspection Service at 1-877-876-2455. They may be able to stop the package.'] },
+      { h: 'If they got into your computer', items: ['Update your security software, run a scan, and delete anything it flags.',
+        'Change your passwords from a different, safe device.'] }
+    ],
+    warn: ['Watch for "recovery" scams. Anyone who promises to get your money back for a fee is likely a second scammer.',
+      'No real business or agency asks you to pay with gift cards, crypto or a wire to "protect" your money.'],
+    fact: 'ic3',
+    sources: [['FTC: what to do if you were scammed', 'https://consumer.ftc.gov/articles/what-do-if-you-were-scammed'], ['FBI: Internet Crime Complaint Center', 'https://www.ic3.gov/']] },
+
+  { id: 'locked', color: '#0F766E', time: '2 min read', sits: ['fraud', 'cyber'],
+    title: 'Locked out of your email or social media',
+    summary: 'Get back in, kick the hacker out, and warn your contacts.',
+    now: ['Run your security software, delete anything suspicious, and restart your device.',
+      'Use the official account recovery page for your email or social media site.',
+      'Once you\'re in, change your password and sign out of all devices.',
+      'Tell friends and family not to click links or send money if "you" ask.'],
+    sections: [
+      { h: 'Close the doors', items: ['Turn on two-step sign-in (two-factor authentication).',
+        'Check that the recovery email and phone number are yours.',
+        'Look for email forwarding rules you didn\'t set, and check your sent and deleted folders.',
+        'On social media, look for posts or messages you didn\'t send and friends you don\'t know.'] },
+      { h: 'Get ready before it happens', items: ['Add a backup email and phone number to important accounts now.',
+        'Save backup codes from your two-step sign-in and keep them on paper.',
+        'Use a different strong password for each account. A password manager helps.'] }
+    ],
+    warn: ['Never pay someone who offers to "recover" your account. Use only the official recovery pages.',
+      'If your email was hacked, change your bank passwords too. Hackers use email to reset them.'],
+    fact: 'ic3',
+    sources: [['FTC: recover a hacked email or social media account', 'https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account']] }
 ];
 
 /* The page's data and behavior (ported from the clickable prototype). */
