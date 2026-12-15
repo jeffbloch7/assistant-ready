@@ -186,7 +186,8 @@
    Every number here comes from the linked source. */
 const SITS = [
   ['all', 'All situations'], ['power', 'Power outage'], ['winter', 'Winter storm'],
-  ['tornado', 'Tornado'], ['quake', 'Earthquake'], ['hurricane', 'Hurricane or flood']
+  ['tornado', 'Tornado'], ['quake', 'Earthquake'], ['hurricane', 'Hurricane or flood'],
+  ['heatwave', 'Heat wave'], ['smoke', 'Wildfire smoke'], ['cyber', 'Bank or internet outage']
 ];
 
 const HISTORY = {
@@ -202,9 +203,12 @@ const HISTORY = {
   rita: { yr: '2005', h: 'More than 3 million people on the road', t: 'Before Hurricane Rita, more than 3 million people left south and southeast Texas. Trips averaged 18 to 24 hours in jams that stretched for hundreds of miles, and 73 people died before the storm even arrived.', src: 'Texas Tribune', url: 'https://apps.texastribune.org/road-from-rita/taking-on-traffic' },
   irma: { yr: '2017', h: 'When the air conditioning failed', t: 'After Hurricane Irma, a nursing home in Hollywood, Florida lost its air conditioning, and eight residents died. Power for medical needs is worth planning for.', src: 'NPR', url: 'https://www.npr.org/sections/thetwo-way/2017/09/13/550695498/at-least-6-dead-at-florida-nursing-home-without-power-after-irma' },
   harvey: { yr: '2017', h: 'Sixty inches of rain', t: 'Hurricane Harvey dropped 60.58 inches of rain in Nederland, Texas, the most from a tropical storm in U.S. history, and flooded more than 300,000 buildings in southeast Texas.', src: 'NPR, citing the National Hurricane Center', url: 'https://www.npr.org/sections/thetwo-way/2018/01/25/580689546/harvey-the-most-significant-tropical-cyclone-rainfall-event-in-u-s-history' },
+  chicago: { yr: '1995', h: 'A heat wave that hit the isolated hardest', t: 'In July 1995, heat index values near 130°F gripped Chicago, and about 750 people died in five days. Most were older and low-income residents, many without air conditioning. Chicago now has its own heat warning system.', src: 'National Weather Service', url: 'https://vlab.noaa.gov/web/nws-heritage/-/great-chicago-heat-wave-of-1995' },
+  smoke: { yr: '2023', h: 'Smoke from Canada turned New York orange', t: 'On June 7, 2023, smoke from Canadian wildfires gave New York City its worst air since EPA records began in 1999, for a time the worst of any city on Earth. At least 61.8 million Americans breathed heavy smoke that day.', src: 'Axios', url: 'https://www.axios.com/2023/06/08/wildfire-smoke-air-quality-record' },
+  crowdstrike: { yr: '2024', h: 'One bad update stalled banks and airlines', t: 'On July 19, 2024, a faulty security update crashed about 8.5 million Windows computers. Banks, stores, rail networks and airlines around the world were disrupted. It was not an attack, just one mistake.', src: 'TechCrunch, citing Microsoft', url: 'https://techcrunch.com/2024/07/20/microsoft-says-8-5m-windows-devices-were-affected-by-crowdstrike-outage/' },
   pipeline: { yr: '2021', h: 'A cyberattack drained gas stations', t: 'A ransomware attack shut down the Colonial Pipeline. By May 11, almost 30% of North Carolina gas stations were dry, and about 70% in its largest metro areas. Panic buying made it worse.', src: 'Washington Times, citing GasBuddy data', url: 'https://m.washingtontimes.com/news/2021/may/12/nearly-70-gas-stations-go-dry-across-north-carolin/' }
 };
-const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'covid', 'texas', 'pipeline', 'jackson'];
+const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'chicago', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'covid', 'texas', 'pipeline', 'jackson', 'smoke', 'crowdstrike'];
 
 const SCAM_LINKS = [
   { name: 'FTC: report fraud', url: 'https://reportfraud.ftc.gov/', what: 'Report a scam to the Federal Trade Commission and get next steps.' },
@@ -335,7 +339,7 @@ const GUIDES = [
     fact: 'texas',
     sources: [['CDC: winter storm safety', 'https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html'], ['Ready.gov: winter weather', 'https://www.ready.gov/winter-weather']] },
 
-  { id: 'medical', color: '#B4235A', time: '3 min read', sits: ['power', 'winter', 'hurricane', 'tornado', 'quake'],
+  { id: 'medical', color: '#B4235A', time: '3 min read', sits: ['power', 'winter', 'heatwave', 'hurricane', 'tornado', 'quake'],
     title: 'Plan for medical needs during an outage',
     summary: 'Keep powered equipment running and medicines safe, or know when to move.',
     now: ['Charge medical devices and their backup batteries fully as soon as a storm is forecast.',
@@ -459,7 +463,92 @@ const GUIDES = [
     ],
     warn: ['Tap water may be unsafe after a strong quake. Use stored water, or treat it. See the water guide.'],
     fact: 'northridge',
-    sources: [['Ready.gov: earthquakes', 'https://www.ready.gov/earthquakes']] }
+    sources: [['Ready.gov: earthquakes', 'https://www.ready.gov/earthquakes']] },
+
+  { id: 'cash', color: '#1F6F4A', time: '2 min read', sits: ['cyber', 'power', 'hurricane'],
+    title: 'When cards and ATMs stop working',
+    summary: 'Keep a little cash, keep key papers handy, and know who to call.',
+    now: ['Keep a small amount of cash at home in a safe place, mostly in small bills.',
+      'Write down your bank, card and insurance phone numbers on paper.',
+      'Keep copies of your ID, insurance policies and medicine list where you can grab them.',
+      'If you can\'t make a payment, call your bank or lender before you miss it.'],
+    sections: [
+      { h: 'Why cash matters', items: ['"ATMs and credit cards may not work during a disaster." (Ready.gov) Stores, gas stations and pharmacies may take only cash when power or networks are down.',
+        'Small bills help, because shops may not be able to make change.'] },
+      { h: 'Papers to keep ready', items: ['ID: photo ID, birth certificates and Social Security cards, which you may need to apply for FEMA help.',
+        'Money and home: insurance policies, mortgage or lease records, and recent tax returns.',
+        'Health: doctor contacts, insurance cards, vaccination records and medicine lists.',
+        'Keep copies in a safe deposit box, on an external drive or in secure cloud storage, plus paper copies in a waterproof bag.'] },
+      { h: 'Set it up now', items: ['Build an emergency savings fund, even a small one, and add to it when you can.',
+        'If you get federal benefits, switch to direct deposit or the Direct Express card.',
+        'Check that your insurance covers your local risks. Most homeowners policies do not cover flooding.'] }
+    ],
+    warn: ['After a disaster, scammers pose as banks, charities and government agencies. Never give account or Social Security numbers to someone who contacted you first. See "Check it, report it" in Learn.'],
+    fact: 'crowdstrike',
+    sources: [['Ready.gov: financial preparedness', 'https://ready.gov/financial-preparedness']] },
+
+  { id: 'contact', color: '#2F6FDF', time: '2 min read', sits: ['cyber', 'power', 'winter', 'tornado', 'quake', 'hurricane'],
+    title: 'Stay in touch when phones and internet are down',
+    summary: 'Text instead of calling, save your battery, and have a backup plan on paper.',
+    now: ['Text instead of calling unless you\'re in danger. Texts often get through when calls don\'t. Don\'t keep redialing.',
+      'Keep calls short and save 911 for real emergencies.',
+      'Turn on battery saver and turn devices off when you don\'t need them.',
+      'Write key phone numbers on paper in case your phone dies.'],
+    sections: [
+      { h: 'Before it happens', items: ['Charge phones, spare batteries and power banks when bad weather is forecast.',
+        'Pick one out-of-town contact that everyone in the family checks in with. It can be easier to reach someone who is out of town.',
+        'Agree on a meeting place in case you can\'t reach each other at all.',
+        'Ask your local officials whether you can text 911 in your area.',
+        'Get a battery, solar or hand-crank radio so you can hear emergency news.'] },
+      { h: 'During an outage', items: ['Listen to local radio or TV for instructions.',
+        'Use the family message in Prepare to send one clear note: what happened, how you feel, and what you need.',
+        'If you have a landline, check its backup battery. If you have to leave home, forward it to your cell phone if you can.'] }
+    ],
+    warn: ['Charge phones from a car only with the car outside, never in a closed garage. See the car charging guide.'],
+    fact: 'blackout',
+    sources: [['FCC: communicating during an emergency', 'https://www.fcc.gov/sites/default/files/communicating_during_an_emergency_english.pdf'], ['FEMA: family communication plan (PDF)', 'https://www.nj.gov/njoem/plan-prepare/pdf/FEMA_family_communication_plan.pdf']] },
+
+  { id: 'cool', color: '#C2410C', time: '3 min read', sits: ['heatwave', 'power'],
+    title: 'Stay cool when the air conditioning is out',
+    summary: 'Find cool air, drink water, and know the signs of heat stroke.',
+    now: ['Go to a place with air conditioning. Dial 2-1-1 to find a cooling center near you.',
+      'Drink water through the day, and go easy on sugary drinks, caffeine and alcohol.',
+      'Take a cool bath or shower, or use wet cloths, to cool down.',
+      'Check on older neighbors, people living alone, and pets.'],
+    sections: [
+      { h: 'Use fans the right way', items: ['Fans help only when it\'s below 90°F indoors. Above 90°F, a fan can raise your body temperature.',
+        'Do outdoor chores in the coolest part of the day, and rest in the shade when you can.'] },
+      { h: 'Heat exhaustion: cool down now', items: ['Signs: heavy sweating, cold, pale and clammy skin, a fast weak pulse, nausea, cramps, weakness, dizziness, headache or fainting.',
+        'Move to a cool place, loosen clothes, use cool wet cloths, and sip water.',
+        'Get medical help if they are throwing up, it gets worse, or it lasts more than an hour.'] },
+      { h: 'Heat stroke: call 911', items: ['Signs: body temperature of 103°F or higher, hot red skin (dry or damp), a fast strong pulse, headache, confusion or passing out.',
+        'Call 911 right away. Move them somewhere cooler and cool them with wet cloths or a cool bath.',
+        'Do not give them anything to drink.'] }
+    ],
+    warn: ['Don\'t stop or change medicines because of heat without asking your doctor.',
+      'Never run a generator indoors to power air conditioning. See the generator guide.'],
+    fact: 'chicago',
+    sources: [['CDC: heat and your health', 'https://www.cdc.gov/heat-health/about/index.html'], ['CDC: heat-related illness (PDF)', 'https://cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf']] },
+
+  { id: 'smoke', color: '#5B5F66', time: '2 min read', sits: ['smoke'],
+    title: 'Protect your lungs from wildfire smoke',
+    summary: 'Check the air, make one clean room, and use the right mask.',
+    now: ['Check air quality at AirNow.gov. It can change a lot during the day.',
+      'Stay inside with windows and doors closed, and take it easy.',
+      'Set up one clean room with an air cleaner that doesn\'t make ozone.',
+      'If you must go out, wear an N95. Cloth masks don\'t stop smoke.'],
+    sections: [
+      { h: 'Make a clean room', items: ['Pick a room big enough for everyone, ideally with a bathroom nearby. Close the windows, doors and blinds.',
+        'Run a portable air cleaner. A homemade one works too: tape a furnace filter (MERV 13 is best) to a box fan.',
+        'If you have central air, use a MERV 13 filter or the best your system takes, set the fan to "On" and "Recirculate", and change the filter more often.'] },
+      { h: 'Keep indoor air clean', items: ['Don\'t smoke, vape, burn candles or incense, use a gas or wood stove, fry or broil food, or use aerosol sprays.',
+        'Vacuum only with a HEPA filter.'] },
+      { h: 'Outside', items: ['Move outdoor work and exercise to a day when the air is better.',
+        'Pets and livestock feel smoke too. Bring pets inside.'] }
+    ],
+    warn: ['Smoke is hardest on children and teens, adults over 65, pregnant women, and anyone with heart or lung disease such as asthma or COPD. If you have trouble breathing or chest pain, get medical help.'],
+    fact: 'smoke',
+    sources: [['EPA: wildfires and indoor air', 'https://epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq'], ['AirNow: when smoke is in the air', 'https://www.airnow.gov/wildfires/when-smoke-is-in-the-air/'], ['AirNow: be smoke ready', 'https://www.airnow.gov/wildfires/be-smoke-ready']] }
 ];
 
 /* The page's data and behavior (ported from the clickable prototype). */
