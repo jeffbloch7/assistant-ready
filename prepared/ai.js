@@ -64,22 +64,22 @@
     var a = +store('gwp-ai-stance-start') || 0, b = +store('gwp-ai-stance-end') || 0;
     if (!a || !b) return '';
     var la = STANCES[a - 1].label, lb = STANCES[b - 1].label;
-    var msg = a === b ? 'You ended where you started: <strong>' + esc(la) + '</strong>. Now you know the strongest arguments against your view, too.'
-      : 'You moved from <strong>' + esc(la) + '</strong> to <strong>' + esc(lb) + '</strong>. Changing your mind when you learn more is a strength, not a weakness.';
+    var msg = a === b ? 'You ended where you started: <strong>' + esc(la) + '</strong>. Now you have seen the other perspectives, too.'
+      : 'You moved from <strong>' + esc(la) + '</strong> to <strong>' + esc(lb) + '</strong>. Seeing more perspectives often shifts where we stand.';
     return '<div class="ai-compare">' + msg + '</div>';
   }
 
   function viewStart() {
     var h = '<section class="ai-hero"><p class="ai-kicker">A 10-level guide</p>' +
       '<h1>AI or <span class="ai-grad">not AI</span>?</h1>' +
-      '<p class="ai-lead">Is artificial intelligence good for people? Who should control it? Ten short levels take you from "what is AI?" to the debate happening between tech CEOs and the scientists who want it switched off.</p>' +
+      '<p class="ai-lead">Is artificial intelligence good for people? Who should control it? Ten short levels take you from "what is AI?" to the debate happening between tech CEOs and the scientists who want it switched off. The goal is not to win an argument. It is to see both sides and understand other people\'s perspectives.</p>' +
       '<div class="ai-cta"><a class="ai-btn" href="#level-1">Start at Level 1</a><a class="ai-btn ai-btn-o" href="#cheat-sheet">Cheat sheet</a></div></section>';
     h += '<div class="ai-card">' + stancePicker('gwp-ai-stance-start', 'Before you start: where do you stand right now?') + '</div>';
     h += '<div class="ai-card"><h2>How the levels work</h2><ul class="ai-how">' +
       '<li><strong>Levels 1 to 3:</strong> what AI is, how chatbots work, and how AI already touches your life.</li>' +
       '<li><strong>Levels 4 to 6:</strong> jobs, the "doing what we mean" problem, and the seven camps in the debate.</li>' +
       '<li><strong>Levels 7 to 10:</strong> power and politics, the serious risk arguments, how to reason about odds and values, today\'s rules, and a full debate.</li></ul>' +
-      '<p>Every level has the best case from <span class="ai-tag ai-tag-w">Worried</span> and <span class="ai-tag ai-tag-h">Hopeful</span> sides, words in quote marks that link to where they were said, and a <strong>The debate</strong> box with lines you can actually use.</p>' +
+      '<p>Every level shows both the <span class="ai-tag ai-tag-w">Worried</span> and <span class="ai-tag ai-tag-h">Hopeful</span> sides, words in quote marks that link to where they were said, and a <strong>The debate</strong> box with lines you can actually use.</p>' +
       '<p class="ai-small">We do not tell you what to think. Facts checked ' + esc(D.asOf) + '. AI changes fast, so check the sources.</p></div>';
     h += '<h2 class="ai-h2">Jump to a level</h2>' + levelIndex(0);
     h += shareBox('start', 'AI or not AI: a 10-level guide to the AI debate', '');
@@ -100,7 +100,7 @@
     l.body.forEach(function (b) { h += '<section class="ai-card"><h2>' + esc(b.h) + '</h2>' + b.html + '</section>'; });
 
     if (l.camps) {
-      h += '<section class="ai-card"><h2>The seven camps, at their strongest</h2><div class="ai-camps">';
+      h += '<section class="ai-card"><h2>The seven camps, as their supporters see it</h2><div class="ai-camps">';
       l.camps.forEach(function (c) {
         h += '<div class="ai-camp" style="border-top-color:' + c.color + '"><h3>' + esc(c.name) + '</h3><p class="ai-small">' + esc(c.who) + '</p><p>' + esc(c.view) + '</p>' +
           (c.quote ? '<blockquote>' + esc(c.quote) + ' <cite>' + link(c.qsrc, c.qurl) + '</cite></blockquote>' : '<p class="ai-small">Read more: ' + link(c.qsrc, c.qurl) + '</p>') + '</div>';
@@ -115,7 +115,7 @@
       h += '</div></section>';
     }
     if (l.debate) {
-      h += '<section class="ai-card"><h2>The big debate</h2><p>Three characters on stage, plus a question from the audience. They are <strong>composites, not real people</strong>: every line is built from things real leaders and scientists have said or written, and the links under each line show where. Judge them on their arguments, not their confidence.</p><div class="ai-debate">';
+      h += '<section class="ai-card"><h2>The big debate</h2><p>Three characters on stage, plus a question from the audience. They are <strong>composites, not real people</strong>: every line is built from things real leaders and scientists have said or written, and the links under each line show where. Notice where they agree as well as where they differ.</p><div class="ai-debate">';
       l.debate.forEach(function (d) {
         var w = WHO[d.who];
         h += '<div class="ai-line ai-line-' + d.who + '"><div class="ai-who" style="color:' + w.color + '">' + esc(w.name) + ' <span>' + esc(w.role) + '</span></div><p>' + esc(d.line) + '</p>' +
@@ -148,9 +148,8 @@
     var h = '<div class="ai-level-head"><p class="ai-kicker">Printable · one page to keep handy</p><h1 tabindex="-1" id="ai-title">AI debate cheat sheet</h1></div>';
     h += '<section class="ai-card"><h2>Numbers worth knowing</h2><div class="ai-nums">' +
       c.numbers.map(function (n) { return '<div><strong>' + esc(n[0]) + '</strong><span>' + esc(n[1]) + '</span></div>'; }).join('') + '</div></section>';
-    h += '<section class="ai-card"><h2>Questions to ask each side</h2><div class="ai-asks">' +
+    h += '<section class="ai-card"><h2>Questions to understand each side</h2><div class="ai-asks">' +
       c.ask.map(function (a) { return '<div><h3>' + esc(a[0]) + '</h3>' + list(a[1]) + '</div>'; }).join('') + '</div></section>';
-    h += '<section class="ai-card"><h2>How to argue well</h2><ol><li><strong>Steelman first:</strong> say their view so well they agree with your summary.</li><li><strong>Ask for numbers:</strong> how likely, and by when?</li><li><strong>Find the crux:</strong> what would change your mind?</li><li><strong>Split facts from values:</strong> "will it happen?" is different from "is that OK?"</li><li><strong>Go deep on one point</strong> instead of firing off ten.</li></ol></section>';
     h += '<section class="ai-card"><h2>Key words</h2><dl class="ai-terms ai-terms-cols">';
     LEVELS.forEach(function (l) { l.terms.forEach(function (t) { h += '<dt>' + esc(t[0]) + ' <span class="ai-small">(Level ' + l.n + ')</span></dt><dd>' + esc(t[1]) + '</dd>'; }); });
     h += '</dl></section>';

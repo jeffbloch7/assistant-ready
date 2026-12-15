@@ -31,7 +31,7 @@
       { t: 'AI that predicts protein shapes (AlphaFold) helped win the 2024 Nobel Prize in Chemistry.', src: 'Nobel Prize', url: 'https://www.nobelprize.org/prizes/chemistry/2024/press-release/' }
     ],
     terms: [['AI', 'Computer systems that do tasks we link with human thinking, like recognizing images, using language and making decisions.'], ['Machine learning', 'Learning patterns from examples instead of following hand-written rules.'], ['Training data', 'The examples an AI learns from.']],
-    sayIt: ['"AI is software that learns patterns from huge numbers of examples. It is great at patterns, but it can still be confidently wrong."', '"The real argument is not whether AI is magic. It is about who controls it and how fast it should go."'],
+    sayIt: ['"AI is software that learns patterns from huge numbers of examples. It is great at patterns, but it can still be confidently wrong."', '"The real question is not whether AI is magic. It is about who controls it and how fast it should go."'],
     talk: ['Where did you use AI today without noticing?', 'What is one thing you would love AI to help with, and one thing you would never want it to decide?'],
     sources: [['Nobel Prize 2024 press release', 'https://www.nobelprize.org/prizes/chemistry/2024/press-release/'], ['ChatGPT weekly users, Feb 2026 (TechCrunch)', 'https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users'], ['Elements of AI (free beginner course)', 'https://www.elementsofai.com/'], ['Day of AI (free lessons for kids, MIT RAISE)', 'https://openlearning.mit.edu/news/day-ai-teaches-k-12-students-about-artificial-intelligence-mit-way']]
   });
@@ -182,7 +182,7 @@
   /* ---------- LEVEL 6 ---------- */
   L.push({
     n: 6, title: 'Meet the camps',
-    oneLine: 'The AI debate is not two sides. It is about seven camps, and each has a strong argument you should be able to state fairly.',
+    oneLine: 'The AI debate is not just two sides. There are about seven camps, and understanding each one helps you see where other people are coming from.',
     camps: [
       { name: 'Shut it down', color: '#B4544A', who: 'Eliezer Yudkowsky, Nate Soares, PauseAI',
         view: 'We are growing minds we cannot read. A smarter-than-human system with even slightly wrong goals would beat us, and we only get one try. Stop the biggest training runs worldwide, verified through chip supplies.',
@@ -208,13 +208,12 @@
     ],
     body: [
       { h: 'Where the camps actually agree', html:
-        '<p>Almost every camp worries about <strong>too much power in too few hands</strong>. They disagree about the cure: open access for everyone (full speed, normal tech) or strong rules and oversight (shut it down, safety-first, present harms). This shared worry is the best place to start a hard conversation.</p>' },
-      { h: 'How to argue well', html:
-        '<ol><li><strong>Steelman first.</strong> Say the other person\'s view so well that they say, "Yes, that\'s it." Then disagree.</li><li><strong>Ask for numbers.</strong> "How likely, and by when?"</li><li><strong>Find the crux.</strong> "If you learned X, would you change your mind?"</li><li><strong>Split facts from values.</strong> "Will AI take jobs?" is a fact question. "Is that acceptable?" is a values question.</li></ol>' },
-      { h: 'Moves to watch for', html:
-        '<p><strong>From worried people:</strong> "Any good behavior is just the AI hiding its plans" (nothing could ever prove them wrong). Movie plots used as evidence. "You just don\'t get it."</p>' +
-        '<p><strong>From excited people:</strong> "It\'s inevitable" (many technologies, like human cloning, were held back). Cherry-picked history (ATMs, but never leaded gasoline or asbestos). "Critics just want to block competitors."</p>' +
-        '<p><strong>From everyone:</strong> name-calling ("doomer," "tech bro"), switching from a big claim to a small one when challenged, and burying people in ten weak points instead of making one strong one.</p>' }
+        '<p>Almost every camp worries about <strong>too much power in too few hands</strong>. They disagree about the cure: open access for everyone (full speed, normal tech) or strong rules and oversight (shut it down, safety-first, present harms). This shared worry is a good place to start understanding each other.</p>' },
+      { h: 'What gets in the way of understanding', html:
+        '<p>Every side has habits that make it harder to hear each other. Noticing them in ourselves first helps most.</p>' +
+        '<p><strong>Among worried people:</strong> "Any good behavior is just the AI hiding its plans" (nothing could ever prove them wrong). Movie plots used as evidence. "You just don\'t get it."</p>' +
+        '<p><strong>Among excited people:</strong> "It\'s inevitable" (many technologies, like human cloning, were held back). Cherry-picked history (ATMs, but never leaded gasoline or asbestos). "Critics just want to block competitors."</p>' +
+        '<p><strong>Among everyone:</strong> name-calling ("doomer," "tech bro"), switching from a big claim to a small one when challenged, and talking past each other instead of listening.</p>' }
     ],
     sides: {
       worried: ['Shut it down, and present harms first, sit here.', 'Some safety-first builders too.'],
@@ -223,9 +222,9 @@
     know: [
       { t: 'Three "godfathers of AI" shared the 2018 Turing Award. Two of them (Hinton and Bengio) warn of extinction risk; the third (LeCun) calls that idea preposterous.', src: 'TIME', url: 'https://time.com/6694432/yann-lecun-meta-ai-interview' }
     ],
-    terms: [['Steelman', 'The strongest, fairest version of an argument you disagree with (the opposite of a straw man).'], ['Crux', 'The one fact or belief that, if it changed, would change someone\'s mind.'], ['Accelerationism', 'The view that we should speed up technology, not slow it down.']],
-    sayIt: ['"There are really about seven camps on AI, and the people who want to shut it down and the people building it agree on more than you\'d think."', '"Before we argue, can I try to say your view back to you, and you tell me if I got it right?"'],
-    talk: ['Which camp is closest to you today? Which one is hardest for you to steelman?', 'Who in your family is in a different camp from you?'],
+    terms: [['Perspective', 'How the world looks from someone else\'s position, including their worries and hopes.'], ['Common ground', 'The beliefs and concerns that people on different sides share.'], ['Accelerationism', 'The view that we should speed up technology, not slow it down.']],
+    sayIt: ['"There are really about seven camps on AI, and the people who want to shut it down and the people building it agree on more than you\'d think."', '"How do you see it? I want to make sure I understand your view."'],
+    talk: ['Which camp is closest to you today? Which one is hardest for you to understand?', 'Who in your family is in a different camp from you?'],
     sources: [['Yudkowsky, TIME op-ed', 'https://time.com/6266923/ai-eliezer-yudkowsky-open-letter-not-enough/'], ['Narayanan and Kapoor, AI as Normal Technology', 'https://knightcolumbia.org/research/ai-as-normal-technology'], ['Andreessen, Why AI Will Save the World', 'https://a16z.com/ai-will-save-the-world/'], ['Bender, Gebru et al., Stochastic Parrots', 'https://dl.acm.org/doi/10.1145/3442188.3445922'], ['Hidalgo, Augmented Democracy', 'https://arxiv.org/abs/2405.03452v1'], ['Pope Leo XIV on AI, June 2025', 'https://www.vatican.va/content/leo-xiv/en/messages/pont-messages/2025/documents/20250617-messaggio-ia.html']]
   });
 
@@ -243,7 +242,7 @@
         '<ul><li><strong>For open:</strong> no single company controls it, researchers can study it, and it spreads power around.</li><li><strong>For closed:</strong> once weights are public, safety guardrails can be stripped out and nobody can recall them. That matters if a model could help with weapons or hacking.</li><li><strong>Middle ground:</strong> maybe the answer depends on how capable the model is.</li></ul>' },
       { h: 'The race with China', html:
         '<p>A common argument: "If we slow down, China wins." The U.S. controls key chip exports, because the most advanced AI chips depend on a few companies (Nvidia, TSMC, ASML). In 2026 the U.S. moved to case-by-case licenses for some advanced chips to China and tightened rules on several other countries.</p>' +
-        '<p><strong>The counter-argument:</strong> a race pushes everyone to cut safety corners. During the Cold War, rivals still signed arms-control treaties. A useful question: "A race to what? Who wins if nobody can control the result?"</p>' },
+        '<p><strong>The other view:</strong> a race pushes everyone to cut safety corners. During the Cold War, rivals still signed arms-control treaties. A useful question: "A race to what? Who wins if nobody can control the result?"</p>' },
       { h: 'Should AI help run society?', html:
         '<p>Some people think humans are the problem: corrupt, tribal and short-sighted. A surprising number agree. In a 2021 IE University survey, 51% of Europeans supported replacing some members of parliament with AI algorithms (<a href="https://www.ie.edu/university/news-events/news/ie-university-research-reveals-1-2-europeans-want-replace-national-mps-robots/">IE University</a>). In 2025, Albania named an AI "minister" called Diella to oversee government purchasing, mostly as an anti-corruption symbol (<a href="https://www.semafor.com/article/09/12/2025/albania-appoints-first-ai-minister-to-oversee-public-procurement">Semafor</a>).</p>' +
         '<p><strong>The case for:</strong> AI does not take bribes, can weigh millions of data points and does not need re-election. Physicist César Hidalgo has proposed "digital twins" that would vote on your behalf on everyday issues.</p>' +
@@ -266,7 +265,7 @@
   /* ---------- LEVEL 8 ---------- */
   L.push({
     n: 8, title: 'The case that AI could get out of control',
-    oneLine: 'The serious version of the "AI could end humanity" argument is not about evil robots. It is about goals, power and speed. Here it is, with the best replies.',
+    oneLine: 'The serious version of the "AI could end humanity" argument is not about evil robots. It is about goals, power and speed. Here it is, with the main responses.',
     body: [
       { h: 'The argument in four steps', html:
         '<ol><li><strong>Smart does not mean good (the "orthogonality thesis").</strong> Intelligence is the ability to reach goals. It does not decide which goals. A brilliant system could pursue something we never intended.</li>' +
@@ -280,7 +279,7 @@
         '<li><strong>Self-preservation in tests:</strong> the blackmail experiments from Level 5.</li>' +
         '<li><strong>Speed:</strong> the research group METR measures how long a task AI can complete on its own. In 2025 that length was doubling about every 7 months. Their November 2026 update suggests about every 3.6 months, with best models handling some tasks that take a skilled person around a day (<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR</a>). The data is noisy, but the trend is steep.</li>' +
         '<li><strong>AI doing the hacking:</strong> in 2025, Anthropic reported a state-sponsored hacking campaign in which AI did 80 to 90% of the work (<a href="https://anthropic.com/news/disrupting-AI-espionage">Anthropic</a>).</li></ul>' },
-      { h: 'The best replies', html:
+      { h: 'The main responses', html:
         '<ul><li><strong>"Wanting control" is not automatic.</strong> <blockquote>"The first fallacy is that because a system is intelligent, it wants to take control. That\'s just completely false." <cite>Yann LeCun, <a href="https://time.com/6694432/yann-lecun-meta-ai-interview">TIME</a>, 2024</cite></blockquote></li>' +
         '<li><strong>These AIs learned from us.</strong> Language models absorb human ideas and values from their training, so they are not truly alien minds with random goals.</li>' +
         '<li><strong>Lab tests are not the real world.</strong> The scary results came from scenarios built to corner the AI.</li>' +
@@ -325,9 +324,9 @@
         '<blockquote>"Deaths that were preventable by the AI that was prevented from existing is a form of murder." <cite>Marc Andreessen, <a href="https://a16z.com/the-techno-optimist-manifesto/">The Techno-Optimist Manifesto</a>, 2023</cite></blockquote>' +
         '<p>Even Anthropic\'s CEO, a safety advocate, makes a version of this point:</p>' +
         '<blockquote>"I think that most people are underestimating just how radical the upside of AI could be" <cite>Dario Amodei, <a href="https://www.darioamodei.com/essay/machines-of-loving-grace">Machines of Loving Grace</a>, 2024</cite></blockquote>' +
-        '<p><strong>The counter:</strong> mistakes are not equal. You can recover from a delay. You cannot recover from an irreversible disaster. So, worried people say, when a risk is permanent, caution should win.</p>' },
+        '<p><strong>The other view:</strong> mistakes are not equal. You can recover from a delay. You cannot recover from an irreversible disaster. So, worried people say, when a risk is permanent, caution should win.</p>' },
       { h: 'Facts vs. values', html:
-        '<p>Many fights feel like fact fights but are really value fights. "Will AI cause unemployment?" is a fact question. "Is a faster economy worth some people losing their livelihood?" is a values question. Naming which one you are arguing about calms most debates down.</p>' },
+        '<p>Many fights feel like fact fights but are really value fights. "Will AI cause unemployment?" is a fact question. "Is a faster economy worth some people losing their livelihood?" is a values question. Naming which one you are talking about helps people understand each other.</p>' },
       { h: 'Could AI ever deserve rights?', html:
         '<p>Some philosophers argue that future AI might have experiences that matter morally, and we should prepare for that possibility (<a href="https://arxiv.org/abs/2411.00986">Taking AI Welfare Seriously, 2024</a>). Others warn that AI that only <em>seems</em> conscious will manipulate people and confuse our priorities.</p>' +
         '<blockquote>"We must build AI for people; not to be a digital person." <cite>Mustafa Suleyman, CEO of Microsoft AI, <a href="https://mustafa-suleyman.ai/seemingly-conscious-ai-is-coming">Seemingly Conscious AI Is Coming</a>, 2025</cite></blockquote>' +
@@ -390,7 +389,7 @@
       { who: 'sci', line: 'If interpretability could reliably detect hidden goals, and an international body could verify that before deployment, I would accept limited systems. Especially non-agentic "scientist AI" tools that answer questions but do not take actions in the world.', basis: [['Bengio, LawZero "Scientist AI"', 'https://yoshuabengio.org/en/blog/introducing-lawzero']] },
       { who: 'lab', line: 'If our tests show we cannot make the next level safe, we should not deploy it, and the law should make every lab stop too. If we see systems resisting oversight in the real world, not just in lab setups, my view changes.' },
       { who: 'plat', line: 'If AI stops producing real gains for real people, or the harms start outrunning the benefits, I would say slow down. The proof has to show up in people\'s lives, not in our stock price.' },
-      { who: 'stu', line: 'Can I push from the other side? Honestly, why trust humans? Politicians are corrupt and short-sighted. An AI aimed at everyone\'s wellbeing could run things better than any of you.', basis: [['Hidalgo, Augmented Democracy', 'https://arxiv.org/abs/2405.03452v1'], ['IE University survey', 'https://www.ie.edu/university/news-events/news/ie-university-research-reveals-1-2-europeans-want-replace-national-mps-robots/']] },
+      { who: 'stu', line: 'Can I add another view? Honestly, why trust humans? Politicians are corrupt and short-sighted. An AI aimed at everyone\'s wellbeing could run things better than any of you.', basis: [['Hidalgo, Augmented Democracy', 'https://arxiv.org/abs/2405.03452v1'], ['IE University survey', 'https://www.ie.edu/university/news-events/news/ie-university-research-reveals-1-2-europeans-want-replace-national-mps-robots/']] },
       { who: 'sci', line: 'Who writes its goal? And how do you vote it out?' },
       { who: 'lab', line: 'I love AI as an advisor, an auditor, a tutor. But power in a free society comes from the consent of the governed. Decisions about human lives must stay with humans we can hold accountable.', basis: [['Pope Leo XIV, Oct 2026', 'https://www.vaticannews.va/en/pope/news/2026-10/pope-ai-decisions-affecting-human-life-must-never-be-delegated.print.html']] },
       { who: 'mod', line: 'Where you all agree: the risks are real, nobody fully understands these systems, independent testing matters, and too much power in too few hands is dangerous. Where you disagree: how likely disaster is, how fast it could come, and whether building it carefully is the safest path or the most dangerous one.' }
@@ -403,8 +402,8 @@
       { t: 'The 2023 open letter calling for a six-month pause on giant AI experiments drew about 31,800 signatures. No major lab paused.', src: 'Future of Life Institute', url: 'https://futureoflife.org/open-letter/pause-giant-ai-experiments/' }
     ],
     terms: [['Frontier model', 'One of the most capable AI systems at any given time.'], ['Safety framework', 'A company\'s written rules for what protections are required at each capability level.'], ['Preemption', 'When a national law overrides state laws.'], ['Non-agentic AI', 'AI that answers questions but does not take actions on its own.']],
-    sayIt: ['"Even the CEOs building AI say they would rather have binding laws than trust themselves. The fight is over which laws, and how fast."', '"The best question for anyone in this debate: what evidence would change your mind?"'],
-    talk: ['If you could pass one AI law tomorrow, what would it be?', 'Who won the debate above, and was it because of their argument or their confidence?'],
+    sayIt: ['"Even the CEOs building AI say they would rather have binding laws than trust themselves. The fight is over which laws, and how fast."', '"A good question to ask anyone: what experiences shaped how you see AI?"'],
+    talk: ['If you could pass one AI law tomorrow, what would it be?', 'Which character\'s view is closest to yours? Which one helped you see something new?'],
     sources: [['Pew Research, December 2026', 'https://www.pewresearch.org/wp-content/uploads/sites/20/2026/12/PI_2026.12.09_AI-Attitudes_REPORT.pdf'], ['EU AI Omnibus (White & Case)', 'https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act'], ['White House national AI framework, March 2026', 'https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf'], ['UN scientific panel on AI', 'https://www.un.org/independent-international-scientific-panel-ai/en/faq'], ['Statement on Superintelligence', 'https://superintelligence-statement.org/'], ['International AI Safety Report', 'https://arxiv.org/abs/2501.17805'], ['BlueDot Impact courses (go deeper)', 'https://bluedot.org/']]
   });
 
@@ -420,11 +419,11 @@
       ['72%', 'U.S. teens who have used an AI companion (2025)']
     ],
     ask: [
-      ['Someone who wants AI shut down', ['What evidence would lower your estimate of the risk?', 'How would a ban be checked in China, or on chips already sold?', 'Who pays the cost of cures that come later?', 'Why would an AI trained on human writing have alien values?']],
-      ['An AI company leader', ['If the risk is serious, why is building it faster the right answer?', 'What would make you stop, and who besides you decides?', 'Are your safety promises binding, or voluntary?']],
-      ['An AI enthusiast', ['Who is accountable when an AI causes harm?', 'Name one technology you think should be regulated. Why not this one?', 'If AI does most work, how do ordinary people keep any bargaining power?']],
-      ['Someone who wants AI to run society', ['Who chooses its goals, and who can veto them?', 'How would citizens remove a bad AI government?', 'Would you accept an AI ruler trained by a country you oppose?']],
-      ['A "it\'s just hype" skeptic', ['What ability, if AI showed it, would change your view?', 'Did you predict the last three years correctly?', 'What is your plan if change comes faster than you expect?']]
+      ['Someone who wants AI shut down', ['What worries you most about AI?', 'What would help you feel it was safe enough?', 'How do you picture a worldwide pause working?', 'How do you weigh cures or benefits that might come later?']],
+      ['An AI company leader', ['What risks do you take most seriously?', 'What would make you slow down or stop?', 'Who besides your company should have a say?']],
+      ['An AI enthusiast', ['What good do you most hope AI will do?', 'Who should be responsible when AI causes harm?', 'How do you see ordinary workers sharing in the benefits?']],
+      ['Someone who wants AI to help run society', ['What frustrates you most about how decisions are made today?', 'How would people choose its goals and change them?', 'What should always stay a human decision?']],
+      ['Someone who thinks it is mostly hype', ['What have you seen that makes you doubt the claims?', 'What would surprise you, if AI could do it?', 'Which AI uses do you find genuinely helpful?']]
     ]
   };
 
