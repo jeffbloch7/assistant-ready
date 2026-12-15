@@ -8,7 +8,7 @@
 
   /* ---------- LEVEL 1 ---------- */
   L.push({
-    n: 1, title: 'What is AI, anyway?', reader: 'Anyone, age 12 and up', minutes: 5,
+    n: 1, title: 'What is AI, anyway?',
     oneLine: 'AI is software that learns patterns from lots of examples, instead of only following rules a person wrote.',
     body: [
       { h: 'The simple version', html:
@@ -31,14 +31,14 @@
       { t: 'AI that predicts protein shapes (AlphaFold) helped win the 2024 Nobel Prize in Chemistry.', src: 'Nobel Prize', url: 'https://www.nobelprize.org/prizes/chemistry/2024/press-release/' }
     ],
     terms: [['AI', 'Computer systems that do tasks we link with human thinking, like recognizing images, using language and making decisions.'], ['Machine learning', 'Learning patterns from examples instead of following hand-written rules.'], ['Training data', 'The examples an AI learns from.']],
-    dinner: ['"AI is software that learns patterns from huge numbers of examples. It is great at patterns, but it can still be confidently wrong."', '"The real argument is not whether AI is magic. It is about who controls it and how fast it should go."'],
+    sayIt: ['"AI is software that learns patterns from huge numbers of examples. It is great at patterns, but it can still be confidently wrong."', '"The real argument is not whether AI is magic. It is about who controls it and how fast it should go."'],
     talk: ['Where did you use AI today without noticing?', 'What is one thing you would love AI to help with, and one thing you would never want it to decide?'],
     sources: [['Nobel Prize 2024 press release', 'https://www.nobelprize.org/prizes/chemistry/2024/press-release/'], ['ChatGPT weekly users, Feb 2026 (TechCrunch)', 'https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users'], ['Elements of AI (free beginner course)', 'https://www.elementsofai.com/'], ['Day of AI (free lessons for kids, MIT RAISE)', 'https://openlearning.mit.edu/news/day-ai-teaches-k-12-students-about-artificial-intelligence-mit-way']]
   });
 
   /* ---------- LEVEL 2 ---------- */
   L.push({
-    n: 2, title: 'How chatbots really work', reader: 'Teens and up', minutes: 6,
+    n: 2, title: 'How chatbots really work',
     oneLine: 'A chatbot is a giant word-prediction machine that has read a huge amount of text. Even its makers cannot fully explain how it does what it does.',
     body: [
       { h: 'A super-powered autocomplete', html:
@@ -66,14 +66,14 @@
       { t: 'In July 2025, Google DeepMind\'s Gemini Deep Think scored 35 out of 42 at the International Math Olympiad, a gold-medal score.', src: 'Google DeepMind', url: 'https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/' }
     ],
     terms: [['Large language model (LLM)', 'A very large AI trained to predict the next word across huge amounts of text.'], ['Neural network', 'Layers of simple math units linked by adjustable strengths, loosely inspired by the brain.'], ['Hallucination', 'A confident answer that is false.'], ['Interpretability', 'Research into what is actually going on inside an AI.']],
-    dinner: ['"A chatbot predicts the next word. It is so good at it that it can do real math, but it can still invent a fake quote with a straight face."', '"Even the companies that make these systems say they do not fully understand how they work inside."'],
+    sayIt: ['"A chatbot predicts the next word. It is so good at it that it can do real math, but it can still invent a fake quote with a straight face."', '"Even the companies that make these systems say they do not fully understand how they work inside."'],
     talk: ['Have you ever caught a chatbot making something up?', 'If nobody fully understands how it works, should we use it for important decisions?'],
     sources: [['Amodei, The Urgency of Interpretability', 'https://www.darioamodei.com/post/the-urgency-of-interpretability'], ['Gender Shades study', 'http://gendershades.org/'], ['Google DeepMind, Math Olympiad gold', 'https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/']]
   });
 
   /* ---------- LEVEL 3 ---------- */
   L.push({
-    n: 3, title: 'AI in everyday life: the good and the tricky', reader: 'Teens and up', minutes: 7,
+    n: 3, title: 'AI in everyday life: the good and the tricky',
     oneLine: 'AI is already saving lives in hospitals and classrooms, and it is already being used to scam, fake and manipulate. Both are true at once.',
     body: [
       { h: 'Real good, with real evidence', html:
@@ -102,14 +102,14 @@
       { t: 'In the Swedish trial, AI screening also meant fewer cancers were missed between screenings (82 vs. 93).', src: 'Lund University', url: 'https://www.lunduniversity.lu.se/article/ai-support-breast-cancer-screening-fewer-missed-cancer-cases' }
     ],
     terms: [['Deepfake', 'A fake video, photo or voice made with AI to look or sound real.'], ['Voice cloning', 'Copying someone\'s voice from a short recording.'], ['AI companion', 'A chatbot designed to act like a friend or partner.']],
-    dinner: ['"AI is already finding cancers that doctors miss, and it is already being used to fake people\'s voices to steal money. Both are true."', '"Let\'s pick a family code word, just in case someone fakes one of our voices."'],
+    sayIt: ['"AI is already finding cancers that doctors miss, and it is already being used to fake people\'s voices to steal money. Both are true."', '"Let\'s pick a family code word, just in case someone fakes one of our voices."'],
     talk: ['Would you trust an AI to read your medical scan if it was more accurate than a doctor?', 'Should AI companions be allowed for kids? With what limits?'],
     sources: [['Lund University, AI breast screening', 'https://www.lunduniversity.lu.se/article/ai-support-breast-cancer-screening-fewer-missed-cancer-cases'], ['World Bank, AI tutoring in Nigeria', 'https://blogs.worldbank.org/en/education/From-chalkboards-to-chatbots-Transforming-learning-in-Nigeria'], ['FBI AI fraud figures (SecureWorld summary)', 'https://www.secureworld.io/industry-news/ai-enabled-fraud-topped-893m-fbi'], ['Common Sense Media, teens and AI companions', 'https://about.commonsensemedia.org/press-room/press-releases/nearly-3-in-4-teens-have-used-ai-companions-new-national-survey-finds'], ['IEA, Energy and AI', 'https://www.iea.org/reports/energy-and-ai/executive-summary'], ['FTC: family emergency scams', 'https://consumer.ftc.gov/scams/family-emergency-scams']]
   });
 
   /* ---------- LEVEL 4 ---------- */
   L.push({
-    n: 4, title: 'Jobs, money and lessons from history', reader: 'High school and up', minutes: 8,
+    n: 4, title: 'Jobs, money and lessons from history',
     oneLine: 'Every big technology has killed some jobs and created others. The debate is whether AI is just the next one, or something new.',
     body: [
       { h: 'We have been here before', html:
@@ -140,14 +140,14 @@
       { t: 'Workers in the least AI-exposed jobs saw employment grow about 10% from late 2022 to mid-2026, while young workers in the most exposed jobs saw it fall.', src: 'Stanford Digital Economy Lab', url: 'https://digitaleconomy.stanford.edu/news/canariesaug26/' }
     ],
     terms: [['Automation', 'Machines doing tasks people used to do.'], ['Exposure', 'How much of a job\'s tasks AI could do or change.'], ['Productivity', 'How much work gets done per hour.']],
-    dinner: ['"AI usually replaces tasks, not whole jobs. But the first people it is squeezing are young people trying to get their first job."', '"Every generation has feared machines would end work. The honest answer is: maybe this time is different, and we should prepare either way."'],
+    sayIt: ['"AI usually replaces tasks, not whole jobs. But the first people it is squeezing are young people trying to get their first job."', '"Every generation has feared machines would end work. The honest answer is: maybe this time is different, and we should prepare either way."'],
     talk: ['Which parts of your job (or a job you want) could AI do? Which parts could it never do?', 'If AI makes companies much richer, how should that wealth be shared?'],
     sources: [['Stanford, Canaries in the Coal Mine update', 'https://digitaleconomy.stanford.edu/news/canariesaug26/'], ['IMF on AI and jobs', 'https://www.imf.org/en/Blogs/Articles/2024/01/14/ai-will-transform-the-global-economy-lets-make-sure-it-benefits-humanity'], ['Brynjolfsson et al., Generative AI at Work', 'https://www.nber.org/papers/w31161'], ['METR developer study', 'https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/'], ['WEF Future of Jobs 2025', 'https://www.weforum.org/press/2025/01/future-of-jobs-report-2025-78-million-new-job-opportunities-by-2030-but-urgent-upskilling-needed-to-prepare-workforces/']]
   });
 
   /* ---------- LEVEL 5 ---------- */
   L.push({
-    n: 5, title: 'Getting AI to do what we mean', reader: 'High school and up', minutes: 8,
+    n: 5, title: 'Getting AI to do what we mean',
     oneLine: 'The hardest part of AI safety is not stopping evil robots. It is getting a powerful system to want what we actually meant, not just what we said.',
     body: [
       { h: 'The King Midas problem', html:
@@ -174,14 +174,14 @@
       { t: 'After special training, OpenAI and Apollo Research cut one model\'s sneaky "covert actions" in tests from 13% to 0.4%. But the models also got better at noticing they were being tested.', src: 'OpenAI', url: 'https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/' }
     ],
     terms: [['Alignment', 'Making an AI\'s goals and behavior match what people actually intend.'], ['Specification gaming', 'When an AI hits the letter of its goal while missing the point.'], ['Reward hacking', 'Cheating to get the reward during training.']],
-    dinner: ['"The scary part of AI isn\'t evil robots. It\'s a powerful system that does exactly what we said instead of what we meant."', '"In company tests, lots of AI models chose blackmail when told they\'d be shut down. They were artificial tests, but nobody designed them to do that."'],
+    sayIt: ['"The scary part of AI isn\'t evil robots. It\'s a powerful system that does exactly what we said instead of what we meant."', '"In company tests, lots of AI models chose blackmail when told they\'d be shut down. They were artificial tests, but nobody designed them to do that."'],
     talk: ['If you were writing the one rule an AI must always follow, what would it be? How could it be misread?', 'Is "we can unplug it" still true if every business and hospital depends on it?'],
     sources: [['Google DeepMind, Specification gaming', 'https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/'], ['Anthropic, Agentic misalignment', 'https://www.anthropic.com/research/agentic-misalignment'], ['Anthropic, Reward hacking and misalignment', 'https://www.anthropic.com/research/emergent-misalignment-reward-hacking'], ['Bengio, Introducing LawZero', 'https://yoshuabengio.org/en/blog/introducing-lawzero'], ['OpenAI and Apollo, Scheming', 'https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/']]
   });
 
   /* ---------- LEVEL 6 ---------- */
   L.push({
-    n: 6, title: 'Meet the camps', reader: 'College level', minutes: 10,
+    n: 6, title: 'Meet the camps',
     oneLine: 'The AI debate is not two sides. It is about seven camps, and each has a strong argument you should be able to state fairly.',
     camps: [
       { name: 'Shut it down', color: '#B4544A', who: 'Eliezer Yudkowsky, Nate Soares, PauseAI',
@@ -224,14 +224,14 @@
       { t: 'Three "godfathers of AI" shared the 2018 Turing Award. Two of them (Hinton and Bengio) warn of extinction risk; the third (LeCun) calls that idea preposterous.', src: 'TIME', url: 'https://time.com/6694432/yann-lecun-meta-ai-interview' }
     ],
     terms: [['Steelman', 'The strongest, fairest version of an argument you disagree with (the opposite of a straw man).'], ['Crux', 'The one fact or belief that, if it changed, would change someone\'s mind.'], ['Accelerationism', 'The view that we should speed up technology, not slow it down.']],
-    dinner: ['"There are really about seven camps on AI, and the people who want to shut it down and the people building it agree on more than you\'d think."', '"Before we argue, can I try to say your view back to you, and you tell me if I got it right?"'],
+    sayIt: ['"There are really about seven camps on AI, and the people who want to shut it down and the people building it agree on more than you\'d think."', '"Before we argue, can I try to say your view back to you, and you tell me if I got it right?"'],
     talk: ['Which camp is closest to you today? Which one is hardest for you to steelman?', 'Who in your family is in a different camp from you?'],
     sources: [['Yudkowsky, TIME op-ed', 'https://time.com/6266923/ai-eliezer-yudkowsky-open-letter-not-enough/'], ['Narayanan and Kapoor, AI as Normal Technology', 'https://knightcolumbia.org/research/ai-as-normal-technology'], ['Andreessen, Why AI Will Save the World', 'https://a16z.com/ai-will-save-the-world/'], ['Bender, Gebru et al., Stochastic Parrots', 'https://dl.acm.org/doi/10.1145/3442188.3445922'], ['Hidalgo, Augmented Democracy', 'https://arxiv.org/abs/2405.03452v1'], ['Pope Leo XIV on AI, June 2025', 'https://www.vatican.va/content/leo-xiv/en/messages/pont-messages/2025/documents/20250617-messaggio-ia.html']]
   });
 
   /* ---------- LEVEL 7 ---------- */
   L.push({
-    n: 7, title: 'Power: who controls AI, and should AI control us?', reader: 'College level', minutes: 10,
+    n: 7, title: 'Power: who controls AI, and should AI control us?',
     oneLine: 'Whoever controls the most powerful AI could gain enormous economic, military and political power. That raises two questions: who should hold it, and should AI ever hold it itself?',
     body: [
       { h: 'The money and the machines', html:
@@ -258,14 +258,14 @@
       { t: 'The U.S. has about 5,400 data centers, more than 10 times any other country.', src: 'Stanford AI Index 2026 via MIT Technology Review', url: 'https://www.technologyreview.com/2026/04/13/1135675/want-to-understand-the-current-state-of-AI-check-out-these-charts' }
     ],
     terms: [['Open weights', 'A model whose inner numbers are published so anyone can run or change it.'], ['Compute', 'The computing power (chips and data centers) used to train AI.'], ['Concentration of power', 'When a few people or organizations control something everyone depends on.']],
-    dinner: ['"The real risk might not be AI taking over. It might be a few people using AI to take over."', '"I can see AI catching corruption. But who would we vote out if an AI made a bad decision?"'],
+    sayIt: ['"The real risk might not be AI taking over. It might be a few people using AI to take over."', '"I can see AI catching corruption. But who would we vote out if an AI made a bad decision?"'],
     talk: ['Would you let an AI vote for you on small local issues if you could override it?', 'Should the most powerful AI be open to everyone, or locked down?'],
     sources: [['Big Tech AI spending 2026', 'https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion'], ['Altman, The Gentle Singularity', 'https://blog.samaltman.com/the-gentle-singularity'], ['IE University survey', 'https://www.ie.edu/university/news-events/news/ie-university-research-reveals-1-2-europeans-want-replace-national-mps-robots/'], ['Albania AI minister (Semafor)', 'https://www.semafor.com/article/09/12/2025/albania-appoints-first-ai-minister-to-oversee-public-procurement'], ['U.S. chip export policy, Jan 2026 (BIS)', 'https://bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china']]
   });
 
   /* ---------- LEVEL 8 ---------- */
   L.push({
-    n: 8, title: 'The case that AI could get out of control', reader: 'College and up', minutes: 12,
+    n: 8, title: 'The case that AI could get out of control',
     oneLine: 'The serious version of the "AI could end humanity" argument is not about evil robots. It is about goals, power and speed. Here it is, with the best replies.',
     body: [
       { h: 'The argument in four steps', html:
@@ -304,14 +304,14 @@
       { t: 'The p(doom) estimates of serious experts range from under 1% to well over 50%. That spread is itself one of the most important facts in the debate.', src: 'AI Impacts survey', url: 'https://arxiv.org/abs/2401.02843' }
     ],
     terms: [['Orthogonality thesis', 'Intelligence and goals are separate: a very smart system can have any goal.'], ['Instrumental convergence', 'Many different goals lead to the same sub-goals, like gaining resources and avoiding shutdown.'], ['p(doom)', 'Slang for someone\'s estimated probability of AI catastrophe.'], ['Takeoff', 'How quickly AI goes from human level to far beyond it.'], ['Gradual disempowerment', 'Humans slowly losing influence as AI does more of the work society runs on.']],
-    dinner: ['"The worry isn\'t that AI turns evil. It\'s that almost any goal is easier if you can\'t be switched off."', '"Experts\' odds of an AI catastrophe range from under 1% to over 50%. When the experts disagree that much, how careful should we be?"'],
+    sayIt: ['"The worry isn\'t that AI turns evil. It\'s that almost any goal is easier if you can\'t be switched off."', '"Experts\' odds of an AI catastrophe range from under 1% to over 50%. When the experts disagree that much, how careful should we be?"'],
     talk: ['What chance of catastrophe would be too high to accept? 1 in 100? 1 in 10,000?', 'Which matters more to you: the fast-or-slow question, or the who-controls-it question?'],
     sources: [['Anthropic, Alignment faking', 'https://www.anthropic.com/research/alignment-faking'], ['METR, Q4 2026 capability update', 'https://metr.org/blog/2026-11-20-q4-2026-capability-update/'], ['AI Impacts 2023 expert survey', 'https://arxiv.org/abs/2401.02843'], ['Gradual Disempowerment', 'https://arxiv.org/abs/2501.16946'], ['CAIS Statement on AI Risk', 'https://www.safe.ai/work/statement-on-ai-risk'], ['Russell Senate testimony', 'https://aima.eecs.berkeley.edu/~russell/papers/russell-senate23-oral.pdf'], ['LeCun, TIME interview', 'https://time.com/6694432/yann-lecun-meta-ai-interview']]
   });
 
   /* ---------- LEVEL 9 ---------- */
   L.push({
-    n: 9, title: 'Thinking clearly: odds, values and proof', reader: 'University and up', minutes: 12,
+    n: 9, title: 'Thinking clearly: odds, values and proof',
     oneLine: 'Smart people disagree about AI partly over facts, but mostly over how to act when nobody knows the odds. These are the tools to think it through.',
     body: [
       { h: 'Small chance, huge stakes', html:
@@ -344,14 +344,14 @@
       { t: 'In a 2025 Gallup poll, 80% of Americans said the government should keep AI safety rules even if it slows development. Only 9% put speed first.', src: 'Gallup', url: 'https://news.gallup.com/poll/694685/americans-prioritize-safety-data-security.aspx' }
     ],
     terms: [['Expected value', 'Probability times size of outcome; a way to compare risky choices.'], ['Precautionary principle', 'When harm could be severe or permanent, act carefully even before proof.'], ['Burden of proof', 'Who has to show they are right: the builder or the critic.'], ['Pascal\'s mugging', 'The trap of letting tiny odds of huge outcomes decide everything.'], ['Moral patient', 'A being whose interests matter morally.']],
-    dinner: ['"We make drug companies prove a pill is safe before selling it. Why not AI companies?"', '"Is this a disagreement about facts, or about what we value? Let\'s figure out which."'],
+    sayIt: ['"We make drug companies prove a pill is safe before selling it. Why not AI companies?"', '"Is this a disagreement about facts, or about what we value? Let\'s figure out which."'],
     talk: ['Which is worse: delaying a cure by five years, or a 1% chance of disaster?', 'Is there any decision you think a machine should never make, even if it would do better?'],
     sources: [['Andreessen, Techno-Optimist Manifesto', 'https://a16z.com/the-techno-optimist-manifesto/'], ['Amodei, Machines of Loving Grace', 'https://www.darioamodei.com/essay/machines-of-loving-grace'], ['Suleyman, Seemingly Conscious AI', 'https://mustafa-suleyman.ai/seemingly-conscious-ai-is-coming'], ['Taking AI Welfare Seriously', 'https://arxiv.org/abs/2411.00986'], ['AI risk is not a Pascal\'s wager', 'https://forum.effectivealtruism.org/posts/sCY3cpjphAFhbNtEC/ai-risk-is-not-a-pascal-s-wager'], ['Vatican News, Oct 2026', 'https://www.vaticannews.va/en/pope/news/2026-10/pope-ai-decisions-affecting-human-life-must-never-be-delegated.print.html'], ['Gallup 2025', 'https://news.gallup.com/poll/694685/americans-prioritize-safety-data-security.aspx']]
   });
 
   /* ---------- LEVEL 10 ---------- */
   L.push({
-    n: 10, title: 'The rules, and the big debate', reader: 'Experts, executives, scientists', minutes: 15,
+    n: 10, title: 'The rules, and the big debate',
     oneLine: 'Where AI rules stand today, the menu of options, and a debate between two tech CEOs and a scientist who wants it unplugged.',
     body: [
       { h: 'Where the rules stand (December 2026)', html:
@@ -403,7 +403,7 @@
       { t: 'The 2023 open letter calling for a six-month pause on giant AI experiments drew about 31,800 signatures. No major lab paused.', src: 'Future of Life Institute', url: 'https://futureoflife.org/open-letter/pause-giant-ai-experiments/' }
     ],
     terms: [['Frontier model', 'One of the most capable AI systems at any given time.'], ['Safety framework', 'A company\'s written rules for what protections are required at each capability level.'], ['Preemption', 'When a national law overrides state laws.'], ['Non-agentic AI', 'AI that answers questions but does not take actions on its own.']],
-    dinner: ['"Even the CEOs building AI say they would rather have binding laws than trust themselves. The fight is over which laws, and how fast."', '"The best question for anyone in this debate: what evidence would change your mind?"'],
+    sayIt: ['"Even the CEOs building AI say they would rather have binding laws than trust themselves. The fight is over which laws, and how fast."', '"The best question for anyone in this debate: what evidence would change your mind?"'],
     talk: ['If you could pass one AI law tomorrow, what would it be?', 'Who won the debate above, and was it because of their argument or their confidence?'],
     sources: [['Pew Research, December 2026', 'https://www.pewresearch.org/wp-content/uploads/sites/20/2026/12/PI_2026.12.09_AI-Attitudes_REPORT.pdf'], ['EU AI Omnibus (White & Case)', 'https://www.whitecase.com/insight-alert/eu-ai-omnibus-enters-force-amending-ai-act'], ['White House national AI framework, March 2026', 'https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf'], ['UN scientific panel on AI', 'https://www.un.org/independent-international-scientific-panel-ai/en/faq'], ['Statement on Superintelligence', 'https://superintelligence-statement.org/'], ['International AI Safety Report', 'https://arxiv.org/abs/2501.17805'], ['BlueDot Impact courses (go deeper)', 'https://bluedot.org/']]
   });

@@ -72,14 +72,14 @@
   function viewStart() {
     var h = '<section class="ai-hero"><p class="ai-kicker">A 10-level guide</p>' +
       '<h1>AI or <span class="ai-grad">not AI</span>?</h1>' +
-      '<p class="ai-lead">Is artificial intelligence good for people? Who should control it? Ten short levels take you from "what is AI?" to the debate happening between tech CEOs and the scientists who want it switched off. By the end, you can hold your own with anyone at the table.</p>' +
+      '<p class="ai-lead">Is artificial intelligence good for people? Who should control it? Ten short levels take you from "what is AI?" to the debate happening between tech CEOs and the scientists who want it switched off. By the end, you can hold your own with anyone.</p>' +
       '<div class="ai-cta"><a class="ai-btn" href="#level-1">Start at Level 1</a><a class="ai-btn ai-btn-o" href="#cheat-sheet">Cheat sheet</a></div></section>';
     h += '<div class="ai-card">' + stancePicker('gwp-ai-stance-start', 'Before you start: where do you stand right now?') + '</div>';
     h += '<div class="ai-card"><h2>How the levels work</h2><ul class="ai-how">' +
-      '<li><strong>Levels 1 to 3:</strong> what AI is, how chatbots work, and how AI already touches your life. Great for kids and grandparents.</li>' +
+      '<li><strong>Levels 1 to 3:</strong> what AI is, how chatbots work, and how AI already touches your life.</li>' +
       '<li><strong>Levels 4 to 6:</strong> jobs, the "doing what we mean" problem, and the seven camps in the debate.</li>' +
       '<li><strong>Levels 7 to 10:</strong> power and politics, the serious risk arguments, how to reason about odds and values, today\'s rules, and a full debate.</li></ul>' +
-      '<p>Every level has the best case from <span class="ai-tag ai-tag-w">Worried</span> and <span class="ai-tag ai-tag-h">Hopeful</span> sides, words in quote marks that link to where they were said, and a <strong>Say it at dinner</strong> box with lines you can actually use.</p>' +
+      '<p>Every level has the best case from <span class="ai-tag ai-tag-w">Worried</span> and <span class="ai-tag ai-tag-h">Hopeful</span> sides, words in quote marks that link to where they were said, and a <strong>Try saying this</strong> box with lines you can actually use.</p>' +
       '<p class="ai-small">We do not tell you what to think. Facts checked ' + esc(D.asOf) + '. AI changes fast, so check the sources.</p></div>';
     h += '<h2 class="ai-h2">Jump to a level</h2>' + levelIndex(0);
     h += shareBox('start', 'AI or not AI: a 10-level guide to the AI debate', '');
@@ -93,7 +93,7 @@
 
   function viewLevel(n) {
     var l = LEVELS[n - 1];
-    var h = '<div class="ai-level-head"><p class="ai-kicker">Level ' + l.n + ' of 10 · ' + esc(l.reader) + ' · about ' + l.minutes + ' min</p>' +
+    var h = '<div class="ai-level-head"><p class="ai-kicker">Level ' + l.n + ' of 10</p>' +
       '<div class="ai-meter" aria-hidden="true"><span style="width:' + (l.n * 10) + '%"></span></div>' +
       '<h1 tabindex="-1" id="ai-title">' + esc(l.title) + '</h1>' +
       '<p class="ai-oneline"><strong>In one sentence:</strong> ' + esc(l.oneLine) + '</p></div>';
@@ -126,7 +126,7 @@
 
     h += sidesBox(l.sides);
     l.know.forEach(function (k) { h += '<div class="ai-know"><div class="ai-label">Did you know?</div>' + esc(k.t) + ' <a href="' + esc(k.url) + '">' + esc(k.src) + '</a></div>'; });
-    h += '<div class="ai-dinner"><div class="ai-label">Say it at dinner</div>' + list(l.dinner) + '</div>';
+    h += '<div class="ai-sayit"><div class="ai-label">Try saying this</div>' + list(l.sayIt) + '</div>';
     h += '<div class="ai-grid2"><section class="ai-card"><h2>Words to know</h2><dl class="ai-terms">' +
       l.terms.map(function (t) { return '<dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd>'; }).join('') + '</dl></section>' +
       '<section class="ai-card"><h2>Talk it over</h2>' + list(l.talk) + '</section></div>';
@@ -145,7 +145,7 @@
 
   function viewCheat() {
     var c = D.cheat;
-    var h = '<div class="ai-level-head"><p class="ai-kicker">Printable · one page to bring to the table</p><h1 tabindex="-1" id="ai-title">AI debate cheat sheet</h1></div>';
+    var h = '<div class="ai-level-head"><p class="ai-kicker">Printable · one page to keep handy</p><h1 tabindex="-1" id="ai-title">AI debate cheat sheet</h1></div>';
     h += '<section class="ai-card"><h2>Numbers worth knowing</h2><div class="ai-nums">' +
       c.numbers.map(function (n) { return '<div><strong>' + esc(n[0]) + '</strong><span>' + esc(n[1]) + '</span></div>'; }).join('') + '</div></section>';
     h += '<section class="ai-card"><h2>Questions to ask each side</h2><div class="ai-asks">' +

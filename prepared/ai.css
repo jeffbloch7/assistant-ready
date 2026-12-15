@@ -56,10 +56,10 @@ blockquote cite { display: block; margin-top: 6px; font-size: 13px; font-weight:
 .ai-label { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
 .ai-know { background: #F1EBFA; border-radius: 14px; padding: 14px 16px; margin: 16px 0; }
 .ai-know .ai-label { color: #6B3FA0; }
-.ai-dinner { background: #1A1A1A; color: #fff; border-radius: 16px; padding: 16px 20px; margin: 16px 0; }
-.ai-dinner .ai-label { color: #F2B33D; }
-.ai-dinner ul { margin: 0; padding-left: 20px; }
-.ai-dinner li { margin: 6px 0; font-size: 17px; }
+.ai-sayit { background: #1A1A1A; color: #fff; border-radius: 16px; padding: 16px 20px; margin: 16px 0; }
+.ai-sayit .ai-label { color: #F2B33D; }
+.ai-sayit ul { margin: 0; padding-left: 20px; }
+.ai-sayit li { margin: 6px 0; font-size: 17px; }
 .ai-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .ai-grid2 .ai-card { margin: 0; }
 .ai-terms dt { font-weight: 800; margin-top: 8px; }
