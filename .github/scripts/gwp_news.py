@@ -11,8 +11,8 @@ What it does:
    summary and the link.
 2. AI Fear Index: asks GDELT (a free database that tracks world news) what
    share of all news coverage each day mentions AI together with
-   cyberattacks, scams or deepfakes. Today's level is ranked against the last
-   90 days: 0 = quietest day, 100 = busiest day.
+   cyberattacks, scams or deepfakes. The latest 3-day average is ranked
+   against the last 90 days: 0 = quietest, 100 = busiest.
 3. Optional: if an X (Twitter) API key is set as the secret X_BEARER_TOKEN,
    it also counts matching posts on X for the last 7 days. Costs about
    $0.005 per daily check under X's pay-per-use pricing.
@@ -27,6 +27,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -42,9 +44,9 @@ FEEDS = [
     ('MIT Technology Review', 'https://www.technologyreview.com/topic/artificial-intelligence/feed', False),
     ('Ars Technica', 'https://arstechnica.com/ai/feed/', False),
     ('The Verge', 'https://www.theverge.com/rss/ai-artificial-intelligence/index.xml', False),
-    ('The Guardian', 'https://www.theguardian.com/technology/artificialintelligence/rss', False),
+    ('The Guardian', 'https://www.theguardian.com/technology/artificialintelligenceai/rss', False),
     ('TechCrunch', 'https://techcrunch.com/category/artificial-intelligence/feed/', False),
-    ('Wired', 'https://www.wired.com/feed/tag/ai/latest/rss', False),
+    ('Wired', 'https://www.wired.com/feed/tag/ai/latest/rss', True),
     ('BBC News', 'https://feeds.bbci.co.uk/news/technology/rss.xml', True),
     ('The Record', 'https://therecord.media/feed/', True),
 ]
@@ -157,9 +159,16 @@ def collect_news(old, problems):
 
 
 def gdelt(mode, timespan, extra=''):
+    # GDELT allows about one request every 5 seconds, so wait and retry once.
     q = urllib.parse.urlencode({'query': GDELT_QUERY, 'mode': mode, 'timespan': timespan, 'format': 'json'})
-    raw = get('https://api.gdeltproject.org/api/v2/doc/doc?' + q + extra, timeout=60)
-    return json.loads(raw.decode('utf-8', 'replace'))
+    for attempt in range(3):
+        try:
+            raw = get('https://api.gdeltproject.org/api/v2/doc/doc?' + q + extra, timeout=60)
+            return json.loads(raw.decode('utf-8', 'replace'))
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 2:
+                raise
+            time.sleep(10)
 
 
 def fear_index(old, problems):
@@ -180,17 +189,23 @@ def fear_index(old, problems):
     if len(full) < 30:
         problems.append('GDELT index: only %d days of data' % len(full))
         return old.get('index')
-    window = full[-90:]
-    latest_day, latest = window[-1]
-    below = sum(1 for _, v in window[:-1] if v < latest)
-    equal = sum(1 for _, v in window[:-1] if v == latest)
-    score = round(100 * (below + 0.5 * equal) / (len(window) - 1))
-    values = sorted(v for _, v in window)
-    median = values[len(values) // 2] or 1e-9
+    # Single days are noisy, so the index uses a 3-day average, ranked
+    # against every other 3-day average in the last 90 days.
+    window = full[-92:]
+    vals = [v for _, v in window]
+    avg3 = [sum(vals[i - 2:i + 1]) / 3 for i in range(2, len(vals))]
+    latest_day = window[-1][0]
+    latest = avg3[-1]
+    past = avg3[:-1]
+    below = sum(1 for v in past if v < latest)
+    equal = sum(1 for v in past if v == latest)
+    score = round(100 * (below + 0.5 * equal) / len(past))
+    srt = sorted(avg3)
+    median = srt[len(srt) // 2] or 1e-9
     ratio = latest / median
-    if score >= 90 and ratio >= 1.5:
+    if score >= 95 and ratio >= 2:
         level = 'spike'
-    elif score >= 65:
+    elif score >= 70:
         level = 'busy'
     else:
         level = 'calm'
@@ -200,10 +215,12 @@ def fear_index(old, problems):
     idx = {
         'score': score, 'level': level, 'day': '%s-%s-%s' % (latest_day[:4], latest_day[4:6], latest_day[6:]),
         'vsTypical': round(ratio, 2), 'weekTrend': round(trend, 2),
-        'history': [{'d': '%s-%s-%s' % (d[:4], d[4:6], d[6:]), 'v': round(v, 5)} for d, v in window[-60:]],
+        'history': [{'d': '%s-%s-%s' % (d[:4], d[4:6], d[6:]), 'v': round(v, 5)}
+                    for (d, _), v in list(zip(window[2:], avg3))[-60:]],
         'headlines': [],
     }
     try:
+        time.sleep(6)
         arts = gdelt('artlist', '24h', '&maxrecords=50&sort=hybridrel').get('articles', [])
         seen = set()
         for a in arts:
