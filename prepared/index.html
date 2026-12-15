@@ -33,20 +33,15 @@
 </div>
 </div>
 </header>
-<div style="background: #FFFFFF; text-align: center; padding: 64px 24px 88px">
+<div style="background: #FFFFFF; text-align: center; padding: 56px 24px 40px">
 <h1 style="font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 auto 20px; max-width: 900px; color: #1A1A1A">Someday you'll be <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">glad you prepared</span>.</h1>
-<p style="font-size: 21px; line-height: 1.5; margin: 0 auto 32px; max-width: 680px; color: #6B6B6B">Practical, step-by-step help for when the systems we all rely on falter: long power outages, fuel and food shortages, banking and internet disruptions. Small steps. Less worry.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
-<button onClick="{{ goHowto }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #2F6FDF; color: #FFFFFF; font-size: 17px; font-weight: 600">How-to guides</button>
-<button onClick="{{ goPrep }}" style="min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #2F6FDF; background: #FFFFFF; color: #2F6FDF; font-size: 17px; font-weight: 600">Find my level</button>
-<a href="#offline" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 2px solid #F2B33D; background: #FFF6E5; color: #1A1A1A; font-size: 17px; font-weight: 600; text-decoration: none">Go Offline: just in case</a>
-</div>
+<p style="font-size: 21px; line-height: 1.5; margin: 0 auto; max-width: 680px; color: #6B6B6B">Practical, step-by-step help for when the systems we all rely on falter: long power outages, fuel and food shortages, banking and internet disruptions. Small steps. Less worry.</p>
 </div>
 
 <main style="max-width: 1120px; margin: 0 auto; padding: 0 24px 64px">
 
 
-<nav aria-label="Site areas" style="margin-top: 32px; display: flex; flex-direction: column; gap: 10px; max-width: 820px">
+<nav aria-label="Site areas" style="margin-top: 28px; display: flex; flex-direction: column; gap: 10px; max-width: 820px">
 <a href="ai.html" style="text-decoration: none; display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 20px; border-radius: 18px; color: #1A1A1A; background: #FFFFFF; border: 3px solid #FFFFFF; box-shadow: 0 4px 0 #D7DAE0">
 <span style="flex: none; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; background: #7B5CF0; color: #FFFFFF" aria-hidden="true">🤖</span>
 <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; text-align: left"><span style="font-size: 21px; font-weight: 800">AI or not AI</span><span style="font-size: 15px; font-weight: 600; color: #5F6368">A 10-level guide to the AI debate</span></span>
@@ -59,6 +54,11 @@
 <span style="{{ ar.arrowStyle }}" aria-hidden="true">›</span>
 </button>
 </sc-for>
+<a href="#offline" style="text-decoration: none; display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 20px; border-radius: 18px; color: #1A1A1A; background: #FFF6E5; border: 3px solid #FFF6E5; box-shadow: 0 4px 0 #F2D08A">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; background: #F2B33D; color: #1A1A1A" aria-hidden="true">↓</span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; text-align: left"><span style="font-size: 21px; font-weight: 800">Go Offline: just in case</span><span style="font-size: 15px; font-weight: 600; color: #5F6368">Expert knowledge on a drive, even when the power is out</span></span>
+<span style="margin-left: auto; font-size: 22px; color: #B37A12" aria-hidden="true">›</span>
+</a>
 </nav>
 
 <sc-if value="{{ showHowto }}" hint-placeholder-val="{{ true }}">
