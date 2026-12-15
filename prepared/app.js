@@ -502,17 +502,18 @@ class Component extends DCLogic {
     const pill = (f) => 'background:' + FLAGS[f][1] + ';color:' + FLAGS[f][2] + ';padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800';
 
     const A = [
-      { k: 'howto', name: 'How-to guides', icon: 'H', color: '#B35C00', tint: '#FFF1E0', blurb: 'Step-by-step help for outages, storms and quakes.' },
-      { k: 'prep', name: 'Prepare', icon: 'P', color: '#1E8C57', tint: '#E3F6EC', blurb: 'Your level, rated tips, checklist and plan.' },
-      { k: 'learn', name: 'Learn', icon: 'L', color: '#1458B8', tint: '#E4EEFB', blurb: 'Quick explainers, every rated tip, AI and advice.' },
-      { k: 'good', name: 'Good news', icon: 'G', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'History, perspective and people helping people.' }
+      { k: 'howto', name: 'How-to guides', icon: 'H', color: '#B35C00', tint: '#FFF1E0', blurb: 'Step-by-step help for outages, storms and quakes' },
+      { k: 'prep', name: 'Prepare', icon: 'P', color: '#1E8C57', tint: '#E3F6EC', blurb: 'Your level, rated tips, checklist and plan' },
+      { k: 'learn', name: 'Learn', icon: 'L', color: '#1458B8', tint: '#E4EEFB', blurb: 'Explainers, every rated tip, AI quotes and scam help' },
+      { k: 'good', name: 'Good news', icon: 'G', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'History, perspective and people helping people' }
     ];
     const areas = A.map((a) => {
       const on = a.k === s.area;
       return { name: a.name, icon: a.icon, blurb: a.blurb, pressed: on ? 'true' : 'false',
         pick: () => this.setState({ area: a.k }),
-        style: 'text-align:left;min-height:100px;padding:18px 20px;border-radius:20px;color:#1A1A1A;background:' + (on ? a.tint : '#FFFFFF') + ';border:3px solid ' + (on ? a.color : '#FFFFFF') + ';box-shadow:0 4px 0 ' + (on ? a.color : '#D7DAE0'),
-        iconStyle: 'width:34px;height:34px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;color:#fff;background:' + a.color };
+        style: 'display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:68px;padding:12px 20px;border-radius:18px;color:#1A1A1A;background:' + (on ? a.tint : '#FFFFFF') + ';border:3px solid ' + (on ? a.color : '#FFFFFF') + ';box-shadow:0 4px 0 ' + (on ? a.color : '#D7DAE0'),
+        iconStyle: 'flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;background:' + a.color,
+        arrowStyle: 'margin-left:auto;font-size:22px;color:' + a.color };
     });
 
     const L = [
