@@ -161,14 +161,14 @@ def collect_news(old, problems):
 def gdelt(mode, timespan, extra=''):
     # GDELT allows about one request every 5 seconds, so wait and retry once.
     q = urllib.parse.urlencode({'query': GDELT_QUERY, 'mode': mode, 'timespan': timespan, 'format': 'json'})
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             raw = get('https://api.gdeltproject.org/api/v2/doc/doc?' + q + extra, timeout=60)
             return json.loads(raw.decode('utf-8', 'replace'))
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 2:
+            if e.code != 429 or attempt == 4:
                 raise
-            time.sleep(10)
+            time.sleep(15 * (attempt + 1))
 
 
 def fear_index(old, problems):
