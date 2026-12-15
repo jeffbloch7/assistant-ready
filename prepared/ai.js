@@ -79,7 +79,7 @@
       '<li><strong>Levels 1 to 3:</strong> what AI is, how chatbots work, and how AI already touches your life.</li>' +
       '<li><strong>Levels 4 to 6:</strong> jobs, the "doing what we mean" problem, and the seven camps in the debate.</li>' +
       '<li><strong>Levels 7 to 10:</strong> power and politics, the serious risk arguments, how to reason about odds and values, today\'s rules, and a full debate.</li></ul>' +
-      '<p>Every level has the best case from <span class="ai-tag ai-tag-w">Worried</span> and <span class="ai-tag ai-tag-h">Hopeful</span> sides, words in quote marks that link to where they were said, and a <strong>Try saying this</strong> box with lines you can actually use.</p>' +
+      '<p>Every level has the best case from <span class="ai-tag ai-tag-w">Worried</span> and <span class="ai-tag ai-tag-h">Hopeful</span> sides, words in quote marks that link to where they were said, and a <strong>The debate</strong> box with lines you can actually use.</p>' +
       '<p class="ai-small">We do not tell you what to think. Facts checked ' + esc(D.asOf) + '. AI changes fast, so check the sources.</p></div>';
     h += '<h2 class="ai-h2">Jump to a level</h2>' + levelIndex(0);
     h += shareBox('start', 'AI or not AI: a 10-level guide to the AI debate', '');
@@ -126,7 +126,7 @@
 
     h += sidesBox(l.sides);
     l.know.forEach(function (k) { h += '<div class="ai-know"><div class="ai-label">Did you know?</div>' + esc(k.t) + ' <a href="' + esc(k.url) + '">' + esc(k.src) + '</a></div>'; });
-    h += '<div class="ai-sayit"><div class="ai-label">Try saying this</div>' + list(l.sayIt) + '</div>';
+    h += '<div class="ai-sayit"><div class="ai-label">The debate</div>' + list(l.sayIt) + '</div>';
     h += '<div class="ai-grid2"><section class="ai-card"><h2>Words to know</h2><dl class="ai-terms">' +
       l.terms.map(function (t) { return '<dt>' + esc(t[0]) + '</dt><dd>' + esc(t[1]) + '</dd>'; }).join('') + '</dl></section>' +
       '<section class="ai-card"><h2>Talk it over</h2>' + list(l.talk) + '</section></div>';
