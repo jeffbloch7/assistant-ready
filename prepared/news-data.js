@@ -1,21 +1,29 @@
 /* Made by .github/scripts/gwp_news.py. Do not edit by hand. */
 window.GWP_NEWS = {
- "updated": "2026-12-15T17:11Z",
+ "updated": "2026-12-15T17:13Z",
  "news": [
+  {
+   "title": "No 10 rejects Trump’s ‘two to tango’ comments on Ukraine as UK’s military chief says Russia policy is unchanged – politics live",
+   "url": "https://www.theguardian.com/politics/live/2026/dec/15/uk-andy-burnham-g20-russia-ai-trump-casey-defence-latest-news-updates",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T17:09Z",
+   "summary": "No 10 says ‘only one aggressor in this situation’ as head of the armed forces says ‘we are seeking the defeat of Russia in Ukraine’ Andy Burnham met Xi Jinping , the Chinese president, at the G20 summit last night. Here is the readout from Mao Ning …",
+   "tag": "AI"
+  },
+  {
+   "title": "Trump tells world leaders US rejects AI ‘over-regulation’ as second day of G20 focuses on energy and AI – live",
+   "url": "https://www.theguardian.com/us-news/live/2026/dec/15/donald-trump-g20-energy-ai-fisa-bbc-china-latest-news-updates",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T17:04Z",
+   "summary": "US president and world leaders meet in Florida after tense first day saw European leaders rebuke Vladimir Putin over Ukraine war Trump faces criticism for hosting G20 at his own resorts European leaders at G20 summit confront Vladimir Putin over Ukraine Sign…",
+   "tag": "AI"
+  },
   {
    "title": "Wikimedia says its hardware costs have ‘tripled,’ and AI bot traffic isn’t helping",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots",
    "outlet": "The Verge",
    "date": "2026-12-15T16:46Z",
    "summary": "The Wikimedia Foundation, the nonprofit that hosts Wikipedia, said in a blog post that price hikes from the ongoing shortage of RAM and other components have tripled its hardware costs over the past year. Its hardware purchases now cost $13 million annually…",
-   "tag": "AI"
-  },
-  {
-   "title": "‘Good for Her’: Ro’s CEO Says Mindy Kaling Should Get Paid to Talk About GLP-1s",
-   "url": "https://www.wired.com/story/the-big-interview-podcast-zach-reitano-ro-ceo/",
-   "outlet": "Wired",
-   "date": "2026-12-15T16:42Z",
-   "summary": "The actor caught backlash for her recent ads with the telehealth company after previously crediting her weight loss to diet and exercise. CEO Zach Reitano says she’s courageous.",
    "tag": "AI"
   },
   {
@@ -43,11 +51,43 @@ window.GWP_NEWS = {
    "tag": "AI"
   },
   {
+   "title": "Worried about AI? Don’t be! Dario Amodei is taking advice from his pet horse | Arwa Mahdawi",
+   "url": "https://www.theguardian.com/commentisfree/2026/dec/15/worried-about-ai-dont-be-dario-amodei-is-taking-advice-from-his-pet-horse",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T16:00Z",
+   "summary": "The billionaire owner of AI firm Anthropic, just named Time’s person of the year, likes to talk through business decisions with his trusty steed. I have some questions for Calypso, too If you’re worried about an imminent cyberpocalypse, don’t be. A very…",
+   "tag": "Safety"
+  },
+  {
+   "title": "Five tech predictions for 2026: which came true and which fell short?",
+   "url": "https://www.theguardian.com/global/2026/dec/14/2026-tech-predictions-right-wrong",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T15:47Z",
+   "summary": "Some predictions proved spot-on, while others fell flat as datacenters faced backlash, AI reshaped workplaces and self-driving cars hit roadblocks This was originally published in TechScape, a newsletter about how technology shapes our lives. Sign up to…",
+   "tag": "AI"
+  },
+  {
    "title": "Nvidia reportedly pauses AI chip shipments to China",
    "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
    "outlet": "TechCrunch",
    "date": "2026-12-15T15:11Z",
    "summary": "Nvidia is pausing shipments of several AI chips to China, even though it is technically permitted to sell these chips under current U.S. export control laws.",
+   "tag": "AI"
+  },
+  {
+   "title": "Australians are crying out for someone to make sense of this chaotic year. It’s not too late for Albanese to reset | Peter Lewis",
+   "url": "https://www.theguardian.com/commentisfree/2026/dec/16/australians-are-crying-out-for-someone-to-make-sense-of-this-chaotic-year-albanese-g20-summit2026",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T14:00Z",
+   "summary": "The test of leadership in a time of global crisis is more than simply managing. It’s about telling the nation a story about itself and galvanising the population to pull together As the Australian prime minister joins sovereign leaders at the G20 in Miami…",
+   "tag": "AI"
+  },
+  {
+   "title": "Guardian Essential poll: Australians end 2026 pessimistic, with more than half worried about AI and affording basics",
+   "url": "https://www.theguardian.com/australia-news/2026/dec/16/guardian-essential-poll-australians-end-2026-pessimistic",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T14:00Z",
+   "summary": "Record number believe country headed in wrong direction – but there is one silver lining for Labor Get our breaking news email , free app or daily news podcast Australians end 2026 feeling gloomy, angry and pessimistic about next year, with the Guardian…",
    "tag": "AI"
   },
   {
@@ -65,6 +105,22 @@ window.GWP_NEWS = {
    "date": "2026-12-15T13:21Z",
    "summary": "Andy Burnham made the comments after meeting AI bosses on the sidelines of the G20 summit in Miami.",
    "tag": "AI"
+  },
+  {
+   "title": "Probability has become a menace - but I refuse to be predicted | Julia Carrie Wong",
+   "url": "https://www.theguardian.com/technology/ng-interactive/2026/dec/15/prediction-markets-probability-ai-future",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T13:00Z",
+   "summary": "From prediction markets and LLMs to Spotify and p(doom), probabilistic thinking is everywhere – and I resent it I’m not sure when it happened, but at some point this year, I started to feel like there was simply too much probability going on everywhere…",
+   "tag": "AI"
+  },
+  {
+   "title": "Cyber-attacks are on the rise: how are you adapting?",
+   "url": "https://www.theguardian.com/technology/2026/dec/15/cyber-attacks-are-on-the-rise-how-are-you-adapting",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T12:55Z",
+   "summary": "How do you feel about the wave of hacks on firms, countries and individuals? Are you changing your behaviour? The past year has been marked by a wave of hacking around the world: ranging from cyber-attacks on businesses such as Ryanair in Europe and…",
+   "tag": "Safety"
   },
   {
    "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
@@ -235,14 +291,6 @@ window.GWP_NEWS = {
    "tag": "AI"
   },
   {
-   "title": "The Jensen Huang Scandal Was Years in the Making—and Couldn’t Have Happened Without Trump",
-   "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/",
-   "outlet": "Wired",
-   "date": "2026-12-14T11:00Z",
-   "summary": "Here is your step-by-step guide to how Nvidia and the Trump administration built China’s illicit chip pipeline and cashed in.",
-   "tag": "AI"
-  },
-  {
    "title": "Doctors are getting paid $500 an hour to create AI clones of themselves",
    "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
    "outlet": "MIT Technology Review",
@@ -273,44 +321,13 @@ window.GWP_NEWS = {
    "date": "2026-12-12T13:00Z",
    "summary": "Former CISA chief Jen Easterly sits down with WIRED to reveal how she’s thinking about this moment of hacks, outages, and fear.",
    "tag": "Safety"
-  },
-  {
-   "title": "Why dim software factories are the way forward",
-   "url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward/",
-   "outlet": "MIT Technology Review",
-   "date": "2026-12-11T18:23Z",
-   "summary": "In the 1980s, most automobiles were not built as well as they are today. Often, the parts didn’t quite fit together, and they came off the assembly line still needing work. Manufacturers were building for volume, with a fix-at-the-end mindset. Then, in 1992…",
-   "tag": "AI"
-  },
-  {
-   "title": "Flaws exposed by an 'ethical hacker' highlight increasingly fragile-looking cyber systems",
-   "url": "https://www.bbc.co.uk/news/articles/c6gm3dmwye4yo?at_medium=RSS&at_campaign=rss",
-   "outlet": "BBC News",
-   "date": "2026-12-11T16:21Z",
-   "summary": "Eaton Zveare is a hacker who tries to find weaknesses before criminals can - but AI is changing the game.",
-   "tag": "Safety"
-  },
-  {
-   "title": "Amazon will release mobile AI gadgets in 2027. Customers “want it,” Panay says.",
-   "url": "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/",
-   "outlet": "Ars Technica",
-   "date": "2026-12-10T19:48Z",
-   "summary": "Panos Panay hints at smart glasses and various form factors.",
-   "tag": "AI"
-  },
-  {
-   "title": "Gemini Notebook upgrade promises 93% fewer hallucinations",
-   "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
-   "outlet": "Ars Technica",
-   "date": "2026-12-10T17:25Z",
-   "summary": "Google's model upgrade promises faster and better answers in Gemini Notebook.",
-   "tag": "AI"
   }
  ],
  "outlets": [
   "MIT Technology Review",
   "Ars Technica",
   "The Verge",
+  "The Guardian",
   "TechCrunch",
   "Wired",
   "BBC News",
@@ -568,7 +585,6 @@ window.GWP_NEWS = {
  },
  "x": null,
  "problems": [
-  "The Guardian feed: HTTP Error 404: Not Found",
-  "GDELT headlines: HTTP Error 429: Too Many Requests"
+  "GDELT index: HTTP Error 429: Too Many Requests"
  ]
 };
