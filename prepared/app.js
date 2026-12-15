@@ -717,6 +717,8 @@ class Component extends DCLogic {
       window.gwpGo('guide-' + g[1]);
       return;
     }
+    const ar = { '#prepare': 'prep', '#learn': 'learn', '#news': 'good', '#howto': 'howto' }[hash || ''];
+    if (ar) { this.setState({ area: ar, shareOpen: null }); window.gwpGo('gwp-plans'); return; }
     const c = /^#checklist-([1-5])$/.exec(hash || '');
     if (c) {
       this.setState({ area: 'prep', level: Number(c[1]), shareOpen: null });
@@ -734,15 +736,20 @@ class Component extends DCLogic {
     const pill = (f) => 'background:' + FLAGS[f][1] + ';color:' + FLAGS[f][2] + ';padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800';
 
     const A = [
-      { k: 'howto', name: 'How-to guides', icon: 'H', color: '#B35C00', tint: '#FFF1E0', blurb: 'Step-by-step help for natural or cyber disasters' },
       { k: 'prep', name: 'Prepare', icon: 'P', color: '#1E8C57', tint: '#E3F6EC', blurb: 'Your level, rated tips, checklist and plan' },
       { k: 'learn', name: 'Learn', icon: 'L', color: '#1458B8', tint: '#E4EEFB', blurb: 'Explainers, every rated tip, AI quotes and scam help' },
-      { k: 'good', name: 'Good news', icon: 'G', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'History, perspective and people helping people' }
+      { k: 'ai', name: 'AI or not AI', icon: 'A', color: '#7B5CF0', tint: '#F1EDFE', blurb: 'A 10-level guide to the AI debate', href: 'ai.html' },
+      { k: 'good', name: 'Good news', icon: 'N', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'History, perspective and people helping people' },
+      { k: 'howto', name: 'How-to guides', icon: 'S', color: '#B4590A', tint: '#FDF0E2', blurb: 'Step-by-step help for natural or cyber disasters' }
     ];
     const areas = A.map((a) => {
       const on = a.k === s.area;
-      return { name: a.name, icon: a.icon, blurb: a.blurb, pressed: on ? 'true' : 'false',
+      return { name: a.name, icon: a.icon, blurb: a.blurb, pressed: on ? 'true' : 'false', isLink: !!a.href, isBtn: !a.href, href: a.href || '',
         pick: () => this.setState({ area: this.state.area === a.k ? null : a.k }),
+        jump: () => { this.setState({ area: a.k }); window.gwpGo('gwp-plans'); },
+        here: on, notHere: !on,
+        miniStyle: 'display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 6px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;color:#1A1A1A;background:' + (on ? a.tint : '#FFFFFF') + ';border:2px solid ' + (on ? a.color : '#E1E4EA'),
+        miniIcon: 'flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;background:' + a.color,
         style: 'display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:68px;padding:12px 20px;border-radius:18px;color:#1A1A1A;background:' + (on ? a.tint : '#FFFFFF') + ';border:3px solid ' + (on ? a.color : '#FFFFFF') + ';box-shadow:0 4px 0 ' + (on ? a.color : '#D7DAE0'),
         iconStyle: 'flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;background:' + a.color,
         arrowStyle: 'margin-left:auto;font-size:22px;color:' + a.color };
@@ -1157,7 +1164,7 @@ class Component extends DCLogic {
     const quotes = QUOTES;
     const scamLinks = SCAM_LINKS.map((l) => Object.assign({ note: false }, l));
     return {
-      areas, showHowto: s.area === 'howto', showPrep: s.area === 'prep', showLearn: s.area === 'learn', showGood: s.area === 'good',
+      areas, showHowto: s.area === 'howto', showPrep: s.area === 'prep', showLearn: s.area === 'learn', showGood: s.area === 'good', showPlansBar: !!s.area,
       goPrep: () => { this.setState({ area: 'prep' }); window.gwpGo('gwp-levels'); },
       goHowto: () => { this.setState({ area: 'howto' }); window.gwpGo('gwp-guides'); },
       goAiTips: () => { this.setState({ area: 'learn', deckLevel: 'all', deckTopic: 'ai' }); window.gwpGo('gwp-deck'); },
