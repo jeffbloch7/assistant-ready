@@ -1,12 +1,12 @@
 /* Made by .github/scripts/gwp_news.py. Do not edit by hand. */
 window.GWP_NEWS = {
- "updated": "2026-12-15T17:13Z",
+ "updated": "2026-12-15T17:14Z",
  "news": [
   {
    "title": "No 10 rejects Trump’s ‘two to tango’ comments on Ukraine as UK’s military chief says Russia policy is unchanged – politics live",
    "url": "https://www.theguardian.com/politics/live/2026/dec/15/uk-andy-burnham-g20-russia-ai-trump-casey-defence-latest-news-updates",
    "outlet": "The Guardian",
-   "date": "2026-12-15T17:09Z",
+   "date": "2026-12-15T17:14Z",
    "summary": "No 10 says ‘only one aggressor in this situation’ as head of the armed forces says ‘we are seeking the defeat of Russia in Ukraine’ Andy Burnham met Xi Jinping , the Chinese president, at the G20 summit last night. Here is the readout from Mao Ning …",
    "tag": "AI"
   },
@@ -334,257 +334,286 @@ window.GWP_NEWS = {
   "The Record"
  ],
  "index": {
-  "score": 90,
+  "score": 97,
   "level": "spike",
   "day": "2026-12-14",
-  "vsTypical": 2.93,
+  "vsTypical": 3.74,
   "weekTrend": 1.37,
   "history": [
    {
     "d": "2026-09-29",
-    "v": 0.0474
+    "v": 0.05437
    },
    {
     "d": "2026-09-30",
-    "v": 0.035
+    "v": 0.04537
    },
    {
     "d": "2026-10-01",
-    "v": 0.0589
+    "v": 0.0471
    },
    {
     "d": "2026-10-02",
-    "v": 0.0356
+    "v": 0.04317
    },
    {
     "d": "2026-10-06",
-    "v": 0.0253
+    "v": 0.03993
    },
    {
     "d": "2026-10-08",
-    "v": 0.0
+    "v": 0.0203
    },
    {
     "d": "2026-10-10",
-    "v": 0.1089
+    "v": 0.04473
    },
    {
     "d": "2026-10-15",
-    "v": 0.0472
+    "v": 0.05203
    },
    {
     "d": "2026-10-16",
-    "v": 0.0965
+    "v": 0.0842
    },
    {
     "d": "2026-10-17",
-    "v": 0.0181
+    "v": 0.05393
    },
    {
     "d": "2026-10-18",
-    "v": 0.0565
+    "v": 0.05703
    },
    {
     "d": "2026-10-19",
-    "v": 0.0685
+    "v": 0.0477
    },
    {
     "d": "2026-10-20",
-    "v": 0.0537
+    "v": 0.05957
    },
    {
     "d": "2026-10-21",
-    "v": 0.0737
+    "v": 0.0653
    },
    {
     "d": "2026-10-22",
-    "v": 0.1292
+    "v": 0.08553
    },
    {
     "d": "2026-10-23",
-    "v": 0.0375
+    "v": 0.08013
    },
    {
     "d": "2026-10-24",
-    "v": 0.0322
+    "v": 0.0663
    },
    {
     "d": "2026-10-25",
-    "v": 0.0376
+    "v": 0.03577
    },
    {
     "d": "2026-10-26",
-    "v": 0.0446
+    "v": 0.03813
    },
    {
     "d": "2026-10-27",
-    "v": 0.0451
+    "v": 0.04243
    },
    {
     "d": "2026-11-03",
-    "v": 0.0353
+    "v": 0.04167
    },
    {
     "d": "2026-11-04",
-    "v": 0.045
+    "v": 0.0418
    },
    {
     "d": "2026-11-05",
-    "v": 0.0535
+    "v": 0.0446
    },
    {
     "d": "2026-11-06",
-    "v": 0.0341
+    "v": 0.0442
    },
    {
     "d": "2026-11-07",
-    "v": 0.0301
+    "v": 0.03923
    },
    {
     "d": "2026-11-08",
-    "v": 0.1701
+    "v": 0.0781
    },
    {
     "d": "2026-11-09",
-    "v": 0.0075
+    "v": 0.06923
    },
    {
     "d": "2026-11-10",
-    "v": 0.0479
+    "v": 0.07517
    },
    {
     "d": "2026-11-11",
-    "v": 0.0422
+    "v": 0.03253
    },
    {
     "d": "2026-11-12",
-    "v": 0.0138
+    "v": 0.03463
    },
    {
     "d": "2026-11-13",
-    "v": 0.1726
+    "v": 0.0762
    },
    {
     "d": "2026-11-14",
-    "v": 0.3667
+    "v": 0.18437
    },
    {
     "d": "2026-11-15",
-    "v": 0.11
+    "v": 0.21643
    },
    {
     "d": "2026-11-16",
-    "v": 0.0439
+    "v": 0.17353
    },
    {
     "d": "2026-11-18",
-    "v": 0.2919
+    "v": 0.1486
    },
    {
     "d": "2026-11-19",
-    "v": 0.289
+    "v": 0.20827
    },
    {
     "d": "2026-11-20",
-    "v": 0.2973
+    "v": 0.29273
    },
    {
     "d": "2026-11-21",
-    "v": 0.2363
+    "v": 0.2742
    },
    {
     "d": "2026-11-22",
-    "v": 0.0505
+    "v": 0.1947
    },
    {
     "d": "2026-11-23",
-    "v": 0.1749
+    "v": 0.1539
    },
    {
     "d": "2026-11-24",
-    "v": 0.1296
+    "v": 0.11833
    },
    {
     "d": "2026-11-25",
-    "v": 0.1542
+    "v": 0.1529
    },
    {
     "d": "2026-11-26",
-    "v": 0.1635
+    "v": 0.1491
    },
    {
     "d": "2026-11-27",
-    "v": 0.1021
+    "v": 0.13993
    },
    {
     "d": "2026-11-28",
-    "v": 0.1191
+    "v": 0.12823
    },
    {
     "d": "2026-11-29",
-    "v": 0.1613
+    "v": 0.1275
    },
    {
     "d": "2026-11-30",
-    "v": 0.0756
+    "v": 0.11867
    },
    {
     "d": "2026-12-01",
-    "v": 0.1138
+    "v": 0.1169
    },
    {
     "d": "2026-12-02",
-    "v": 0.0782
+    "v": 0.0892
    },
    {
     "d": "2026-12-03",
-    "v": 0.1479
+    "v": 0.1133
    },
    {
     "d": "2026-12-04",
-    "v": 0.236
+    "v": 0.15403
    },
    {
     "d": "2026-12-05",
-    "v": 0.0607
+    "v": 0.1482
    },
    {
     "d": "2026-12-06",
-    "v": 0.0606
+    "v": 0.1191
    },
    {
     "d": "2026-12-07",
-    "v": 0.0691
+    "v": 0.06347
    },
    {
     "d": "2026-12-08",
-    "v": 0.0504
+    "v": 0.06003
    },
    {
     "d": "2026-12-09",
-    "v": 0.1386
+    "v": 0.08603
    },
    {
     "d": "2026-12-10",
-    "v": 0.0201
+    "v": 0.0697
    },
    {
     "d": "2026-12-12",
-    "v": 0.5178
+    "v": 0.2255
    },
    {
     "d": "2026-12-13",
-    "v": 0.0859
+    "v": 0.20793
    },
    {
     "d": "2026-12-14",
-    "v": 0.1778
+    "v": 0.2605
    }
   ],
-  "headlines": []
+  "headlines": [
+   {
+    "title": "FBI shuts down $400 million ransomware operation",
+    "url": "https://www.fox13now.com/science-and-tech/data-privacy-and-cybersecurity/fbi-shuts-down-400-million-akira-ransomware-operation",
+    "outlet": "fox13now.com"
+   },
+   {
+    "title": "US Patent Office confirms hacking , says impact very limited",
+    "url": "https://timesofindia.indiatimes.com/technology/tech-news/us-patent-office-confirms-hacking-says-impact-very-limited/articleshow/136735162.cms",
+    "outlet": "timesofindia.indiatimes.com"
+   },
+   {
+    "title": "Telecom news : BT , EE , FreeCast , RABONA Mobile , MTN Cote dIvoire",
+    "url": "https://telecomlead.com/news/telecom-news-bt-ee-freecast-rabona-mobile-mtn-cote-divoire-129109",
+    "outlet": "telecomlead.com"
+   },
+   {
+    "title": "NASA , energy , patent agencies hit by new AI hacking wave | Honolulu Star - Advertiser",
+    "url": "https://www.staradvertiser.com/2026/12/14/breaking-news/nasa-energy-patent-agencies-hit-by-new-ai-hacking-wave/",
+    "outlet": "staradvertiser.com"
+   },
+   {
+    "title": "AI - powered hackers targeted US nuclear and space facilities",
+    "url": "http://www.cambodiantimes.com/news/279504410/ai-powered-hackers-targeted-us-nuclear-and-space-facilities-researchers",
+    "outlet": "cambodiantimes.com"
+   },
+   {
+    "title": "US government agencies targeted in AI - driven attacks exploiting Microsoft flaw",
+    "url": "https://www.thehindubusinessline.com/info-tech/us-government-agencies-targeted-in-ai-driven-cyberattacks-exploiting-microsoft-vulnerability/article71816361.ece",
+    "outlet": "thehindubusinessline.com"
+   }
+  ]
  },
  "x": null,
- "problems": [
-  "GDELT index: HTTP Error 429: Too Many Requests"
- ]
+ "problems": []
 };
