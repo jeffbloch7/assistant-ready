@@ -221,10 +221,14 @@ def fear_index(old, problems):
     }
     try:
         time.sleep(6)
-        arts = gdelt('artlist', '24h', '&maxrecords=50&sort=hybridrel').get('articles', [])
+        arts = gdelt('artlist', '24h', '&maxrecords=75&sort=hybridrel').get('articles', [])
         seen = set()
         for a in arts:
-            t = clean(a.get('title', ''))
+            t = re.sub(r'\s+([,.:;!?%])', r'\1', clean(a.get('title', '')))
+            t = re.sub(r'(\w) - (\w)', r'\1-\2', t)
+            t = re.sub(r'\s*\|.*$', '', t)
+            if not SAFETY_WORDS.search(t):
+                continue  # keep only headlines that name the threat
             key = re.sub(r'\W+', '', t.lower())[:50]
             if not t or key in seen or not a.get('url', '').startswith('http'):
                 continue
