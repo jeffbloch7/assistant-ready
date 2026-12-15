@@ -1,23 +1,7 @@
 /* Made by .github/scripts/gwp_news.py. Do not edit by hand. */
 window.GWP_NEWS = {
- "updated": "2026-12-15T17:14Z",
+ "updated": "2026-12-15T17:20Z",
  "news": [
-  {
-   "title": "No 10 rejects Trump’s ‘two to tango’ comments on Ukraine as UK’s military chief says Russia policy is unchanged – politics live",
-   "url": "https://www.theguardian.com/politics/live/2026/dec/15/uk-andy-burnham-g20-russia-ai-trump-casey-defence-latest-news-updates",
-   "outlet": "The Guardian",
-   "date": "2026-12-15T17:14Z",
-   "summary": "No 10 says ‘only one aggressor in this situation’ as head of the armed forces says ‘we are seeking the defeat of Russia in Ukraine’ Andy Burnham met Xi Jinping , the Chinese president, at the G20 summit last night. Here is the readout from Mao Ning …",
-   "tag": "AI"
-  },
-  {
-   "title": "Trump tells world leaders US rejects AI ‘over-regulation’ as second day of G20 focuses on energy and AI – live",
-   "url": "https://www.theguardian.com/us-news/live/2026/dec/15/donald-trump-g20-energy-ai-fisa-bbc-china-latest-news-updates",
-   "outlet": "The Guardian",
-   "date": "2026-12-15T17:04Z",
-   "summary": "US president and world leaders meet in Florida after tense first day saw European leaders rebuke Vladimir Putin over Ukraine war Trump faces criticism for hosting G20 at his own resorts European leaders at G20 summit confront Vladimir Putin over Ukraine Sign…",
-   "tag": "AI"
-  },
   {
    "title": "Wikimedia says its hardware costs have ‘tripled,’ and AI bot traffic isn’t helping",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1056516/wikimedia-wikipedia-hardware-costs-ai-bots",
@@ -75,14 +59,6 @@ window.GWP_NEWS = {
    "tag": "AI"
   },
   {
-   "title": "Australians are crying out for someone to make sense of this chaotic year. It’s not too late for Albanese to reset | Peter Lewis",
-   "url": "https://www.theguardian.com/commentisfree/2026/dec/16/australians-are-crying-out-for-someone-to-make-sense-of-this-chaotic-year-albanese-g20-summit2026",
-   "outlet": "The Guardian",
-   "date": "2026-12-15T14:00Z",
-   "summary": "The test of leadership in a time of global crisis is more than simply managing. It’s about telling the nation a story about itself and galvanising the population to pull together As the Australian prime minister joins sovereign leaders at the G20 in Miami…",
-   "tag": "AI"
-  },
-  {
    "title": "Guardian Essential poll: Australians end 2026 pessimistic, with more than half worried about AI and affording basics",
    "url": "https://www.theguardian.com/australia-news/2026/dec/16/guardian-essential-poll-australians-end-2026-pessimistic",
    "outlet": "The Guardian",
@@ -105,22 +81,6 @@ window.GWP_NEWS = {
    "date": "2026-12-15T13:21Z",
    "summary": "Andy Burnham made the comments after meeting AI bosses on the sidelines of the G20 summit in Miami.",
    "tag": "AI"
-  },
-  {
-   "title": "Probability has become a menace - but I refuse to be predicted | Julia Carrie Wong",
-   "url": "https://www.theguardian.com/technology/ng-interactive/2026/dec/15/prediction-markets-probability-ai-future",
-   "outlet": "The Guardian",
-   "date": "2026-12-15T13:00Z",
-   "summary": "From prediction markets and LLMs to Spotify and p(doom), probabilistic thinking is everywhere – and I resent it I’m not sure when it happened, but at some point this year, I started to feel like there was simply too much probability going on everywhere…",
-   "tag": "AI"
-  },
-  {
-   "title": "Cyber-attacks are on the rise: how are you adapting?",
-   "url": "https://www.theguardian.com/technology/2026/dec/15/cyber-attacks-are-on-the-rise-how-are-you-adapting",
-   "outlet": "The Guardian",
-   "date": "2026-12-15T12:55Z",
-   "summary": "How do you feel about the wave of hacks on firms, countries and individuals? Are you changing your behaviour? The past year has been marked by a wave of hacking around the world: ranging from cyber-attacks on businesses such as Ryanair in Europe and…",
-   "tag": "Safety"
   },
   {
    "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
@@ -147,20 +107,20 @@ window.GWP_NEWS = {
    "tag": "AI"
   },
   {
-   "title": "Neuralwatt says it can double inference capacity without new power plants — here’s how",
-   "url": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/",
-   "outlet": "TechCrunch",
-   "date": "2026-12-15T12:00Z",
-   "summary": "Neuralwatt has built software that it says can let today's data centers handle twice as much inference without needing additional power.",
-   "tag": "AI"
-  },
-  {
    "title": "Fujifilm issues warning as vibe-coded firmware goes viral",
    "url": "https://www.theverge.com/gadgets/1056214/fujifilm-warning-vibe-code-camera-software",
    "outlet": "The Verge",
    "date": "2026-12-15T11:30Z",
    "summary": "Custom camera firmware has exploded in popularity with the advent of accessible AI coding tools, but Fujifilm is dissuading photographers from jumping on the trend. In a statement released on Monday, Fujifilm warns that users who modify specifications or…",
    "tag": "AI"
+  },
+  {
+   "title": "Google DeepMind chief urges No 10 to expand use of AI in UK defence",
+   "url": "https://www.theguardian.com/politics/2026/dec/15/google-deepmind-chief-no-10-expand-use-ai-uk-defence",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T11:11Z",
+   "summary": "Exclusive: Nobel prize winner raises issue amid growing concerns over technology’s use in cyber-attacks and biological weapons UK politics live – latest updates Business live – latest updates Demis Hassabis, the Nobel prize-winning co-founder of Google…",
+   "tag": "Safety"
   },
   {
    "title": "Google’s Latest AI Model Let Me Strip My Selfie—and Yank the Briefs Down",
@@ -179,6 +139,14 @@ window.GWP_NEWS = {
    "tag": "AI"
   },
   {
+   "title": "Even AI agents get distracted by video games, study finds",
+   "url": "https://www.theguardian.com/technology/2026/dec/15/ai-cyber-attacks-distracted-video-games-study-tetris-frogger-pong",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T09:00Z",
+   "summary": "Retro titles including Tetris, Pong and Frogger sidetracked some tech models assigned hacking tasks, researchers say It’s a story as old as the first computers: hours lost and deadlines missed because of just one more go on an addictive game. Now it seems AI…",
+   "tag": "Safety"
+  },
+  {
    "title": "AI taught robots to think. Now they need to learn to move.",
    "url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move/",
    "outlet": "MIT Technology Review",
@@ -187,11 +155,27 @@ window.GWP_NEWS = {
    "tag": "AI"
   },
   {
+   "title": "Burnham plans to embed AI across UK public services and economy",
+   "url": "https://www.theguardian.com/society/2026/dec/15/burnham-ai-uk-public-services-economy-nhs-councils-schools-technology",
+   "outlet": "The Guardian",
+   "date": "2026-12-15T07:33Z",
+   "summary": "NHS, schools and councils would use technology more widely under 10-year plan that also seeks to ensure human oversight Burnham begins push for G20 deal on AI but says getting US and China onboard will be ‘challenge’ AI must be embedded in every part of the…",
+   "tag": "AI"
+  },
+  {
    "title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build-out",
    "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
    "outlet": "TechCrunch",
    "date": "2026-12-15T00:46Z",
    "summary": "Still, Oracle's remaining performance obligations illustrate the gap between capital expenditures and revenue.",
+   "tag": "AI"
+  },
+  {
+   "title": "Burnham ramps up warnings on threat of ‘catastrophic’ AI event as he sets out case for G20 deal",
+   "url": "https://www.theguardian.com/world/2026/dec/14/andy-burnham-g20-summit-miami-global-agreement-ai-safety",
+   "outlet": "The Guardian",
+   "date": "2026-12-14T22:54Z",
+   "summary": "PM hopes to finalise deal on international safeguards when UK hosts G20 next year but says getting US and China onboard will be ‘challenge’ Andy Burnham has begun a charm offensive at the G20 to try to convince world leaders to sign up to global AI safety…",
    "tag": "AI"
   },
   {
@@ -211,6 +195,14 @@ window.GWP_NEWS = {
    "tag": "AI"
   },
   {
+   "title": "Apple says Siri Recap and Live Rewind won’t ship with its latest software update",
+   "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/",
+   "outlet": "TechCrunch",
+   "date": "2026-12-14T19:32Z",
+   "summary": "Apple says it’s continuing to refine its Audio Intelligence features while rolling out new Siri AI tools across its apps and devices.",
+   "tag": "AI"
+  },
+  {
    "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
    "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
    "outlet": "The Verge",
@@ -227,11 +219,11 @@ window.GWP_NEWS = {
    "tag": "AI"
   },
   {
-   "title": "Apple is delaying Siri Recap and Live Rewind",
-   "url": "https://www.theverge.com/news/1055729/apple-is-delaying-siri-recap-and-live-rewind",
-   "outlet": "The Verge",
-   "date": "2026-12-14T18:16Z",
-   "summary": "Apple is delaying Siri Recap and Live Rewind, two features that would've let users turn the Apple Watch Series 12 and Ultra 4 into always-listening devices. \"We are delaying the public release of Siri Recap and Live Rewind while we continue to refine them and…",
+   "title": "Burnham will take us from neoliberalism to total dystopia if he ignores AI’s conquest of the world of work | Gaby Hinsliff",
+   "url": "https://www.theguardian.com/commentisfree/2026/dec/14/ai-jobs-unemployment-labour-andy-burnham-tech-tax",
+   "outlet": "The Guardian",
+   "date": "2026-12-14T18:13Z",
+   "summary": "Youngsters are being frozen out of the job market. Yet the party of organised labour is doing precious little to help them Imagine a future where a lone entrepreneur can make billions without ever employing another fellow human, by controlling swarms of AI…",
    "tag": "AI"
   },
   {
@@ -240,6 +232,14 @@ window.GWP_NEWS = {
    "outlet": "MIT Technology Review",
    "date": "2026-12-14T18:07Z",
    "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-retired nephrologist (that is, a doctor…",
+   "tag": "AI"
+  },
+  {
+   "title": "Apple CEO John Ternus says he uses AI ‘many times a day,’ and not just Siri",
+   "url": "https://www.theverge.com/tech/1055800/john-ternus-omr-podcast-apple-ai-interview",
+   "outlet": "The Verge",
+   "date": "2026-12-14T17:37Z",
+   "summary": "If you ask John Ternus, Apple isn't \"passive\" on AI - it just doesn't want to \"ship technology for technology's sake.\" Apple's sluggish roll-out of its AI features was one of the biggest problems facing Apple's new CEO when he took over for Tim Cook earlier…",
    "tag": "AI"
   },
   {
@@ -588,29 +588,29 @@ window.GWP_NEWS = {
     "outlet": "fox13now.com"
    },
    {
-    "title": "US Patent Office confirms hacking , says impact very limited",
+    "title": "US Patent Office confirms hacking, says impact very limited",
     "url": "https://timesofindia.indiatimes.com/technology/tech-news/us-patent-office-confirms-hacking-says-impact-very-limited/articleshow/136735162.cms",
     "outlet": "timesofindia.indiatimes.com"
    },
    {
-    "title": "Telecom news : BT , EE , FreeCast , RABONA Mobile , MTN Cote dIvoire",
-    "url": "https://telecomlead.com/news/telecom-news-bt-ee-freecast-rabona-mobile-mtn-cote-divoire-129109",
-    "outlet": "telecomlead.com"
-   },
-   {
-    "title": "NASA , energy , patent agencies hit by new AI hacking wave | Honolulu Star - Advertiser",
+    "title": "NASA, energy, patent agencies hit by new AI hacking wave",
     "url": "https://www.staradvertiser.com/2026/12/14/breaking-news/nasa-energy-patent-agencies-hit-by-new-ai-hacking-wave/",
     "outlet": "staradvertiser.com"
    },
    {
-    "title": "AI - powered hackers targeted US nuclear and space facilities",
+    "title": "AI-powered hackers targeted US nuclear and space facilities",
     "url": "http://www.cambodiantimes.com/news/279504410/ai-powered-hackers-targeted-us-nuclear-and-space-facilities-researchers",
     "outlet": "cambodiantimes.com"
    },
    {
-    "title": "US government agencies targeted in AI - driven attacks exploiting Microsoft flaw",
-    "url": "https://www.thehindubusinessline.com/info-tech/us-government-agencies-targeted-in-ai-driven-cyberattacks-exploiting-microsoft-vulnerability/article71816361.ece",
-    "outlet": "thehindubusinessline.com"
+    "title": "Hackers exploited Microsoft flaw to target federal, state and local agencies, security firms say",
+    "url": "https://www.news4jax.com/business/2026/12/14/hackers-exploited-microsoft-flaw-to-target-federal-state-and-local-agencies-security-firms-say/",
+    "outlet": "news4jax.com"
+   },
+   {
+    "title": "Cybersecurity predictions 2027: AI agents the new insider risk – Ghanamma. com",
+    "url": "https://www.ghanamma.com/2026/12/15/cybersecurity-predictions-2027-ai-agents-the-new-insider-risk-10/",
+    "outlet": "ghanamma.com"
    }
   ]
  },
