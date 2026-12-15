@@ -72,7 +72,7 @@
   function viewStart() {
     var h = '<section class="ai-hero"><p class="ai-kicker">A 10-level guide</p>' +
       '<h1>AI or <span class="ai-grad">not AI</span>?</h1>' +
-      '<p class="ai-lead">Is artificial intelligence good for people? Who should control it? Ten short levels take you from "what is AI?" to the debate happening between tech CEOs and the scientists who want it switched off. By the end, you can hold your own with anyone.</p>' +
+      '<p class="ai-lead">Is artificial intelligence good for people? Who should control it? Ten short levels take you from "what is AI?" to the debate happening between tech CEOs and the scientists who want it switched off.</p>' +
       '<div class="ai-cta"><a class="ai-btn" href="#level-1">Start at Level 1</a><a class="ai-btn ai-btn-o" href="#cheat-sheet">Cheat sheet</a></div></section>';
     h += '<div class="ai-card">' + stancePicker('gwp-ai-stance-start', 'Before you start: where do you stand right now?') + '</div>';
     h += '<div class="ai-card"><h2>How the levels work</h2><ul class="ai-how">' +
