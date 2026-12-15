@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: '0 11 * * *'
   workflow_dispatch:
-  push:
-    branches: ['claude/project-thread-cnefo2']
-    paths: ['.github/scripts/gwp_news.py', '.github/workflows/gwp-news.yml']
 
 permissions:
   contents: write
@@ -26,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # If a news source is down, the script keeps yesterday's data and still
+      # succeeds, so the page never breaks and no failure email is sent.
       - name: Fetch news and compute the index
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
@@ -37,4 +36,11 @@ jobs:
           git add prepared/news-data.js
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "AI news and Fear Index: daily refresh"
-          git push origin HEAD:${{ github.ref_name }}
+          # If someone else pushed meanwhile, put this update on top and retry.
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "::warning::Could not save today's update; the page keeps yesterday's."
+          exit 0
