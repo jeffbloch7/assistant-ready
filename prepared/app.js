@@ -187,7 +187,7 @@
 const SITS = [
   ['all', 'All situations'], ['power', 'Power outage'], ['winter', 'Winter storm'],
   ['tornado', 'Tornado'], ['quake', 'Earthquake'], ['hurricane', 'Hurricane or flood'],
-  ['heatwave', 'Heat wave'], ['smoke', 'Wildfire smoke'], ['cyber', 'Bank or internet outage'], ['fraud', 'Scam or identity theft']
+  ['heatwave', 'Heat wave'], ['smoke', 'Wildfire smoke'], ['cyber', 'Bank or internet outage'], ['fraud', 'Scam or identity theft'], ['travel', 'Traveling or abroad']
 ];
 
 const HISTORY = {
@@ -208,9 +208,11 @@ const HISTORY = {
   crowdstrike: { yr: '2024', h: 'One bad update stalled banks and airlines', t: 'On July 19, 2024, a faulty security update crashed about 8.5 million Windows computers. Banks, stores, rail networks and airlines around the world were disrupted. It was not an attack, just one mistake.', src: 'TechCrunch, citing Microsoft', url: 'https://techcrunch.com/2024/07/20/microsoft-says-8-5m-windows-devices-were-affected-by-crowdstrike-outage/' },
   equifax: { yr: '2017', h: 'One breach exposed 147 million people', t: 'Hackers broke into Equifax, one of the three credit bureaus, and took names, birth dates and Social Security numbers of about 147 million people. The settlement was at least $575 million. A credit freeze is the best protection when data leaks.', src: 'Federal Trade Commission', url: 'https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach' },
   ic3: { yr: '2024', h: 'A record $16.6 billion lost to online crime', t: 'Americans reported $16.6 billion in losses to the FBI in 2024, up 33% in a year. People 60 and over lost $4.8 billion. Fake investment schemes and tech support scams took the most money.', src: 'Axios, citing the FBI Internet Crime Report', url: 'https://axios.com/2025/04/23/fbi-internet-crime-loss-record-high-2024' },
+  tsunami: { yr: '2004', h: 'A tsunami struck tourist beaches across an ocean', t: 'On December 26, 2004, a huge earthquake sent a tsunami across the Indian Ocean, killing more than 200,000 people. It hit northern Sumatra in about 30 minutes and Thailand\'s beaches about 1.5 to 2 hours later. The warning signs, a strong quake and the sea pulling back, came before the wave.', src: 'U.S. Geological Survey', url: 'https://www.usgs.gov/news/featured-story/indian-ocean-tsunami-remembered-scientists-reflect-2004-indian-ocean-killed' },
+  valencia: { yr: '2024', h: 'Flash floods in Spain trapped drivers and residents', t: 'On October 29, 2024, torrential rain sent flash floods through the Valencia region, killing more than 230 people. It raised hard questions about how late the warnings came.', src: 'CBS News', url: 'https://www.cbsnews.com/news/victim-body-found-year-after-floods-spain' },
   pipeline: { yr: '2021', h: 'A cyberattack drained gas stations', t: 'A ransomware attack shut down the Colonial Pipeline. By May 11, almost 30% of North Carolina gas stations were dry, and about 70% in its largest metro areas. Panic buying made it worse.', src: 'Washington Times, citing GasBuddy data', url: 'https://m.washingtontimes.com/news/2021/may/12/nearly-70-gas-stations-go-dry-across-north-carolin/' }
 };
-const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'chicago', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'equifax', 'covid', 'texas', 'pipeline', 'jackson', 'smoke', 'crowdstrike', 'ic3'];
+const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'chicago', 'blackout', 'tsunami', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'equifax', 'covid', 'texas', 'pipeline', 'jackson', 'smoke', 'crowdstrike', 'valencia', 'ic3'];
 
 const areaId = (k) => (k === 'howto' ? 'gwp-howto' : 'gwp-area-' + k);
 
@@ -693,7 +695,32 @@ const GUIDES = [
     warn: ['Never pay someone who offers to "recover" your account. Use only the official recovery pages.',
       'If your email was hacked, change your bank passwords too. Hackers use email to reset them.'],
     fact: 'ic3',
-    sources: [['FTC: recover a hacked email or social media account', 'https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account']] }
+    sources: [['FTC: recover a hacked email or social media account', 'https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account']] },
+
+  { id: 'travel', color: '#0369A1', time: '3 min read', sits: ['travel', 'hurricane', 'quake'],
+    title: 'If disaster strikes while you are traveling',
+    summary: 'What to do before you go, in the first hour, and if you are stuck far from home.',
+    now: ['Follow local officials, your hotel and your tour or cruise company. Ask the hotel about its emergency plan when you check in.',
+      'Near the ocean: after a strong or long earthquake, or if the sea pulls back or roars, go to high ground or inland right away. Don\'t wait for an official warning.',
+      'In a flood, move to higher floors or higher ground. Stay out of cars, underpasses and underground garages.',
+      'Tell family you\'re safe by text, messaging app or social media. They often work when calls don\'t.'],
+    sections: [
+      { h: 'Before you go', items: ['Enroll free in the State Department\'s Smart Traveler Enrollment Program (STEP) at step.state.gov, so the embassy can alert and find you.',
+        'Read the travel advisory and country page for where you\'re going, and check the storm season.',
+        'Carry passports (and birth certificates for children born overseas), some local cash, and at least 5 days of medicine with the prescription.',
+        'Leave a copy of your passports and plans with someone at home. Save the nearest U.S. embassy\'s address and phone number.',
+        'Check whether your health insurance works abroad, and consider travel insurance that covers medical evacuation.',
+        'Download offline maps of the area, and know more than one way to get to safety.'] },
+      { h: 'If you are stuck', items: ['Leave early while flights and trains are still running. The government urges people to use commercial travel first.',
+        'Call the State Department: 1-888-407-4747 from the U.S. or Canada, or +1-202-501-4444 from overseas. The embassy cannot dispatch local police or ambulances, so call local emergency numbers for those.',
+        'If the U.S. arranges an evacuation, it is not free. You sign a promise to repay, usually about the cost of a commercial ticket, and it usually takes you to a nearby safe place, not home.',
+        'The U.S. generally cannot transport pets or non-U.S. citizens in an evacuation.'] },
+      { h: 'Tsunami safety', items: ['Warning signs: a strong or long earthquake, the ocean suddenly draining away or rising fast, or a loud roar from the sea.',
+        'The first wave may not be the last or the largest. Stay away until local officials say it is safe.'] }
+    ],
+    warn: ['After a disaster, the State Department strongly discourages traveling to the area to help. Donate through established aid groups instead.'],
+    fact: 'tsunami',
+    sources: [['State Department: crisis response', 'https://travel.state.gov/en/international-travel/help-abroad/crisis-response.html'], ['State Department: be ready for a crisis abroad', 'https://travel.state.gov/content/travel/en/international-travel/before-you-go/crisis_and_disaster_abroad_be_ready.html'], ['National Weather Service: tsunami safety', 'https://www.weather.gov/safety/tsunami-during']] }
 ];
 
 /* The page's data and behavior (ported from the clickable prototype). */
