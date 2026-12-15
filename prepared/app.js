@@ -502,7 +502,7 @@ class Component extends DCLogic {
     const pill = (f) => 'background:' + FLAGS[f][1] + ';color:' + FLAGS[f][2] + ';padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800';
 
     const A = [
-      { k: 'howto', name: 'How-to guides', icon: 'H', color: '#B35C00', tint: '#FFF1E0', blurb: 'Step-by-step help for outages, storms and quakes' },
+      { k: 'howto', name: 'How-to guides', icon: 'H', color: '#B35C00', tint: '#FFF1E0', blurb: 'Step-by-step help for natural or cyber disasters' },
       { k: 'prep', name: 'Prepare', icon: 'P', color: '#1E8C57', tint: '#E3F6EC', blurb: 'Your level, rated tips, checklist and plan' },
       { k: 'learn', name: 'Learn', icon: 'L', color: '#1458B8', tint: '#E4EEFB', blurb: 'Explainers, every rated tip, AI quotes and scam help' },
       { k: 'good', name: 'Good news', icon: 'G', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'History, perspective and people helping people' }
