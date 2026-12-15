@@ -212,6 +212,63 @@ const HISTORY = {
 };
 const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'chicago', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'equifax', 'covid', 'texas', 'pipeline', 'jackson', 'smoke', 'crowdstrike', 'ic3'];
 
+const SKILLS = [
+  { id: 'garden', name: 'Gardening', builds: 'fresh food, a reason to meet neighbors',
+    why: 'Even a few pots of greens or herbs give you fresh food when stores run short, and gardeners tend to know their neighbors.',
+    start: ['Start small: a few containers or one raised bed in the sunniest spot you have.',
+      'Begin with easy, fast crops such as lettuce, bush beans, radishes, tomatoes and herbs.',
+      'Ask your local Cooperative Extension office or Master Gardener program what grows well in your area. Many offer free classes and plant clinics.',
+      'Save seeds from what grows well, and swap with neighbors.'],
+    effort: 'A few hours a week in season. Seeds and soil for a small start cost about the same as a few trips to the produce aisle.',
+    safety: 'Wash produce before eating, and wear gloves when handling soil and compost.',
+    sources: [['Extension Master Gardener: find a program', 'https://mastergardener.extension.org/find-a-program/']] },
+  { id: 'campcook', name: 'Camp cooking', builds: 'cooking without power',
+    why: 'If the power is out for days, knowing how to cook a real meal on a camp stove or grill keeps everyone fed and calm.',
+    start: ['Practice once on a camp stove or grill in the backyard before you ever need it.',
+      'Learn a few one-pot meals that use pantry food: pasta, rice and beans, canned soups and chili.',
+      'Keep extra fuel stored safely outdoors or in a shed, away from the house.',
+      'Learn to boil water quickly. It is also how you make water safe to drink. See the water guide.'],
+    effort: 'One practice meal a season. A basic two-burner camp stove is a modest one-time cost.',
+    safety: 'Never use a grill, camp stove or generator inside a home, garage, basement or tent. Carbon monoxide can kill in minutes.',
+    sources: [['CDC: carbon monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'], ['See the guide: Cook safely without power', '#guide-cook']] },
+  { id: 'ham', name: 'Ham radio', builds: 'talking when networks fail, a friendly local club',
+    why: 'Amateur (ham) radio works without cell towers or internet. When phone networks fail, local ham operators often help pass messages for emergency teams.',
+    start: ['Get your first license, called Technician. It is a 35-question multiple-choice test, and no Morse code is needed.',
+      'Study with a free practice test or a local class, then take the exam online or in person.',
+      'Join a local radio club. Members help newcomers pick a first radio and learn the ropes.',
+      'A Technician license lets you talk on local VHF and UHF bands, including the popular 2-meter band.'],
+    effort: 'Most people study for a few weeks. Expect a small exam fee and an FCC license fee. Starter handheld radios are inexpensive.',
+    safety: 'Transmitting without a license is illegal in the U.S. You can listen with a scanner or receiver without one.',
+    sources: [['ARRL: getting your Technician license', 'https://www.arrl.org/getting-your-technician-license'], ['ARRL: find a club', 'https://www.arrl.org/clubs']] },
+  { id: 'hike', name: 'Camping and hiking', builds: 'shelter, water, navigation',
+    why: 'Camping teaches you to stay warm, find and treat water, cook, and find your way, which are the same skills you need when home stops working.',
+    start: ['Start with a day hike or one night at a campground with bathrooms.',
+      'Always carry the "Ten Essentials": navigation (map, compass or GPS), sun protection, extra clothing, a headlamp, first-aid supplies, fire starters, a repair kit and tools, extra food, water and water treatment, and emergency shelter.',
+      'Learn to read a paper map and use a compass. Phones die and lose signal.',
+      'Tell someone where you are going and when you will be back.'],
+    effort: 'A free day hike to start. Many parks and outdoor stores offer beginner classes.',
+    safety: 'Drink water before you feel thirsty, wear bright clothing so you can be found, and check fire rules where you camp.',
+    sources: [['National Park Service: the Ten Essentials', 'https://www.nps.gov/articles/10essentials.htm']] },
+  { id: 'firstaid', name: 'First aid class', builds: 'confidence to help anyone, anywhere',
+    why: 'When 911 is busy or far away, the first few minutes matter most. A class teaches you to stop bleeding, do CPR and keep someone safe until help arrives.',
+    start: ['Take a first aid, CPR and AED class from the American Red Cross or a local hospital.',
+      'Choose online, in person, or blended. In-person and blended classes include hands-on practice and a 2-year certification.',
+      'Ask your local hospital or fire department about free "Stop the Bleed" classes.',
+      'Keep a stocked first-aid kit at home and in the car, and check expiration dates.'],
+    effort: 'Usually a few hours. Many classes are offered on weekends and evenings.',
+    safety: 'Online-only certificates may not meet workplace requirements. Refresh your skills every two years.',
+    sources: [['American Red Cross: first aid classes', 'https://www.redcross.org/take-a-class/first-aid']] },
+  { id: 'canning', name: 'Canning and baking', builds: 'a pantry you actually enjoy eating',
+    why: 'Home-canned food and the ability to bake bread from flour stretch your pantry and turn bulk staples into meals your family likes.',
+    start: ['Start with high-acid foods in a boiling water canner, such as jams, pickles, and tomatoes with added acid.',
+      'Use only tested recipes that follow the USDA Complete Guide to Home Canning, from sources such as the National Center for Home Food Preservation.',
+      'Low-acid foods (all fresh vegetables, meats, poultry and fish) must be pressure canned.',
+      'Practice baking simple bread and quick breads from flour, yeast and pantry staples.'],
+    effort: 'An afternoon per batch. Jars and lids are reusable, except the flat lids.',
+    safety: 'Home-canned food can cause botulism if done wrong. Throw out any jar that leaks, bulges, spurts or smells bad. "If in doubt, throw it out! Never taste food to see if it\'s safe." (CDC)',
+    sources: [['CDC: home-canned foods and botulism', 'https://cdc.gov/botulism/prevention/home-canned-foods.html'], ['National Center for Home Food Preservation', 'https://nchfp.uga.edu/']] }
+];
+
 const SCAM_LINKS = [
   { name: 'FTC: report fraud', url: 'https://reportfraud.ftc.gov/', what: 'Report a scam to the Federal Trade Commission and get next steps.' },
   { name: 'FTC: consumer advice', url: 'https://consumer.ftc.gov/', what: 'Plain-language guides to the latest scams, including family emergency and impostor scams.' },
@@ -645,7 +702,7 @@ class Component extends DCLogic {
       area: 'howto',
       level: 1,
       topic: 'money',
-      sit: 'all', openGuide: null, shareOpen: null, shareMsg: '',
+      sit: 'all', openGuide: null, shareOpen: null, shareMsg: '', openSkill: null,
       collected: {}, deckLevel: 'all', deckTopic: 'all',
       panelQ: 'My bank app has been down for 3 days and my card keeps getting declined.', panelPicked: ['em', 'reg', 'coach', 'collapse', 'grandma'], panelCat: 'all', panelAsked: true, panelSeen: {},
       facts: 'All 4 of us safe at home. Cards and internet out since Tuesday. We have food and water for 2 weeks.',
@@ -1090,6 +1147,13 @@ class Component extends DCLogic {
         } };
     });
     const history = HISTORY_ORDER.map((k) => HISTORY[k]);
+    const skills = SKILLS.map((k) => {
+      const open = s.openSkill === k.id;
+      return Object.assign({}, k, { start: k.start.map((t) => ({ text: t })), open, expanded: open ? 'true' : 'false', openLabel: open ? 'Close' : 'Learn more',
+        toggle: () => this.setState({ openSkill: this.state.openSkill === k.id ? null : k.id }),
+        links: k.sources.map(([name, url]) => ({ name, url })),
+        cardStyle: 'background:#FFFFFF;border-radius:16px;box-shadow:0 2px 0 #E6E8EC;' + (open ? 'grid-column:1 / -1;border:2px solid #2F6FDF' : 'border:2px solid transparent') });
+    });
     const quotes = QUOTES;
     const scamLinks = SCAM_LINKS.map((l) => Object.assign({ note: false }, l));
     return {
@@ -1099,7 +1163,7 @@ class Component extends DCLogic {
       goAiTips: () => { this.setState({ area: 'learn', deckLevel: 'all', deckTopic: 'ai' }); window.gwpGo('gwp-deck'); },
       levels, cur, topics, topicLabel, actions, experts,
       fillWidth: ((s.level - 1) * 20) + '%',
-      shareSite, shareList, shareMsg, sitChips, guides, guideCount: guides.length, history, quotes, scamLinks,
+      shareSite, shareList, shareMsg, sitChips, guides, guideCount: guides.length, skills, history, quotes, scamLinks,
       facts: s.facts, feelings: s.feelings, needs: s.needs,
       setFacts: (e) => this.setState({ facts: e.target.value }),
       setFeelings: (e) => this.setState({ feelings: e.target.value }),

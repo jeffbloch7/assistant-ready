@@ -577,14 +577,29 @@
 
 <section style="margin-top: 32px">
 <h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Everyday skills that help in an emergency</h2>
-<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Many of these are hobbies people already enjoy, and each one builds a useful skill.</p>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Many of these are hobbies people already enjoy, and each one builds a useful skill. Tap one to learn why it helps and how to start.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Gardening</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: fresh food, a reason to meet neighbors</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Camp cooking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: cooking without power</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Ham radio</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: talking when networks fail, a friendly local club</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Camping and hiking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: shelter, water, navigation</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">First aid class</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: confidence to help anyone, anywhere</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Canning and baking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: a pantry you actually enjoy eating</div></div>
+<sc-for list="{{ skills }}" as="k" hint-placeholder-count="6">
+<div style="{{ k.cardStyle }}">
+<button onClick="{{ k.toggle }}" aria-expanded="{{ k.expanded }}" style="width: 100%; text-align: left; background: none; border: none; padding: 18px; color: #1A1A1A; display: flex; flex-direction: column; gap: 4px; cursor: pointer">
+<span style="font-weight: 800; font-size: 16px">{{ k.name }}</span>
+<span style="font-size: 13px; color: #5F6368">Builds: {{ k.builds }}</span>
+<span style="margin-top: 8px; font-size: 13px; font-weight: 800; color: #2F6FDF">{{ k.openLabel }}</span>
+</button>
+<sc-if value="{{ k.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 18px 18px; font-size: 15px; line-height: 1.55; color: #1A1A1A">
+<p style="margin: 0 0 12px"><strong>Why it helps:</strong> {{ k.why }}</p>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3A4A5E; margin: 0 0 6px">How to start</div>
+<ul style="margin: 0 0 12px; padding-left: 20px">
+<sc-for list="{{ k.start }}" as="st" hint-placeholder-count="4"><li style="margin-bottom: 4px">{{ st.text }}</li></sc-for>
+</ul>
+<p style="margin: 0 0 12px"><strong>Time and cost:</strong> {{ k.effort }}</p>
+<p style="margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: #FDECEC; border-left: 4px solid #B44A4A"><strong>Stay safe:</strong> {{ k.safety }}</p>
+<p style="margin: 0; font-size: 13px; color: #5F6368">Learn more: <sc-for list="{{ k.links }}" as="ln" hint-placeholder-count="2"><a href="{{ ln.url }}" style="font-weight: 700; margin-right: 12px">{{ ln.name }}</a></sc-for></p>
+</div>
+</sc-if>
+</div>
+</sc-for>
 </div>
 </section>
 </sc-if>
@@ -680,6 +695,6 @@
 </div>
 
   </template>
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>
