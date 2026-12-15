@@ -3,7 +3,7 @@
 .nw-index-top { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; }
 .nw-gauge { text-align: center; }
 .nw-gauge svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
-.nw-score { font-size: 44px; font-weight: 800; line-height: 1; margin-top: -42px; }
+.nw-score { font-size: 44px; font-weight: 800; line-height: 1; margin-top: 6px; }
 .nw-score small { font-size: 15px; color: #5F6368; font-weight: 700; }
 .nw-level { display: inline-block; margin-top: 8px; padding: 4px 14px; border-radius: 999px; font-weight: 800; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
 .nw-calm { background: #E3F3EA; color: #17633F; }

@@ -120,8 +120,12 @@ def read_feed(outlet, url, needs_filter):
         if (NOW - when).days > MAX_AGE_DAYS:
             continue
         both = title + ' ' + summary
-        if needs_filter and not AI_WORDS.search(both):
+        # Every feed is checked for AI words: even AI sections mix in other news.
+        # needs_filter feeds are checked on the headline alone, to stay strict.
+        if not AI_WORDS.search(title if needs_filter else both):
             continue
+        if re.search(r'[\u2013\u2014-]\s*(as it happened|live)$', title, re.I):
+            continue  # skip live blogs, which mix many topics
         stories.append({
             'title': title, 'url': link, 'outlet': outlet,
             'date': when.strftime('%Y-%m-%dT%H:%MZ'),

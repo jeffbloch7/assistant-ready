@@ -58,13 +58,13 @@
 
   // Half-circle gauge: green, amber, red bands with a needle at the score.
   function gauge(score) {
-    var cx = 110, cy = 104, r = 86;
+    var cx = 110, cy = 108, r = 90;
     function pt(p, rad) { var a = Math.PI * (1 - p / 100); return [cx + rad * Math.cos(a), cy - rad * Math.sin(a)]; }
     function arc(a, b, color) {
       var s = pt(a, r), e = pt(b, r);
       return '<path d="M' + s[0].toFixed(1) + ' ' + s[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 1 ' + e[0].toFixed(1) + ' ' + e[1].toFixed(1) + '" stroke="' + color + '" stroke-width="18" fill="none"/>';
     }
-    var n = pt(score, r - 22);
+    var n = pt(score, r - 30);
     return '<svg viewBox="0 0 220 120" role="img" aria-label="AI Fear Index ' + score + ' out of 100">' +
       arc(0, 64.5, '#7CC59B') + arc(65.5, 89.5, '#F2B33D') + arc(90.5, 100, '#D9675B') +
       '<line x1="' + cx + '" y1="' + cy + '" x2="' + n[0].toFixed(1) + '" y2="' + n[1].toFixed(1) + '" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>' +
@@ -91,7 +91,7 @@
     var h = '<section class="ai-card nw-index" id="index"><p class="ai-kicker">Daily reading for ' + esc(dayLabel(ix.day)) + '</p><h2>AI Fear Index</h2>' +
       '<div class="nw-index-top"><div class="nw-gauge">' + gauge(ix.score) + '<div class="nw-score">' + ix.score + '<small>/100</small></div>' +
       '<span class="nw-level nw-' + esc(ix.level) + '">' + esc(L.label) + '</span></div>' +
-      '<div><p><strong>' + esc(L.say) + '</strong></p><p>The day was busier than ' + ix.score + ' of the last 90 days.' + esc(times) + '</p>' +
+      '<div><p><strong>' + esc(L.say) + '</strong></p><p>The last three days were busier than ' + ix.score + '% of the past 90 days.' + esc(times.replace('a typical day', 'a typical stretch')) + '</p>' +
       '<p class="nw-what"><strong>What to do:</strong> ' + esc(L.todo) + '</p>' +
       '<p class="ai-small">' + L.links.map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + '</a>'; }).join(' · ') + '</p></div></div>';
     h += spark(ix.history);
