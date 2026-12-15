@@ -817,6 +817,9 @@ class Component extends DCLogic {
       return {
         n: l.n, name: l.name, pressed: on ? 'true' : 'false',
         pick: () => this.setState({ level: l.n }),
+        jump: () => { this.setState({ level: l.n }); window.gwpGo('gwp-levels'); },
+        miniStyle: 'display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 6px;border-radius:999px;font-weight:800;font-size:15px;color:#1A1A1A;cursor:pointer;background:' + (on ? '#F1EDFE' : '#FFFFFF') + ';border:2px solid ' + (on ? '#7B5CF0' : '#E1E4EA'),
+        miniDot: 'flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;' + (on ? 'background:#7B5CF0;color:#fff' : 'background:#EEF1F6;color:#1A1A1A'),
         dotStyle: 'box-sizing:border-box;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;' + (on ? 'background:#7B5CF0;color:#fff;border:3px solid #5B3FD0;box-shadow:0 4px 0 #5B3FD0,0 0 0 6px #E5DEFD' : reached ? 'background:#2F6FDF;color:#fff;border:3px solid #1F55B8;box-shadow:0 4px 0 #1F55B8' : 'background:#fff;color:#2F6FDF;border:3px solid #D7DAE0;box-shadow:0 4px 0 #D7DAE0'),
         labelStyle: 'font-size:14px;text-align:center;' + (on ? 'font-weight:800' : 'font-weight:700;color:#5F6368')
       };
