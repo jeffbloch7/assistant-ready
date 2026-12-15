@@ -212,6 +212,8 @@ const HISTORY = {
 };
 const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'chicago', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'equifax', 'covid', 'texas', 'pipeline', 'jackson', 'smoke', 'crowdstrike', 'ic3'];
 
+const areaId = (k) => (k === 'howto' ? 'gwp-howto' : 'gwp-area-' + k);
+
 const SKILLS = [
   { id: 'garden', name: 'Gardening', builds: 'fresh food, a reason to meet neighbors',
     why: 'Even a few pots of greens or herbs give you fresh food when stores run short, and gardeners tend to know their neighbors.',
@@ -718,7 +720,7 @@ class Component extends DCLogic {
       return;
     }
     const ar = { '#prepare': 'prep', '#learn': 'learn', '#news': 'good', '#howto': 'howto' }[hash || ''];
-    if (ar) { this.setState({ area: ar, shareOpen: null }); window.gwpGo('gwp-plans'); return; }
+    if (ar) { this.setState({ area: ar, shareOpen: null }); window.gwpGo(areaId(ar)); return; }
     const c = /^#checklist-([1-5])$/.exec(hash || '');
     if (c) {
       this.setState({ area: 'prep', level: Number(c[1]), shareOpen: null });
@@ -745,8 +747,8 @@ class Component extends DCLogic {
     const areas = A.map((a) => {
       const on = a.k === s.area;
       return { name: a.name, icon: a.icon, blurb: a.blurb, pressed: on ? 'true' : 'false', isLink: !!a.href, isBtn: !a.href, href: a.href || '',
-        pick: () => this.setState({ area: this.state.area === a.k ? null : a.k }),
-        jump: () => { this.setState({ area: a.k }); window.gwpGo('gwp-plans'); },
+        pick: () => { const opening = this.state.area !== a.k; this.setState({ area: opening ? a.k : null }); if (opening) window.gwpGo(areaId(a.k)); },
+        jump: () => { this.setState({ area: a.k }); window.gwpGo(areaId(a.k)); },
         here: on, notHere: !on,
         miniStyle: 'display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 6px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;color:#1A1A1A;background:' + (on ? a.tint : '#FFFFFF') + ';border:2px solid ' + (on ? a.color : '#E1E4EA'),
         miniIcon: 'flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;background:' + a.color,

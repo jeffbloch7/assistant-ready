@@ -30,3 +30,4 @@ textarea { font-family: inherit; }
 [id^="gwp-"], [id^="guide-"] { scroll-margin-top: 16px; }
 article[tabindex="-1"]:focus { outline: none; }
 h2[tabindex="-1"]:focus { outline: none; }
+section[tabindex="-1"]:focus, nav[tabindex="-1"]:focus { outline: none; }

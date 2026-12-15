@@ -9,7 +9,7 @@
   <meta name="description" content="Small steps. Less worry. Calm, rated advice for outages of banks, internet and food supply.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="prepared.css?v=4">
+  <link rel="stylesheet" href="prepared.css?v=5">
 </head>
 <body>
   <div id="gwp-app"><noscript><p style="padding:24px;font-family:sans-serif">Glad We Prepared needs JavaScript turned on.</p></noscript></div>
@@ -68,7 +68,7 @@
 </nav>
 
 <sc-if value="{{ showHowto }}" hint-placeholder-val="{{ true }}">
-<section id="gwp-howto" style="margin-top: 32px">
+<section id="gwp-howto" tabindex="-1" style="margin-top: 32px">
 <h2 id="gwp-guides" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 6px">How-to guides</h2>
 <p style="margin: 0 0 16px; color: #5F6368; font-size: 15px; line-height: 1.55; max-width: 760px">Practical steps for power outages, winter storms, tornadoes, earthquakes and other everyday emergencies. Each guide starts with what to do right now, then the details. Every number comes from the linked source.</p>
 <div style="background: #1A1A1A; color: #FFFFFF; border-radius: 18px; padding: 18px 20px; margin-bottom: 18px">
@@ -153,7 +153,7 @@
 </sc-if>
 
 <sc-if value="{{ showPrep }}" hint-placeholder-val="{{ false }}">
-<section style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px">
+<section id="gwp-area-prep" tabindex="-1" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 2 1 460px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 24px; box-shadow: 0 2px 0 #E6E8EC">
 <div style="font-weight: 600; font-size: 20px; margin-bottom: 14px">How it works</div>
 <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
@@ -397,7 +397,7 @@
 </sc-if>
 
 <sc-if value="{{ showLearn }}" hint-placeholder-val="{{ false }}">
-<section style="margin-top: 32px">
+<section id="gwp-area-learn" tabindex="-1" style="margin-top: 32px">
 <h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Quick explainers</h2>
 <p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Two-minute answers to the questions people worry about most.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
@@ -607,7 +607,7 @@
 
 
 <sc-if value="{{ showGood }}" hint-placeholder-val="{{ false }}">
-<section style="margin-top: 32px">
+<section id="gwp-area-good" tabindex="-1" style="margin-top: 32px">
 <h2 style="font-weight: 600; font-size: 28px; margin: 0 0 20px">Good news worth remembering</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 2px 0 #E6E8EC">
@@ -707,6 +707,6 @@
 </div>
 
   </template>
-  <script src="app.js?v=20"></script>
+  <script src="app.js?v=21"></script>
 </body>
 </html>
