@@ -1,10 +1,12 @@
 # Glad We Prepared: refresh the AI news feed and AI Fear Index once a day.
-# Runs at 11:00 UTC (6 AM US Eastern). Free on public repositories.
+# Runs at 11:00 UTC (6 AM US Eastern), with a backup run at 17:00 UTC (noon Eastern). Free on public repositories.
 name: Glad We Prepared AI news
 
 on:
   schedule:
     - cron: '0 11 * * *'
+    # Backup run in case the news database was too busy in the morning.
+    - cron: '0 17 * * *'
   workflow_dispatch:
 
 permissions:
