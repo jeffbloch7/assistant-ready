@@ -9,7 +9,7 @@
   <meta name="description" content="Small steps. Less worry. Calm, rated advice for outages of banks, internet and food supply.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="prepared.css?v=4">
+  <link rel="stylesheet" href="prepared.css?v=5">
 </head>
 <body>
   <div id="gwp-app"><noscript><p style="padding:24px;font-family:sans-serif">Glad We Prepared needs JavaScript turned on.</p></noscript></div>
@@ -35,7 +35,7 @@
 </header>
 <div style="background: #FFFFFF; text-align: center; padding: 56px 24px 40px">
 <h1 style="font-size: 60px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0 auto 20px; max-width: 900px; color: #1A1A1A">Someday you'll be <span style="background: linear-gradient(90deg, #2F6FDF, #7B5CF0); -webkit-background-clip: text; background-clip: text; color: transparent">glad you prepared</span>.</h1>
-<p style="font-size: 24px; line-height: 1.4; margin: 0 auto 14px; max-width: 700px; color: #1A1A1A; font-weight: 600">Practical help for when the systems we all rely on falter:</p>
+<p style="font-size: 24px; line-height: 1.4; margin: 0 auto 14px; max-width: 700px; color: #1A1A1A; font-weight: 400">Practical help for when our <strong style="font-weight: 800">systems fail</strong>:</p>
 <ul style="list-style: none; margin: 0 auto 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 860px">
 <li style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: #EEF3FE; color: #1F4E8C; font-size: 16px; font-weight: 700">Long power outages</li>
 <li style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: #EEF3FE; color: #1F4E8C; font-size: 16px; font-weight: 700">Fuel and food shortages</li>
@@ -47,28 +47,28 @@
 <main style="max-width: 1120px; margin: 0 auto; padding: 0 24px 64px">
 
 
-<nav aria-label="Site areas" style="margin-top: 28px; display: flex; flex-direction: column; gap: 10px; max-width: 820px">
-<a href="ai.html" style="text-decoration: none; display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 20px; border-radius: 18px; color: #1A1A1A; background: #FFFFFF; border: 3px solid #FFFFFF; box-shadow: 0 4px 0 #D7DAE0">
-<span style="flex: none; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; background: #7B5CF0; color: #FFFFFF" aria-hidden="true">🤖</span>
-<span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; text-align: left"><span style="font-size: 21px; font-weight: 800">AI or not AI</span><span style="font-size: 15px; font-weight: 600; color: #5F6368">A 10-level guide to the AI debate</span></span>
-<span style="margin-left: auto; font-size: 22px; color: #7B5CF0" aria-hidden="true">›</span>
-</a>
-<sc-for list="{{ areas }}" as="ar" hint-placeholder-count="4">
-<button onClick="{{ ar.pick }}" aria-pressed="{{ ar.pressed }}" style="{{ ar.style }}">
+<nav id="gwp-plans" tabindex="-1" aria-label="Site areas" style="margin-top: 28px; display: flex; flex-direction: column; gap: 10px; max-width: 820px">
+<sc-for list="{{ areas }}" as="ar" hint-placeholder-count="5">
+<sc-if value="{{ ar.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ ar.href }}" style="{{ ar.style }};text-decoration:none">
 <span style="{{ ar.iconStyle }}">{{ ar.icon }}</span>
 <span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; text-align: left"><span style="font-size: 21px; font-weight: 800">{{ ar.name }}</span><span style="font-size: 15px; font-weight: 600; color: #5F6368">{{ ar.blurb }}</span></span>
 <span style="{{ ar.arrowStyle }}" aria-hidden="true">›</span>
-</button>
+</a></sc-if>
+<sc-if value="{{ ar.isBtn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ar.pick }}" aria-pressed="{{ ar.pressed }}" style="{{ ar.style }}">
+<span style="{{ ar.iconStyle }}">{{ ar.icon }}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; text-align: left"><span style="font-size: 21px; font-weight: 800">{{ ar.name }}</span><span style="font-size: 15px; font-weight: 600; color: #5F6368">{{ ar.blurb }}</span></span>
+<span style="{{ ar.arrowStyle }}" aria-hidden="true">›</span>
+</button></sc-if>
 </sc-for>
 <a href="#offline" style="text-decoration: none; display: flex; align-items: center; gap: 16px; min-height: 68px; padding: 12px 20px; border-radius: 18px; color: #1A1A1A; background: #FFF6E5; border: 3px solid #FFF6E5; box-shadow: 0 4px 0 #F2D08A">
 <span style="flex: none; width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; background: #F2B33D; color: #1A1A1A" aria-hidden="true">↓</span>
-<span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; text-align: left"><span style="font-size: 21px; font-weight: 800">Go Offline: just in case</span><span style="font-size: 15px; font-weight: 600; color: #5F6368">Expert knowledge on a drive, even when the power is out</span></span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; text-align: left"><span style="font-size: 21px; font-weight: 800">Go Offline: just in case</span><span style="font-size: 15px; font-weight: 600; color: #5F6368">Expert knowledge on an external drive, even when the power is out</span></span>
 <span style="margin-left: auto; font-size: 22px; color: #B37A12" aria-hidden="true">›</span>
 </a>
 </nav>
 
 <sc-if value="{{ showHowto }}" hint-placeholder-val="{{ true }}">
-<section id="gwp-howto" style="margin-top: 32px">
+<section id="gwp-howto" tabindex="-1" style="margin-top: 32px">
 <h2 id="gwp-guides" tabindex="-1" style="font-weight: 600; font-size: 28px; margin: 0 0 6px">How-to guides</h2>
 <p style="margin: 0 0 16px; color: #5F6368; font-size: 15px; line-height: 1.55; max-width: 760px">Practical steps for power outages, winter storms, tornadoes, earthquakes and other everyday emergencies. Each guide starts with what to do right now, then the details. Every number comes from the linked source.</p>
 <div style="background: #1A1A1A; color: #FFFFFF; border-radius: 18px; padding: 18px 20px; margin-bottom: 18px">
@@ -153,7 +153,7 @@
 </sc-if>
 
 <sc-if value="{{ showPrep }}" hint-placeholder-val="{{ false }}">
-<section style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px">
+<section id="gwp-area-prep" tabindex="-1" style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px">
 <div style="flex: 2 1 460px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 24px; box-shadow: 0 2px 0 #E6E8EC">
 <div style="font-weight: 600; font-size: 20px; margin-bottom: 14px">How it works</div>
 <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
@@ -166,7 +166,7 @@
 <div style="font-weight: 600; font-size: 20px; margin-bottom: 10px">Our promises</div>
 <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6">
 <li>No fear tactics, no countdowns.</li>
-<li>This guide never collects or sells your personal data. If you ask for a quote, only what you send reaches Jeff.</li>
+<li>This guide never collects or sells your personal data.</li>
 <li>Every rating shows its reasons and sources.</li>
 </ul>
 </div>
@@ -394,10 +394,20 @@
 <p role="status" aria-live="polite" style="margin: 14px 0 0; font-size: 14px; font-weight: 700; color: #17633F">{{ saveMsg }}</p>
 </section>
 
+<section class="gwp-noprint" aria-label="Other levels" style="margin-top: 24px; background: #FFFFFF; border-radius: 20px; padding: 22px; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-size: 20px; font-weight: 600; margin-bottom: 4px">You're viewing Level {{ cur.n }}. Look at another level:</div>
+<p style="margin: 0 0 14px; color: #5F6368; font-size: 14px">Each level has its own tips, checklist and plan.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ levels }}" as="lv" hint-placeholder-count="5">
+<button onClick="{{ lv.jump }}" aria-pressed="{{ lv.pressed }}" style="{{ lv.miniStyle }}"><span style="{{ lv.miniDot }}">{{ lv.n }}</span>{{ lv.name }}</button>
+</sc-for>
+</div>
+</section>
+
 </sc-if>
 
 <sc-if value="{{ showLearn }}" hint-placeholder-val="{{ false }}">
-<section style="margin-top: 32px">
+<section id="gwp-area-learn" tabindex="-1" style="margin-top: 32px">
 <h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Quick explainers</h2>
 <p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Two-minute answers to the questions people worry about most.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
@@ -577,14 +587,29 @@
 
 <section style="margin-top: 32px">
 <h2 style="font-weight: 600; font-size: 28px; margin: 0 0 6px">Everyday skills that help in an emergency</h2>
-<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Many of these are hobbies people already enjoy, and each one builds a useful skill.</p>
+<p style="margin: 0 0 20px; color: #5F6368; font-size: 15px">Many of these are hobbies people already enjoy, and each one builds a useful skill. Tap one to learn why it helps and how to start.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px">
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Gardening</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: fresh food, a reason to meet neighbors</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Camp cooking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: cooking without power</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Ham radio</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: talking when networks fail, a friendly local club</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Camping and hiking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: shelter, water, navigation</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">First aid class</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: confidence to help anyone, anywhere</div></div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 18px; box-shadow: 0 2px 0 #E6E8EC"><div style="font-weight: 800">Canning and baking</div><div style="font-size: 13px; color: #5F6368; margin-top: 4px">Builds: a pantry you actually enjoy eating</div></div>
+<sc-for list="{{ skills }}" as="k" hint-placeholder-count="6">
+<div style="{{ k.cardStyle }}">
+<button onClick="{{ k.toggle }}" aria-expanded="{{ k.expanded }}" style="width: 100%; text-align: left; background: none; border: none; padding: 18px; color: #1A1A1A; display: flex; flex-direction: column; gap: 4px; cursor: pointer">
+<span style="font-weight: 800; font-size: 16px">{{ k.name }}</span>
+<span style="font-size: 13px; color: #5F6368">Builds: {{ k.builds }}</span>
+<span style="margin-top: 8px; font-size: 13px; font-weight: 800; color: #2F6FDF">{{ k.openLabel }}</span>
+</button>
+<sc-if value="{{ k.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 18px 18px; font-size: 15px; line-height: 1.55; color: #1A1A1A">
+<p style="margin: 0 0 12px"><strong>Why it helps:</strong> {{ k.why }}</p>
+<div style="font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #3A4A5E; margin: 0 0 6px">How to start</div>
+<ul style="margin: 0 0 12px; padding-left: 20px">
+<sc-for list="{{ k.start }}" as="st" hint-placeholder-count="4"><li style="margin-bottom: 4px">{{ st.text }}</li></sc-for>
+</ul>
+<p style="margin: 0 0 12px"><strong>Time and cost:</strong> {{ k.effort }}</p>
+<p style="margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: #FDECEC; border-left: 4px solid #B44A4A"><strong>Stay safe:</strong> {{ k.safety }}</p>
+<p style="margin: 0; font-size: 13px; color: #5F6368">Learn more: <sc-for list="{{ k.links }}" as="ln" hint-placeholder-count="2"><a href="{{ ln.url }}" style="font-weight: 700; margin-right: 12px">{{ ln.name }}</a></sc-for></p>
+</div>
+</sc-if>
+</div>
+</sc-for>
 </div>
 </section>
 </sc-if>
@@ -592,7 +617,7 @@
 
 
 <sc-if value="{{ showGood }}" hint-placeholder-val="{{ false }}">
-<section style="margin-top: 32px">
+<section id="gwp-area-good" tabindex="-1" style="margin-top: 32px">
 <h2 style="font-weight: 600; font-size: 28px; margin: 0 0 20px">Good news worth remembering</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border-radius: 20px; padding: 20px; box-shadow: 0 2px 0 #E6E8EC">
@@ -655,6 +680,18 @@
 </section>
 </sc-if>
 
+<sc-if value="{{ showPlansBar }}" hint-placeholder-val="{{ false }}">
+<nav class="gwp-noprint" aria-label="More PLANS" style="margin-top: 40px; padding: 22px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 2px 0 #E6E8EC">
+<div style="font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #5F6368; margin-bottom: 12px">Keep going: more PLANS</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ areas }}" as="ar" hint-placeholder-count="5">
+<sc-if value="{{ ar.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ ar.href }}" style="{{ ar.miniStyle }}"><span style="{{ ar.miniIcon }}">{{ ar.icon }}</span>{{ ar.name }}</a></sc-if>
+<sc-if value="{{ ar.isBtn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ ar.jump }}" aria-current="{{ ar.pressed }}" style="{{ ar.miniStyle }}"><span style="{{ ar.miniIcon }}">{{ ar.icon }}</span>{{ ar.name }}</button></sc-if>
+</sc-for>
+</div>
+</nav>
+</sc-if>
+
 <section id="offline" aria-labelledby="offline-title" style="margin-top: 40px; background: #1A1A1A; color: #FFFFFF; border-radius: 20px; padding: 28px; scroll-margin-top: 16px">
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 420px; min-width: 0">
@@ -666,7 +703,7 @@
 <li>An AI assistant that runs on your phone or laptop, offline</li>
 <li>Offline maps for your area, plus your family's key contacts</li>
 </ul>
-<p style="margin: 14px 0 0; font-size: 15px; font-weight: 700; color: #F2B33D">Every bundle is custom: tell us about your household and we'll send a quote.</p>
+<p style="margin: 14px 0 0; font-size: 15px; font-weight: 700; color: #F2B33D">Every bundle is custom: adjusted and quoted for your family's needs.</p>
 </div>
 <div style="flex: 0 1 260px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
 <a href="mailto:jeff@assistantready.com?subject=Glad%20We%20Prepared%20offline%20bundle%20quote&body=Hi%20Jeff%2C%0A%0AI%27d%20like%20a%20quote%20for%20a%20Glad%20We%20Prepared%20offline%20bundle.%0A%0AHow%20many%20people%20in%20my%20household%3A%0APhones%20and%20computers%20we%20use%20%28iPhone%2C%20Android%2C%20laptop%29%3A%0AArea%20I%27d%20like%20maps%20for%3A%0AAnything%20you%27d%20like%20included%3A%0A%0AThanks%21" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #F2B33D; color: #1A1A1A; font-weight: 800; font-size: 16px; text-decoration: none">Request a quote</a>
@@ -675,11 +712,11 @@
 </div>
 </div>
 </section>
-<footer style="margin-top: 48px; font-size: 13px; color: #5F6368; line-height: 1.5; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between"><span>Early preview. Ratings and wording are samples, not final editorial judgments.</span><span>Created by Jeff · <a href="https://assistantready.com/" style="font-weight: 700">AssistantReady</a></span></footer>
+<footer style="margin-top: 48px; font-size: 13px; color: #5F6368; line-height: 1.5; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between"><span>Early preview. Ratings and wording are samples, not final editorial judgments.</span></footer>
 </main>
 </div>
 
   </template>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=24"></script>
 </body>
 </html>

@@ -186,7 +186,8 @@
    Every number here comes from the linked source. */
 const SITS = [
   ['all', 'All situations'], ['power', 'Power outage'], ['winter', 'Winter storm'],
-  ['tornado', 'Tornado'], ['quake', 'Earthquake'], ['hurricane', 'Hurricane or flood']
+  ['tornado', 'Tornado'], ['quake', 'Earthquake'], ['hurricane', 'Hurricane or flood'],
+  ['heatwave', 'Heat wave'], ['smoke', 'Wildfire smoke'], ['cyber', 'Bank or internet outage'], ['fraud', 'Scam or identity theft'], ['travel', 'Traveling or abroad']
 ];
 
 const HISTORY = {
@@ -202,9 +203,75 @@ const HISTORY = {
   rita: { yr: '2005', h: 'More than 3 million people on the road', t: 'Before Hurricane Rita, more than 3 million people left south and southeast Texas. Trips averaged 18 to 24 hours in jams that stretched for hundreds of miles, and 73 people died before the storm even arrived.', src: 'Texas Tribune', url: 'https://apps.texastribune.org/road-from-rita/taking-on-traffic' },
   irma: { yr: '2017', h: 'When the air conditioning failed', t: 'After Hurricane Irma, a nursing home in Hollywood, Florida lost its air conditioning, and eight residents died. Power for medical needs is worth planning for.', src: 'NPR', url: 'https://www.npr.org/sections/thetwo-way/2017/09/13/550695498/at-least-6-dead-at-florida-nursing-home-without-power-after-irma' },
   harvey: { yr: '2017', h: 'Sixty inches of rain', t: 'Hurricane Harvey dropped 60.58 inches of rain in Nederland, Texas, the most from a tropical storm in U.S. history, and flooded more than 300,000 buildings in southeast Texas.', src: 'NPR, citing the National Hurricane Center', url: 'https://www.npr.org/sections/thetwo-way/2018/01/25/580689546/harvey-the-most-significant-tropical-cyclone-rainfall-event-in-u-s-history' },
+  chicago: { yr: '1995', h: 'A heat wave that hit the isolated hardest', t: 'In July 1995, heat index values near 130°F gripped Chicago, and about 750 people died in five days. Most were older and low-income residents, many without air conditioning. Chicago now has its own heat warning system.', src: 'National Weather Service', url: 'https://vlab.noaa.gov/web/nws-heritage/-/great-chicago-heat-wave-of-1995' },
+  smoke: { yr: '2023', h: 'Smoke from Canada turned New York orange', t: 'On June 7, 2023, smoke from Canadian wildfires gave New York City its worst air since EPA records began in 1999, for a time the worst of any city on Earth. At least 61.8 million Americans breathed heavy smoke that day.', src: 'Axios', url: 'https://www.axios.com/2023/06/08/wildfire-smoke-air-quality-record' },
+  crowdstrike: { yr: '2024', h: 'One bad update stalled banks and airlines', t: 'On July 19, 2024, a faulty security update crashed about 8.5 million Windows computers. Banks, stores, rail networks and airlines around the world were disrupted. It was not an attack, just one mistake.', src: 'TechCrunch, citing Microsoft', url: 'https://techcrunch.com/2024/07/20/microsoft-says-8-5m-windows-devices-were-affected-by-crowdstrike-outage/' },
+  equifax: { yr: '2017', h: 'One breach exposed 147 million people', t: 'Hackers broke into Equifax, one of the three credit bureaus, and took names, birth dates and Social Security numbers of about 147 million people. The settlement was at least $575 million. A credit freeze is the best protection when data leaks.', src: 'Federal Trade Commission', url: 'https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach' },
+  ic3: { yr: '2024', h: 'A record $16.6 billion lost to online crime', t: 'Americans reported $16.6 billion in losses to the FBI in 2024, up 33% in a year. People 60 and over lost $4.8 billion. Fake investment schemes and tech support scams took the most money.', src: 'Axios, citing the FBI Internet Crime Report', url: 'https://axios.com/2025/04/23/fbi-internet-crime-loss-record-high-2024' },
+  tsunami: { yr: '2004', h: 'A tsunami struck tourist beaches across an ocean', t: 'On December 26, 2004, a huge earthquake sent a tsunami across the Indian Ocean, killing more than 200,000 people. It hit northern Sumatra in about 30 minutes and Thailand\'s beaches about 1.5 to 2 hours later. The warning signs, a strong quake and the sea pulling back, came before the wave.', src: 'U.S. Geological Survey', url: 'https://www.usgs.gov/news/featured-story/indian-ocean-tsunami-remembered-scientists-reflect-2004-indian-ocean-killed' },
+  valencia: { yr: '2024', h: 'Flash floods in Spain trapped drivers and residents', t: 'On October 29, 2024, torrential rain sent flash floods through the Valencia region, killing more than 230 people. It raised hard questions about how late the warnings came.', src: 'CBS News', url: 'https://www.cbsnews.com/news/victim-body-found-year-after-floods-spain' },
   pipeline: { yr: '2021', h: 'A cyberattack drained gas stations', t: 'A ransomware attack shut down the Colonial Pipeline. By May 11, almost 30% of North Carolina gas stations were dry, and about 70% in its largest metro areas. Panic buying made it worse.', src: 'Washington Times, citing GasBuddy data', url: 'https://m.washingtontimes.com/news/2021/may/12/nearly-70-gas-stations-go-dry-across-north-carolin/' }
 };
-const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'covid', 'texas', 'pipeline', 'jackson'];
+const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'chicago', 'blackout', 'tsunami', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'equifax', 'covid', 'texas', 'pipeline', 'jackson', 'smoke', 'crowdstrike', 'valencia', 'ic3'];
+
+const areaId = (k) => (k === 'howto' ? 'gwp-howto' : 'gwp-area-' + k);
+
+const SKILLS = [
+  { id: 'garden', name: 'Gardening', builds: 'fresh food, a reason to meet neighbors',
+    why: 'Even a few pots of greens or herbs give you fresh food when stores run short, and gardeners tend to know their neighbors.',
+    start: ['Start small: a few containers or one raised bed in the sunniest spot you have.',
+      'Begin with easy, fast crops such as lettuce, bush beans, radishes, tomatoes and herbs.',
+      'Ask your local Cooperative Extension office or Master Gardener program what grows well in your area. Many offer free classes and plant clinics.',
+      'Save seeds from what grows well, and swap with neighbors.'],
+    effort: 'A few hours a week in season. Seeds and soil for a small start cost about the same as a few trips to the produce aisle.',
+    safety: 'Wash produce before eating, and wear gloves when handling soil and compost.',
+    sources: [['Extension Master Gardener: find a program', 'https://mastergardener.extension.org/find-a-program/']] },
+  { id: 'campcook', name: 'Camp cooking', builds: 'cooking without power',
+    why: 'If the power is out for days, knowing how to cook a real meal on a camp stove or grill keeps everyone fed and calm.',
+    start: ['Practice once on a camp stove or grill in the backyard before you ever need it.',
+      'Learn a few one-pot meals that use pantry food: pasta, rice and beans, canned soups and chili.',
+      'Keep extra fuel stored safely outdoors or in a shed, away from the house.',
+      'Learn to boil water quickly. It is also how you make water safe to drink. See the water guide.'],
+    effort: 'One practice meal a season. A basic two-burner camp stove is a modest one-time cost.',
+    safety: 'Never use a grill, camp stove or generator inside a home, garage, basement or tent. Carbon monoxide can kill in minutes.',
+    sources: [['CDC: carbon monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'], ['See the guide: Cook safely without power', '#guide-cook']] },
+  { id: 'ham', name: 'Ham radio', builds: 'talking when networks fail, a friendly local club',
+    why: 'Amateur (ham) radio works without cell towers or internet. When phone networks fail, local ham operators often help pass messages for emergency teams.',
+    start: ['Get your first license, called Technician. It is a 35-question multiple-choice test, and no Morse code is needed.',
+      'Study with a free practice test or a local class, then take the exam online or in person.',
+      'Join a local radio club. Members help newcomers pick a first radio and learn the ropes.',
+      'A Technician license lets you talk on local VHF and UHF bands, including the popular 2-meter band.'],
+    effort: 'Most people study for a few weeks. Expect a small exam fee and an FCC license fee. Starter handheld radios are inexpensive.',
+    safety: 'Transmitting without a license is illegal in the U.S. You can listen with a scanner or receiver without one.',
+    sources: [['ARRL: getting your Technician license', 'https://www.arrl.org/getting-your-technician-license'], ['ARRL: find a club', 'https://www.arrl.org/clubs']] },
+  { id: 'hike', name: 'Camping and hiking', builds: 'shelter, water, navigation',
+    why: 'Camping teaches you to stay warm, find and treat water, cook, and find your way, which are the same skills you need when home stops working.',
+    start: ['Start with a day hike or one night at a campground with bathrooms.',
+      'Always carry the "Ten Essentials": navigation (map, compass or GPS), sun protection, extra clothing, a headlamp, first-aid supplies, fire starters, a repair kit and tools, extra food, water and water treatment, and emergency shelter.',
+      'Learn to read a paper map and use a compass. Phones die and lose signal.',
+      'Tell someone where you are going and when you will be back.'],
+    effort: 'A free day hike to start. Many parks and outdoor stores offer beginner classes.',
+    safety: 'Drink water before you feel thirsty, wear bright clothing so you can be found, and check fire rules where you camp.',
+    sources: [['National Park Service: the Ten Essentials', 'https://www.nps.gov/articles/10essentials.htm']] },
+  { id: 'firstaid', name: 'First aid class', builds: 'confidence to help anyone, anywhere',
+    why: 'When 911 is busy or far away, the first few minutes matter most. A class teaches you to stop bleeding, do CPR and keep someone safe until help arrives.',
+    start: ['Take a first aid, CPR and AED class from the American Red Cross or a local hospital.',
+      'Choose online, in person, or blended. In-person and blended classes include hands-on practice and a 2-year certification.',
+      'Ask your local hospital or fire department about free "Stop the Bleed" classes.',
+      'Keep a stocked first-aid kit at home and in the car, and check expiration dates.'],
+    effort: 'Usually a few hours. Many classes are offered on weekends and evenings.',
+    safety: 'Online-only certificates may not meet workplace requirements. Refresh your skills every two years.',
+    sources: [['American Red Cross: first aid classes', 'https://www.redcross.org/take-a-class/first-aid']] },
+  { id: 'canning', name: 'Canning and baking', builds: 'a pantry you actually enjoy eating',
+    why: 'Home-canned food and the ability to bake bread from flour stretch your pantry and turn bulk staples into meals your family likes.',
+    start: ['Start with high-acid foods in a boiling water canner, such as jams, pickles, and tomatoes with added acid.',
+      'Use only tested recipes that follow the USDA Complete Guide to Home Canning, from sources such as the National Center for Home Food Preservation.',
+      'Low-acid foods (all fresh vegetables, meats, poultry and fish) must be pressure canned.',
+      'Practice baking simple bread and quick breads from flour, yeast and pantry staples.'],
+    effort: 'An afternoon per batch. Jars and lids are reusable, except the flat lids.',
+    safety: 'Home-canned food can cause botulism if done wrong. Throw out any jar that leaks, bulges, spurts or smells bad. "If in doubt, throw it out! Never taste food to see if it\'s safe." (CDC)',
+    sources: [['CDC: home-canned foods and botulism', 'https://cdc.gov/botulism/prevention/home-canned-foods.html'], ['National Center for Home Food Preservation', 'https://nchfp.uga.edu/']] }
+];
 
 const SCAM_LINKS = [
   { name: 'FTC: report fraud', url: 'https://reportfraud.ftc.gov/', what: 'Report a scam to the Federal Trade Commission and get next steps.' },
@@ -335,7 +402,7 @@ const GUIDES = [
     fact: 'texas',
     sources: [['CDC: winter storm safety', 'https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html'], ['Ready.gov: winter weather', 'https://www.ready.gov/winter-weather']] },
 
-  { id: 'medical', color: '#B4235A', time: '3 min read', sits: ['power', 'winter', 'hurricane', 'tornado', 'quake'],
+  { id: 'medical', color: '#B4235A', time: '3 min read', sits: ['power', 'winter', 'heatwave', 'hurricane', 'tornado', 'quake'],
     title: 'Plan for medical needs during an outage',
     summary: 'Keep powered equipment running and medicines safe, or know when to move.',
     now: ['Charge medical devices and their backup batteries fully as soon as a storm is forecast.',
@@ -459,7 +526,201 @@ const GUIDES = [
     ],
     warn: ['Tap water may be unsafe after a strong quake. Use stored water, or treat it. See the water guide.'],
     fact: 'northridge',
-    sources: [['Ready.gov: earthquakes', 'https://www.ready.gov/earthquakes']] }
+    sources: [['Ready.gov: earthquakes', 'https://www.ready.gov/earthquakes']] },
+
+  { id: 'cash', color: '#1F6F4A', time: '2 min read', sits: ['cyber', 'power', 'hurricane'],
+    title: 'When cards and ATMs stop working',
+    summary: 'Keep a little cash, keep key papers handy, and know who to call.',
+    now: ['Keep a small amount of cash at home in a safe place, mostly in small bills.',
+      'Write down your bank, card and insurance phone numbers on paper.',
+      'Keep copies of your ID, insurance policies and medicine list where you can grab them.',
+      'If you can\'t make a payment, call your bank or lender before you miss it.'],
+    sections: [
+      { h: 'Why cash matters', items: ['"ATMs and credit cards may not work during a disaster." (Ready.gov) Stores, gas stations and pharmacies may take only cash when power or networks are down.',
+        'Small bills help, because shops may not be able to make change.'] },
+      { h: 'Papers to keep ready', items: ['ID: photo ID, birth certificates and Social Security cards, which you may need to apply for FEMA help.',
+        'Money and home: insurance policies, mortgage or lease records, and recent tax returns.',
+        'Health: doctor contacts, insurance cards, vaccination records and medicine lists.',
+        'Keep copies in a safe deposit box, on an external drive or in secure cloud storage, plus paper copies in a waterproof bag.'] },
+      { h: 'Set it up now', items: ['Build an emergency savings fund, even a small one, and add to it when you can.',
+        'If you get federal benefits, switch to direct deposit or the Direct Express card.',
+        'Check that your insurance covers your local risks. Most homeowners policies do not cover flooding.'] }
+    ],
+    warn: ['After a disaster, scammers pose as banks, charities and government agencies. Never give account or Social Security numbers to someone who contacted you first. See "Check it, report it" in Learn.'],
+    fact: 'crowdstrike',
+    sources: [['Ready.gov: financial preparedness', 'https://ready.gov/financial-preparedness']] },
+
+  { id: 'contact', color: '#2F6FDF', time: '2 min read', sits: ['cyber', 'power', 'winter', 'tornado', 'quake', 'hurricane'],
+    title: 'Stay in touch when phones and internet are down',
+    summary: 'Text instead of calling, save your battery, and have a backup plan on paper.',
+    now: ['Text instead of calling unless you\'re in danger. Texts often get through when calls don\'t. Don\'t keep redialing.',
+      'Keep calls short and save 911 for real emergencies.',
+      'Turn on battery saver and turn devices off when you don\'t need them.',
+      'Write key phone numbers on paper in case your phone dies.'],
+    sections: [
+      { h: 'Before it happens', items: ['Charge phones, spare batteries and power banks when bad weather is forecast.',
+        'Pick one out-of-town contact that everyone in the family checks in with. It can be easier to reach someone who is out of town.',
+        'Agree on a meeting place in case you can\'t reach each other at all.',
+        'Ask your local officials whether you can text 911 in your area.',
+        'Get a battery, solar or hand-crank radio so you can hear emergency news.'] },
+      { h: 'During an outage', items: ['Listen to local radio or TV for instructions.',
+        'Use the family message in Prepare to send one clear note: what happened, how you feel, and what you need.',
+        'If you have a landline, check its backup battery. If you have to leave home, forward it to your cell phone if you can.'] }
+    ],
+    warn: ['Charge phones from a car only with the car outside, never in a closed garage. See the car charging guide.'],
+    fact: 'blackout',
+    sources: [['FCC: communicating during an emergency', 'https://www.fcc.gov/sites/default/files/communicating_during_an_emergency_english.pdf'], ['FEMA: family communication plan (PDF)', 'https://www.nj.gov/njoem/plan-prepare/pdf/FEMA_family_communication_plan.pdf']] },
+
+  { id: 'cool', color: '#C2410C', time: '3 min read', sits: ['heatwave', 'power'],
+    title: 'Stay cool when the air conditioning is out',
+    summary: 'Find cool air, drink water, and know the signs of heat stroke.',
+    now: ['Go to a place with air conditioning. Dial 2-1-1 to find a cooling center near you.',
+      'Drink water through the day, and go easy on sugary drinks, caffeine and alcohol.',
+      'Take a cool bath or shower, or use wet cloths, to cool down.',
+      'Check on older neighbors, people living alone, and pets.'],
+    sections: [
+      { h: 'Use fans the right way', items: ['Fans help only when it\'s below 90°F indoors. Above 90°F, a fan can raise your body temperature.',
+        'Do outdoor chores in the coolest part of the day, and rest in the shade when you can.'] },
+      { h: 'Heat exhaustion: cool down now', items: ['Signs: heavy sweating, cold, pale and clammy skin, a fast weak pulse, nausea, cramps, weakness, dizziness, headache or fainting.',
+        'Move to a cool place, loosen clothes, use cool wet cloths, and sip water.',
+        'Get medical help if they are throwing up, it gets worse, or it lasts more than an hour.'] },
+      { h: 'Heat stroke: call 911', items: ['Signs: body temperature of 103°F or higher, hot red skin (dry or damp), a fast strong pulse, headache, confusion or passing out.',
+        'Call 911 right away. Move them somewhere cooler and cool them with wet cloths or a cool bath.',
+        'Do not give them anything to drink.'] }
+    ],
+    warn: ['Don\'t stop or change medicines because of heat without asking your doctor.',
+      'Never run a generator indoors to power air conditioning. See the generator guide.'],
+    fact: 'chicago',
+    sources: [['CDC: heat and your health', 'https://www.cdc.gov/heat-health/about/index.html'], ['CDC: heat-related illness (PDF)', 'https://cdc.gov/natural-disasters/media/pdfs/2026/09/Heat_Related_Illness-NEWLOGO.pdf']] },
+
+  { id: 'smoke', color: '#5B5F66', time: '2 min read', sits: ['smoke'],
+    title: 'Protect your lungs from wildfire smoke',
+    summary: 'Check the air, make one clean room, and use the right mask.',
+    now: ['Check air quality at AirNow.gov. It can change a lot during the day.',
+      'Stay inside with windows and doors closed, and take it easy.',
+      'Set up one clean room with an air cleaner that doesn\'t make ozone.',
+      'If you must go out, wear an N95. Cloth masks don\'t stop smoke.'],
+    sections: [
+      { h: 'Make a clean room', items: ['Pick a room big enough for everyone, ideally with a bathroom nearby. Close the windows, doors and blinds.',
+        'Run a portable air cleaner. A homemade one works too: tape a furnace filter (MERV 13 is best) to a box fan.',
+        'If you have central air, use a MERV 13 filter or the best your system takes, set the fan to "On" and "Recirculate", and change the filter more often.'] },
+      { h: 'Keep indoor air clean', items: ['Don\'t smoke, vape, burn candles or incense, use a gas or wood stove, fry or broil food, or use aerosol sprays.',
+        'Vacuum only with a HEPA filter.'] },
+      { h: 'Outside', items: ['Move outdoor work and exercise to a day when the air is better.',
+        'Pets and livestock feel smoke too. Bring pets inside.'] }
+    ],
+    warn: ['Smoke is hardest on children and teens, adults over 65, pregnant women, and anyone with heart or lung disease such as asthma or COPD. If you have trouble breathing or chest pain, get medical help.'],
+    fact: 'smoke',
+    sources: [['EPA: wildfires and indoor air', 'https://epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq'], ['AirNow: when smoke is in the air', 'https://www.airnow.gov/wildfires/when-smoke-is-in-the-air/'], ['AirNow: be smoke ready', 'https://www.airnow.gov/wildfires/be-smoke-ready']] },
+
+  { id: 'freeze', color: '#4338CA', time: '2 min read', sits: ['fraud'],
+    title: 'Lock your credit at all 3 credit bureaus',
+    summary: 'A free credit freeze stops strangers from opening accounts in your name.',
+    now: ['Freeze your credit at Equifax, Experian and TransUnion. You must contact all three.',
+      'It is free to place and to lift, and it does not hurt your credit score.',
+      'Save the account login or PIN each bureau gives you. You need it to lift the freeze.',
+      'Freeze your children\'s credit too. It is free for kids under 16.'],
+    sections: [
+      { h: 'Where to freeze', items: ['Equifax: equifax.com/personal/credit-report-services or 800-685-1111',
+        'Experian: experian.com/help or 888-397-3742',
+        'TransUnion: transunion.com/credit-help or 888-909-8872'] },
+      { h: 'When you apply for credit', items: ['Ask the lender which bureau it uses, and lift the freeze at that one bureau for a day or two.',
+        'Freeze it again afterward. A freeze lasts until you lift it.'] },
+      { h: 'Freeze or fraud alert?', items: ['A freeze blocks new credit until you lift it. It is the strongest option.',
+        'A fraud alert asks lenders to check with you first. It is free, lasts one year, and you only have to contact one bureau, which tells the other two.',
+        'Identity theft victims with an FTC or police report can get an extended alert that lasts seven years.'] }
+    ],
+    warn: ['A freeze does not stop misuse of accounts you already have. Keep checking your bank and card statements.',
+      'Type the bureau addresses yourself instead of clicking links in emails or texts.'],
+    fact: 'equifax',
+    sources: [['FTC: credit freezes and fraud alerts', 'https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts'], ['FTC: bureau contacts', 'https://consumer.ftc.gov/consumer-alerts/2018/09/free-credit-freezes-are-here']] },
+
+  { id: 'idtheft', color: '#7E22CE', time: '2 min read', sits: ['fraud'],
+    title: 'If your identity is stolen',
+    summary: 'Report it, lock your credit, and follow a free recovery plan.',
+    now: ['Report it at IdentityTheft.gov. You get a free, personal recovery plan and can track your progress.',
+      'Freeze your credit at all three bureaus. See the credit freeze guide.',
+      'Call the fraud department of any company where an account was opened or misused.',
+      'Change passwords and turn on two-step sign-in for email and bank accounts.'],
+    sections: [
+      { h: 'Look for the damage', items: ['Get your free credit reports and look for accounts you don\'t recognize.',
+        'Check bank and card statements for charges or withdrawals you didn\'t make, and watch for bills you didn\'t expect.'] },
+      { h: 'Keep a record', items: ['Write down who you talked to, when, and what they said. Keep copies of letters and your IdentityTheft.gov report.',
+        'Your FTC report helps you dispute charges and get an extended seven-year fraud alert.'] },
+      { h: 'In Spanish', items: ['Report and get a recovery plan at RobodeIdentidad.gov.'] }
+    ],
+    warn: ['Government agencies will not call, text or email you asking for money or your Social Security number to "fix" identity theft. That is a scam.'],
+    fact: 'equifax',
+    sources: [['FTC: what to know about identity theft', 'https://consumer.ftc.gov/articles/what-know-about-identity-theft'], ['IdentityTheft.gov', 'https://www.identitytheft.gov/'], ['CFPB: identity theft', 'https://www.consumerfinance.gov/ask-cfpb/what-do-i-do-if-i-am-a-victim-of-identity-theft-en-31/']] },
+
+  { id: 'scammed', color: '#B91C1C', time: '3 min read', sits: ['fraud'],
+    title: 'If money is stolen online',
+    summary: 'Act fast, call whoever moved the money, and report it.',
+    now: ['Call the company you paid through right away and ask them to reverse the payment.',
+      'Use the phone number on the back of your card or in the official app, not one from an email or text.',
+      'Report it to the FTC at ReportFraud.ftc.gov and to the FBI at ic3.gov.',
+      'If you gave out personal details, go to IdentityTheft.gov.'],
+    sections: [
+      { h: 'By how you paid', items: ['Credit or debit card: call your card issuer or bank and ask for a refund. Federal law protects you from unauthorized card use.',
+        'Bank transfer or Zelle: call your bank or credit union and ask them to reverse it.',
+        'Payment app (Venmo, Cash App, PayPal): report it in the app and ask for a reversal.',
+        'Wire transfer (Western Union, MoneyGram): call the wire company, say you were tricked, and ask for a refund.',
+        'Gift card: call the number on the card, say a scammer got the number and PIN, and ask for a refund. Keep the card and receipt.',
+        'Cryptocurrency: contact the exchange or crypto ATM company and ask them to reverse it. Crypto has fewer protections.',
+        'Cash by mail: call the U.S. Postal Inspection Service at 1-877-876-2455. They may be able to stop the package.'] },
+      { h: 'If they got into your computer', items: ['Update your security software, run a scan, and delete anything it flags.',
+        'Change your passwords from a different, safe device.'] }
+    ],
+    warn: ['Watch for "recovery" scams. Anyone who promises to get your money back for a fee is likely a second scammer.',
+      'No real business or agency asks you to pay with gift cards, crypto or a wire to "protect" your money.'],
+    fact: 'ic3',
+    sources: [['FTC: what to do if you were scammed', 'https://consumer.ftc.gov/articles/what-do-if-you-were-scammed'], ['FBI: Internet Crime Complaint Center', 'https://www.ic3.gov/']] },
+
+  { id: 'locked', color: '#0F766E', time: '2 min read', sits: ['fraud', 'cyber'],
+    title: 'Locked out of your email or social media',
+    summary: 'Get back in, kick the hacker out, and warn your contacts.',
+    now: ['Run your security software, delete anything suspicious, and restart your device.',
+      'Use the official account recovery page for your email or social media site.',
+      'Once you\'re in, change your password and sign out of all devices.',
+      'Tell friends and family not to click links or send money if "you" ask.'],
+    sections: [
+      { h: 'Close the doors', items: ['Turn on two-step sign-in (two-factor authentication).',
+        'Check that the recovery email and phone number are yours.',
+        'Look for email forwarding rules you didn\'t set, and check your sent and deleted folders.',
+        'On social media, look for posts or messages you didn\'t send and friends you don\'t know.'] },
+      { h: 'Get ready before it happens', items: ['Add a backup email and phone number to important accounts now.',
+        'Save backup codes from your two-step sign-in and keep them on paper.',
+        'Use a different strong password for each account. A password manager helps.'] }
+    ],
+    warn: ['Never pay someone who offers to "recover" your account. Use only the official recovery pages.',
+      'If your email was hacked, change your bank passwords too. Hackers use email to reset them.'],
+    fact: 'ic3',
+    sources: [['FTC: recover a hacked email or social media account', 'https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account']] },
+
+  { id: 'travel', color: '#0369A1', time: '3 min read', sits: ['travel', 'hurricane', 'quake'],
+    title: 'If disaster strikes while you are traveling',
+    summary: 'What to do before you go, in the first hour, and if you are stuck far from home.',
+    now: ['Follow local officials, your hotel and your tour or cruise company. Ask the hotel about its emergency plan when you check in.',
+      'Near the ocean: after a strong or long earthquake, or if the sea pulls back or roars, go to high ground or inland right away. Don\'t wait for an official warning.',
+      'In a flood, move to higher floors or higher ground. Stay out of cars, underpasses and underground garages.',
+      'Tell family you\'re safe by text, messaging app or social media. They often work when calls don\'t.'],
+    sections: [
+      { h: 'Before you go', items: ['Enroll free in the State Department\'s Smart Traveler Enrollment Program (STEP) at step.state.gov, so the embassy can alert and find you.',
+        'Read the travel advisory and country page for where you\'re going, and check the storm season.',
+        'Carry passports (and birth certificates for children born overseas), some local cash, and at least 5 days of medicine with the prescription.',
+        'Leave a copy of your passports and plans with someone at home. Save the nearest U.S. embassy\'s address and phone number.',
+        'Check whether your health insurance works abroad, and consider travel insurance that covers medical evacuation.',
+        'Download offline maps of the area, and know more than one way to get to safety.'] },
+      { h: 'If you are stuck', items: ['Leave early while flights and trains are still running. The government urges people to use commercial travel first.',
+        'Call the State Department: 1-888-407-4747 from the U.S. or Canada, or +1-202-501-4444 from overseas. The embassy cannot dispatch local police or ambulances, so call local emergency numbers for those.',
+        'If the U.S. arranges an evacuation, it is not free. You sign a promise to repay, usually about the cost of a commercial ticket, and it usually takes you to a nearby safe place, not home.',
+        'The U.S. generally cannot transport pets or non-U.S. citizens in an evacuation.'] },
+      { h: 'Tsunami safety', items: ['Warning signs: a strong or long earthquake, the ocean suddenly draining away or rising fast, or a loud roar from the sea.',
+        'The first wave may not be the last or the largest. Stay away until local officials say it is safe.'] }
+    ],
+    warn: ['After a disaster, the State Department strongly discourages traveling to the area to help. Donate through established aid groups instead.'],
+    fact: 'tsunami',
+    sources: [['State Department: crisis response', 'https://travel.state.gov/en/international-travel/help-abroad/crisis-response.html'], ['State Department: be ready for a crisis abroad', 'https://travel.state.gov/content/travel/en/international-travel/before-you-go/crisis_and_disaster_abroad_be_ready.html'], ['National Weather Service: tsunami safety', 'https://www.weather.gov/safety/tsunami-during']] }
 ];
 
 /* The page's data and behavior (ported from the clickable prototype). */
@@ -467,10 +728,10 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      area: 'howto',
+      area: null,
       level: 1,
       topic: 'money',
-      sit: 'all', openGuide: null, shareOpen: null, shareMsg: '',
+      sit: 'all', openGuide: null, shareOpen: null, shareMsg: '', openSkill: null,
       collected: {}, deckLevel: 'all', deckTopic: 'all',
       panelQ: 'My bank app has been down for 3 days and my card keeps getting declined.', panelPicked: ['em', 'reg', 'coach', 'collapse', 'grandma'], panelCat: 'all', panelAsked: true, panelSeen: {},
       facts: 'All 4 of us safe at home. Cards and internet out since Tuesday. We have food and water for 2 weeks.',
@@ -485,6 +746,8 @@ class Component extends DCLogic {
       window.gwpGo('guide-' + g[1]);
       return;
     }
+    const ar = { '#prepare': 'prep', '#learn': 'learn', '#news': 'good', '#howto': 'howto' }[hash || ''];
+    if (ar) { this.setState({ area: ar, shareOpen: null }); window.gwpGo(areaId(ar)); return; }
     const c = /^#checklist-([1-5])$/.exec(hash || '');
     if (c) {
       this.setState({ area: 'prep', level: Number(c[1]), shareOpen: null });
@@ -502,15 +765,20 @@ class Component extends DCLogic {
     const pill = (f) => 'background:' + FLAGS[f][1] + ';color:' + FLAGS[f][2] + ';padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800';
 
     const A = [
-      { k: 'howto', name: 'How-to guides', icon: 'H', color: '#B35C00', tint: '#FFF1E0', blurb: 'Step-by-step help for natural or cyber disasters' },
       { k: 'prep', name: 'Prepare', icon: 'P', color: '#1E8C57', tint: '#E3F6EC', blurb: 'Your level, rated tips, checklist and plan' },
       { k: 'learn', name: 'Learn', icon: 'L', color: '#1458B8', tint: '#E4EEFB', blurb: 'Explainers, every rated tip, AI quotes and scam help' },
-      { k: 'good', name: 'Good news', icon: 'G', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'History, perspective and people helping people' }
+      { k: 'ai', name: 'AI or not AI', icon: 'A', color: '#7B5CF0', tint: '#F1EDFE', blurb: 'A 10-level guide to the AI debate', href: 'ai.html' },
+      { k: 'good', name: 'Good news', icon: 'N', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'History, perspective and people helping people' },
+      { k: 'howto', name: 'How-to guides', icon: 'S', color: '#B4590A', tint: '#FDF0E2', blurb: 'Step-by-step help for natural or cyber disasters' }
     ];
     const areas = A.map((a) => {
       const on = a.k === s.area;
-      return { name: a.name, icon: a.icon, blurb: a.blurb, pressed: on ? 'true' : 'false',
-        pick: () => this.setState({ area: a.k }),
+      return { name: a.name, icon: a.icon, blurb: a.blurb, pressed: on ? 'true' : 'false', isLink: !!a.href, isBtn: !a.href, href: a.href || '',
+        pick: () => { const opening = this.state.area !== a.k; this.setState({ area: opening ? a.k : null }); if (opening) window.gwpGo(areaId(a.k)); },
+        jump: () => { this.setState({ area: a.k }); window.gwpGo(areaId(a.k)); },
+        here: on, notHere: !on,
+        miniStyle: 'display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 6px;border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;color:#1A1A1A;background:' + (on ? a.tint : '#FFFFFF') + ';border:2px solid ' + (on ? a.color : '#E1E4EA'),
+        miniIcon: 'flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;background:' + a.color,
         style: 'display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:68px;padding:12px 20px;border-radius:18px;color:#1A1A1A;background:' + (on ? a.tint : '#FFFFFF') + ';border:3px solid ' + (on ? a.color : '#FFFFFF') + ';box-shadow:0 4px 0 ' + (on ? a.color : '#D7DAE0'),
         iconStyle: 'flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;background:' + a.color,
         arrowStyle: 'margin-left:auto;font-size:22px;color:' + a.color };
@@ -524,8 +792,8 @@ class Component extends DCLogic {
         perspective: 'This is the official baseline, and it covers the short outages that make up most real emergencies. Finishing it is a genuine accomplishment.',
         practice: 'Spend one evening with the lights off. Check that the radio, flashlights and power banks work, and note what was missing.',
         money: ['Keep small bills at home, since ATMs and cards may not work.', 'Know where copies of your ID and insurance are.'],
-        comms: ['Battery or hand-crank radio.', 'Charged power bank for each phone.', 'Text instead of calling when networks are busy.'],
-        food: ['3 days of food you can eat without cooking.', '1 gallon of water per person per day, for 3 days.', 'Flashlight and a first-aid kit.'],
+        comms: ['Battery or hand-crank radio.', 'Charged power bank for each phone.', 'Text instead of calling when networks are busy.', 'Save phone and power bank battery for important calls and texts: skip scrolling, videos and games, and turn on low-power mode.'],
+        food: ['3 days of food you can eat without cooking.', '1 gallon of water per person per day, for 3 days.', 'Flashlight and a first-aid kit.', 'A manual can opener, kept with your canned food.'],
         family: ['Choose one out-of-town contact for everyone to report to.', "Print everyone's phone numbers.", 'Lock doors and windows, and keep entry lights on at night.'] },
       { n: 2, name: 'Two weeks steady', flagKey: 'match', cost: 'Low to medium',
         scenario: 'A regional disaster leaves banks, cards or the internet down for one to two weeks.',
@@ -576,6 +844,9 @@ class Component extends DCLogic {
       return {
         n: l.n, name: l.name, pressed: on ? 'true' : 'false',
         pick: () => this.setState({ level: l.n }),
+        jump: () => { this.setState({ level: l.n }); window.gwpGo('gwp-levels'); },
+        miniStyle: 'display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 16px 6px 6px;border-radius:999px;font-weight:800;font-size:15px;color:#1A1A1A;cursor:pointer;background:' + (on ? '#F1EDFE' : '#FFFFFF') + ';border:2px solid ' + (on ? '#7B5CF0' : '#E1E4EA'),
+        miniDot: 'flex:none;width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;' + (on ? 'background:#7B5CF0;color:#fff' : 'background:#EEF1F6;color:#1A1A1A'),
         dotStyle: 'box-sizing:border-box;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;' + (on ? 'background:#7B5CF0;color:#fff;border:3px solid #5B3FD0;box-shadow:0 4px 0 #5B3FD0,0 0 0 6px #E5DEFD' : reached ? 'background:#2F6FDF;color:#fff;border:3px solid #1F55B8;box-shadow:0 4px 0 #1F55B8' : 'background:#fff;color:#2F6FDF;border:3px solid #D7DAE0;box-shadow:0 4px 0 #D7DAE0'),
         labelStyle: 'font-size:14px;text-align:center;' + (on ? 'font-weight:800' : 'font-weight:700;color:#5F6368')
       };
@@ -915,16 +1186,23 @@ class Component extends DCLogic {
         } };
     });
     const history = HISTORY_ORDER.map((k) => HISTORY[k]);
+    const skills = SKILLS.map((k) => {
+      const open = s.openSkill === k.id;
+      return Object.assign({}, k, { start: k.start.map((t) => ({ text: t })), open, expanded: open ? 'true' : 'false', openLabel: open ? 'Close' : 'Learn more',
+        toggle: () => this.setState({ openSkill: this.state.openSkill === k.id ? null : k.id }),
+        links: k.sources.map(([name, url]) => ({ name, url })),
+        cardStyle: 'background:#FFFFFF;border-radius:16px;box-shadow:0 2px 0 #E6E8EC;' + (open ? 'grid-column:1 / -1;border:2px solid #2F6FDF' : 'border:2px solid transparent') });
+    });
     const quotes = QUOTES;
     const scamLinks = SCAM_LINKS.map((l) => Object.assign({ note: false }, l));
     return {
-      areas, showHowto: s.area === 'howto', showPrep: s.area === 'prep', showLearn: s.area === 'learn', showGood: s.area === 'good',
+      areas, showHowto: s.area === 'howto', showPrep: s.area === 'prep', showLearn: s.area === 'learn', showGood: s.area === 'good', showPlansBar: !!s.area,
       goPrep: () => { this.setState({ area: 'prep' }); window.gwpGo('gwp-levels'); },
       goHowto: () => { this.setState({ area: 'howto' }); window.gwpGo('gwp-guides'); },
       goAiTips: () => { this.setState({ area: 'learn', deckLevel: 'all', deckTopic: 'ai' }); window.gwpGo('gwp-deck'); },
       levels, cur, topics, topicLabel, actions, experts,
       fillWidth: ((s.level - 1) * 20) + '%',
-      shareSite, shareList, shareMsg, sitChips, guides, guideCount: guides.length, history, quotes, scamLinks,
+      shareSite, shareList, shareMsg, sitChips, guides, guideCount: guides.length, skills, history, quotes, scamLinks,
       facts: s.facts, feelings: s.feelings, needs: s.needs,
       setFacts: (e) => this.setState({ facts: e.target.value }),
       setFeelings: (e) => this.setState({ feelings: e.target.value }),
