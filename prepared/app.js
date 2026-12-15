@@ -7,7 +7,7 @@
   'use strict';
 
   var STORE_KEY = 'gladweprepared.v1';
-  var SAVED_KEYS = ['level', 'topic', 'earned', 'collected', 'panelSeen', 'facts', 'feelings', 'needs', 'checked', 'showCost'];
+  var SAVED_KEYS = ['level', 'topic', 'collected', 'panelSeen', 'facts', 'feelings', 'needs', 'checked', 'showCost'];
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   var ONE_HOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
 
@@ -174,19 +174,303 @@
     comp = new Component({});
     comp.state = Object.assign({}, comp.state, load());
     render();
+    // Shared links open the right guide or checklist, e.g. #guide-water or #checklist-2.
+    if (comp.openFromHash) {
+      comp.openFromHash(location.hash);
+      window.addEventListener('hashchange', function () { comp.openFromHash(location.hash); });
+    }
   };
 })();
+
+/* How-to guides, history notes and AI quotes. Plain data: edit freely.
+   Every number here comes from the linked source. */
+const SITS = [
+  ['all', 'All situations'], ['power', 'Power outage'], ['winter', 'Winter storm'],
+  ['tornado', 'Tornado'], ['quake', 'Earthquake'], ['hurricane', 'Hurricane or flood']
+];
+
+const HISTORY = {
+  sugar: { yr: '1942 to 1947', h: 'Sugar rationed for five years', t: 'During World War II, every American, children included, was allowed about half a pound of sugar a week. Ration books arrived in May 1942, and sugar rationing lasted until June 1947.', src: 'National Park Service', url: 'https://www.nps.gov/articles/000/sugar-the-first-and-last-food-rationed-on-the-world-war-ii-home-front.htm' },
+  embargo: { yr: '1973 to 1974', h: 'Gas lines up to five miles long', t: 'During the oil embargo, many places let drivers buy gas only on odd or even days, matching their license plate. In Maryland in February 1974, lines stretched up to five miles. The embargo was lifted in March 1974.', src: 'Smithsonian Magazine', url: 'https://www.smithsonianmag.com/smart-news/1970s-gas-shortages-changed-america-180977726/' },
+  blackout: { yr: '2003', h: '50 million people in the dark', t: 'The Northeast blackout cut power for up to 31 hours. In New York, people walked home together, many shops stayed open, and police reported fewer arrests than in the same period a year earlier.', src: 'NPR', url: 'https://www.npr.org/2013/08/11/210700217/how-a-massive-power-outage-sent-people-dancing-in-the-street' },
+  maria: { yr: '2017 to 2018', h: 'Nearly 11 months to restore power', t: 'After Hurricane Maria, it took almost a year, tens of thousands of new poles and about $3 billion to bring power back to every customer in Puerto Rico.', src: 'NPR (via NHPR)', url: 'https://www.nhpr.org/2018-08-15/11-months-after-hurricane-maria-hit-puerto-rico-officials-say-all-power-is-restored' },
+  covid: { yr: '2020', h: 'Empty shelves, but enough food', t: 'Flour, yeast and ground beef ran short in spring 2020, yet experts said there was no overall shortage of food. Supply chains built for restaurants had to switch to home-size packages, and stocking up led to more stocking up.', src: 'Philadelphia Inquirer', url: 'https://www.inquirer.com/health/coronavirus/coronavirus-covid-19-supermarkets-why-grocery-stores-shelves-empty-20200414.html' },
+  texas: { yr: '2021', h: 'A Texas freeze, millions without heat', t: 'A February winter storm left more than 4.5 million Texas homes without power, many for days. It was blamed for at least 246 deaths.', src: 'CBS News Texas', url: 'https://www.cbsnews.com/texas/news/north-texas-winter-storms-2021-freeze-history-2026' },
+  jackson: { yr: '2022', h: 'A city without clean water', t: 'In Jackson, Mississippi, flooding on the Pearl River disrupted the main water treatment plant, leaving more than 150,000 people without clean water. The city was already under a boil-water notice.', src: 'NPR', url: 'https://www.npr.org/2022/08/31/1120166328/jackson-mississippi-water-crisis' },
+  joplin: { yr: '2011', h: 'An EF-5 tornado in Joplin', t: 'On May 22, 2011, a tornado with winds over 200 mph struck Joplin, Missouri, killing 158 people and injuring more than 1,000. Since then, the Weather Service has worked on better radar and new ways to alert the public.', src: 'National Weather Service', url: 'https://www.weather.gov/news/052212-joplin' },
+  northridge: { yr: '1994', h: 'The Northridge earthquake', t: 'A magnitude 6.7 earthquake near Los Angeles killed 33 people, injured more than 7,000 and left 20,000 people homeless. Damaged freeways disrupted travel for months.', src: 'U.S. Geological Survey', url: 'https://www.usgs.gov/centers/earthquake-science-center/science/m67-january-17-1994-northridge-california-earthquake' },
+  rita: { yr: '2005', h: 'More than 3 million people on the road', t: 'Before Hurricane Rita, more than 3 million people left south and southeast Texas. Trips averaged 18 to 24 hours in jams that stretched for hundreds of miles, and 73 people died before the storm even arrived.', src: 'Texas Tribune', url: 'https://apps.texastribune.org/road-from-rita/taking-on-traffic' },
+  irma: { yr: '2017', h: 'When the air conditioning failed', t: 'After Hurricane Irma, a nursing home in Hollywood, Florida lost its air conditioning, and eight residents died. Power for medical needs is worth planning for.', src: 'NPR', url: 'https://www.npr.org/sections/thetwo-way/2017/09/13/550695498/at-least-6-dead-at-florida-nursing-home-without-power-after-irma' },
+  harvey: { yr: '2017', h: 'Sixty inches of rain', t: 'Hurricane Harvey dropped 60.58 inches of rain in Nederland, Texas, the most from a tropical storm in U.S. history, and flooded more than 300,000 buildings in southeast Texas.', src: 'NPR, citing the National Hurricane Center', url: 'https://www.npr.org/sections/thetwo-way/2018/01/25/580689546/harvey-the-most-significant-tropical-cyclone-rainfall-event-in-u-s-history' },
+  pipeline: { yr: '2021', h: 'A cyberattack drained gas stations', t: 'A ransomware attack shut down the Colonial Pipeline. By May 11, almost 30% of North Carolina gas stations were dry, and about 70% in its largest metro areas. Panic buying made it worse.', src: 'Washington Times, citing GasBuddy data', url: 'https://m.washingtontimes.com/news/2021/may/12/nearly-70-gas-stations-go-dry-across-north-carolin/' }
+};
+const HISTORY_ORDER = ['sugar', 'embargo', 'northridge', 'blackout', 'rita', 'joplin', 'maria', 'irma', 'harvey', 'covid', 'texas', 'pipeline', 'jackson'];
+
+const SCAM_LINKS = [
+  { name: 'FTC: report fraud', url: 'https://reportfraud.ftc.gov/', what: 'Report a scam to the Federal Trade Commission and get next steps.' },
+  { name: 'FTC: consumer advice', url: 'https://consumer.ftc.gov/', what: 'Plain-language guides to the latest scams, including family emergency and impostor scams.' },
+  { name: 'FBI: Internet Crime Complaint Center (IC3)', url: 'https://www.ic3.gov/', what: 'Report online crime to the FBI, and read its public warnings about AI voice and video scams.' },
+  { name: 'AARP Fraud Watch Network', url: 'https://www.aarp.org/money/scams-fraud/fraud-watch-network/', what: 'Scam alerts and a fraud helpline, with a focus on older adults.' },
+  { name: 'Scam Detector website checker (optional)', url: 'https://www.scam-detector.com/validator/', what: 'A quick check: enter a website address to see a trust score from 1 to 100. Scores are automated and can be wrong, so treat it as one clue, not the final word.', note: true }
+];
+
+const QUOTES = [
+  { text: 'People outside the field are often surprised and alarmed to learn that we do not understand how our own AI creations work.', who: 'Dario Amodei, CEO of Anthropic', where: '"The Urgency of Interpretability," April 2025', url: 'https://darioamodei.com/post/the-urgency-of-interpretability' },
+  { text: 'We have to take the unintended consequences of any new technology along with all the benefits', who: 'Satya Nadella, CEO of Microsoft', where: 'World Economic Forum, Davos, January 2024', url: 'https://www.weforum.org/stories/2024/01/microsoft-ceo-ai-technology-consequences/' },
+  { text: 'I think that most people are underestimating just how radical the upside of AI could be', who: 'Dario Amodei, CEO of Anthropic', where: '"Machines of Loving Grace," October 2024', url: 'https://darioamodei.com/machines-of-loving-grace' }
+];
+
+const GUIDES = [
+  { id: 'car', color: '#1458B8', time: '3 min read', sits: ['power', 'winter', 'hurricane', 'tornado', 'quake'],
+    title: 'Charge phones and laptops from your car',
+    summary: 'Keep in touch when the power is out, without risking carbon monoxide or a dead battery.',
+    now: ['If the car is in a garage, back it out first. Never run the engine in a garage, even with the door open.',
+      "Plug your phone into the car's USB port, or into a USB adapter in the 12-volt (lighter) socket.",
+      'Run the engine while charging a laptop or several devices, so you don\'t drain the battery.',
+      'Turn on low-power mode and dim your screen so each charge lasts longer.'],
+    sections: [
+      { h: 'Phones and tablets', items: ['A car USB port or a 12-volt USB adapter works for phones. Many sockets only work with the key in the accessory or on position.',
+        'With the engine off, stick to phones and charge for short stretches. Start the engine if the car warns of a low battery.'] },
+      { h: 'Laptops', items: ['If your laptop charges by USB-C, use a USB-C car charger rated 60 watts or more.',
+        'Otherwise, use a small power inverter (about 150 watts) that plugs into the 12-volt socket, and plug your normal laptop charger into it.',
+        'Most 12-volt sockets can only supply about 150 watts. Larger loads need an inverter clamped to the battery, with the engine running.'] },
+      { h: 'Be ready next time', items: ['Keep a charged power bank for each phone, and a car charger in the glove box.',
+        'Keep your gas tank at least half full when storms are forecast. Pumps need power too.'] }
+    ],
+    warn: ['Car exhaust contains carbon monoxide, which you can\'t see or smell. Never run a car in a garage attached to a house, even with the door open.',
+      'In snow, clear the tailpipe before running the engine.',
+      'Headache, dizziness, weakness, upset stomach or confusion can mean carbon monoxide poisoning. Get to fresh air and call 911.'],
+    fact: 'pipeline',
+    sources: [['CDC: carbon monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'], ['CDC: winter storm safety', 'https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html'], ['Ready.gov: power outages', 'https://www.ready.gov/power-outages']] },
+
+  { id: 'generator', color: '#17784A', time: '5 min read', sits: ['power', 'winter', 'hurricane', 'tornado'],
+    title: 'Choose and use a generator with a well and propane',
+    summary: 'Keep water flowing and food cold, safely, when you rely on a well pump.',
+    now: ['Run a portable generator outdoors only, more than 20 feet from windows, doors and vents, and out of rain and snow.',
+      'Never plug a generator into a wall outlet. This "backfeeds" the power lines and can kill a utility worker or a neighbor.',
+      'Put battery-powered carbon monoxide alarms on every floor.',
+      'Most well pumps are wired straight into the electric panel, so they need a transfer switch or interlock installed by a licensed electrician.'],
+    sections: [
+      { h: 'Choose the right size', items: ['List what you must run: well pump, refrigerator, freezer, furnace fan, sump pump, lights, chargers and any medical equipment.',
+        'Add up their running watts from the labels. Then allow for the biggest starting surge: motors such as well pumps need extra power for a few seconds to start.',
+        "Ask a licensed electrician to size the generator from your pump's label and to install the transfer switch."] },
+      { h: 'Running on propane', items: ['Choose a dual-fuel or tri-fuel portable model, or a home standby generator that connects to your propane tank. Have your propane company or a licensed installer make the gas connection.',
+        'Plan your fuel. Generac lists about 1 gallon of propane an hour at half load for a 10 kW standby unit, and about 2.5 gallons an hour for a 22 kW unit. Check your own model\'s label.',
+        'Keep the tank topped up before storm season, and ask your supplier how long a full tank lasts for your setup.'] },
+      { h: 'Using it during an outage', items: ['Start the generator outside and let it warm up. Then switch the transfer switch to generator and turn circuits on one at a time.',
+        'Run the well pump to fill jugs, pitchers and a bathtub for washing, so you can shut down between runs to save fuel.',
+        'For anything plugged straight into the generator, use heavy-duty extension cords rated for outdoor use.',
+        "Don't use a generator or appliance that is wet. Never store gasoline indoors."] },
+      { h: 'Be ready next time', items: ['Test-run the generator regularly, and keep spare oil and filters on hand.', 'Write the start-up steps on a card and tape it to the generator.'] }
+    ],
+    warn: ['Generator exhaust can kill in minutes. Never run one inside a home, garage, basement or shed, even with doors and windows open.',
+      'Backfeeding through an outlet can electrocute utility workers. Use a transfer switch or interlock.'],
+    fact: 'maria',
+    sources: [['CDC: carbon monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'], ['CDC: winter storm safety', 'https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html'], ['CPSC: portable generators', 'https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Portable-Generators'], ['Generac: standby fuel use', 'https://support.generac.com/articles/Knowledge/How-Much-Fuel-Does-My-Home-Standby-Generator-Use']] },
+
+  { id: 'freezer', color: '#B35C00', time: '4 min read', sits: ['power', 'winter', 'hurricane', 'tornado', 'quake'],
+    title: 'Keep your fridge and freezer cold, and know what is safe to eat',
+    summary: 'How long food stays safe without power, and what to keep or toss afterward.',
+    now: ['Keep the refrigerator and freezer doors closed.',
+      'A closed refrigerator keeps food cold for about 4 hours. A full freezer holds its temperature for about 48 hours, a half-full one for about 24.',
+      'Eat perishable food from the refrigerator first, then the freezer, then the pantry.',
+      'If the outage will last longer than 4 hours, move milk, meat and leftovers into a cooler with ice.'],
+    sections: [
+      { h: 'Before the power goes out', items: ['Keep appliance thermometers in the refrigerator and freezer. Safe means 40°F or colder in the refrigerator.',
+        'Keep the freezer full. Jugs of water work as filler and as ice packs later.',
+        'Have a cooler and some frozen gel packs ready.'] },
+      { h: 'After the power comes back', items: ['Frozen food that still has ice crystals, or is 40°F or colder, can be refrozen or cooked.',
+        'If the power was out for more than 4 hours, throw away refrigerated meat, poultry, fish, eggs, milk and leftovers.',
+        'Throw out anything with an unusual smell, color or texture, or that feels warm.',
+        'Never taste food to check if it is safe. When in doubt, throw it out.'] },
+      { h: 'Medicine that needs cold', items: ['Insulin and some other medicines need cold storage. Check the label or call your pharmacist about how long yours can stay at room temperature.',
+        'If the outage drags on, keep them in a cooler with ice, without letting them freeze.'] }
+    ],
+    warn: ['Food can look and smell fine and still make you sick. Go by time and temperature, not taste.'],
+    fact: 'blackout',
+    sources: [['FoodSafety.gov', 'https://www.foodsafety.gov/blog/three-ways-keep-food-safe-when-you-lose-power'], ['CDC: keep food safe after an emergency', 'https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html']] },
+
+  { id: 'water', color: '#0F7C8C', time: '4 min read', sits: ['power', 'quake', 'hurricane', 'winter', 'tornado'],
+    title: 'Make rain, lake or tap water safe to drink',
+    summary: 'Boil it or treat it with plain bleach, and know when water can\'t be fixed.',
+    now: ['Use bottled water first for drinking, cooking, baby formula and brushing teeth.',
+      'If the water is cloudy, let it settle, then pour it through a clean cloth, paper towel or coffee filter.',
+      'Bring it to a rolling boil for 1 minute. Above 5,000 feet, boil for 3 minutes.',
+      'Can\'t boil? Add 8 drops of plain, unscented 6% bleach per gallon (6 drops if it is 8.25%). Stir and wait 30 minutes.'],
+    sections: [
+      { h: 'Rainwater', items: ['Collect it in clean, food-safe containers. Roofs and gutters carry bird droppings and debris, so always treat rainwater before drinking it.'] },
+      { h: 'Lake, river or stream water', items: ['Pick the clearest water you can, away from roads, farms and drains.',
+        'Skip water that smells of fuel or chemicals, or has a green or scummy bloom. Boiling and bleach kill germs, but they don\'t remove chemicals.',
+        'A portable filter helps with cloudy water and some germs. Disinfect afterward too, by boiling or with bleach.'] },
+      { h: 'Using bleach correctly', items: ['Use regular, unscented household bleach, and check the strength on the label.',
+        'Double the drops if the water is cloudy, colored or very cold.',
+        'After 30 minutes the water should smell slightly of chlorine. If it doesn\'t, repeat the dose and wait 15 more minutes.',
+        'Store treated water in clean containers with lids.'] },
+      { h: 'Tap water', items: ['During a boil-water notice, boil tap water too, or use bottled water, until officials say it is safe.'] }
+    ],
+    warn: ['Boiling is the most reliable way to kill germs. Bleach doesn\'t kill every parasite.',
+      'No home method removes fuel, chemicals or algae toxins. Find another source.'],
+    fact: 'jackson',
+    sources: [['EPA: emergency disinfection of drinking water', 'https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water'], ['CDC: emergency water supply', 'https://www.cdc.gov/water-emergency/about/index.html']] },
+
+  { id: 'heat', color: '#8E271E', time: '3 min read', sits: ['winter', 'power'],
+    title: 'Stay warm safely when the power is out',
+    summary: 'Hold on to heat, avoid carbon monoxide and fires, and spot hypothermia early.',
+    now: ['Close off rooms you don\'t need, stuff towels under the doors, and gather in one room.',
+      'Dress in layers, wear a hat, and use blankets and sleeping bags.',
+      'Never use a gas stove or oven, grill, camp stove or generator to heat your home.',
+      'If your home gets too cold, go to a warming center or a friend\'s home.'],
+    sections: [
+      { h: 'Keep the heat in', items: ['Close curtains or cover windows at night. Open them on sunny days to let warmth in.',
+        'Eat regular meals and drink warm fluids. Your body makes heat from food.'] },
+      { h: 'Heat safely', items: ['Use electric space heaters with automatic shut-off and non-glowing elements, and keep them at least 3 feet from curtains, furniture and bedding.',
+        'Use fireplaces, wood stoves and fuel-burning heaters only if they vent to the outdoors, and follow the maker\'s instructions.',
+        'Put a battery-powered carbon monoxide alarm near where people sleep.'] },
+      { h: 'Watch for hypothermia', items: ['In adults: shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech or drowsiness.',
+        'In babies: bright red, cold skin and very low energy.',
+        'A body temperature below 95°F needs medical care right away.'] },
+      { h: 'Look out for others', items: ['Check on older neighbors and anyone living alone. Text instead of calling to keep lines free.'] }
+    ],
+    warn: ['"Turning on the stove for heat is not safe." (CDC)'],
+    fact: 'texas',
+    sources: [['CDC: winter storm safety', 'https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html'], ['Ready.gov: winter weather', 'https://www.ready.gov/winter-weather']] },
+
+  { id: 'medical', color: '#B4235A', time: '3 min read', sits: ['power', 'winter', 'hurricane', 'tornado', 'quake'],
+    title: 'Plan for medical needs during an outage',
+    summary: 'Keep powered equipment running and medicines safe, or know when to move.',
+    now: ['Charge medical devices and their backup batteries fully as soon as a storm is forecast.',
+      'Keep insulin and other refrigerated medicines in a cooler with ice, without letting them freeze.',
+      'If someone depends on powered equipment and you have no backup power, move early to a place that has power. In an emergency, call 911.',
+      'Keep at least a 7-day supply of medicines on hand.'],
+    sections: [
+      { h: 'Plan ahead', items: ["Write down each device's model and serial numbers. Ask the maker, or check the manual, whether it can run on batteries or a generator.",
+        'Ask your doctor about a backup plan, and about manual options, such as a manual wheelchair instead of a power chair.',
+        'Ask your power company whether it keeps a list of customers who rely on medical equipment.',
+        'Keep a printed list of medicines, doses, doctors and your pharmacy with your kit.'] },
+      { h: 'During an outage', items: ['Charge small devices from a car or power bank. See the car charging guide.',
+        'Check on neighbors who use oxygen or other powered equipment.',
+        'Heat is dangerous for older adults when the air conditioning fails. If the home gets too hot, move to a cooler place, such as a cooling center or a friend\'s home.'] }
+    ],
+    warn: ['Never run a generator indoors to power medical equipment. Keep it outside, more than 20 feet from windows, doors and vents.',
+      'Oxygen makes fires burn hotter and faster. Keep it away from candles, stoves and heaters.',
+      'This guide is general information. Talk with your doctor about your own medical needs.'],
+    fact: 'irma',
+    sources: [['CDC: #PrepYourHealth for power outages', 'https://blogs.cdc.gov/publichealthmatters/?p=12870'], ['CDC: carbon monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'], ['American Red Cross: survival kit', 'https://www.redcross.org/get-help/how-to-prepare-for-emergencies/survival-kit-supplies.html']] },
+
+  { id: 'cook', color: '#6B3FA0', time: '3 min read', sits: ['power', 'winter', 'hurricane', 'quake', 'tornado'],
+    title: 'Cook and eat when the power is out',
+    summary: 'Safe ways to make meals without electricity, and what to eat first.',
+    now: ['Eat perishable food from the refrigerator first, then the freezer, then the pantry.',
+      'Use grills and camp stoves outdoors only, away from the house. Never in a garage, porch or tent.',
+      'Keep a manual can opener. Many canned foods are already cooked and can be eaten cold.'],
+    sections: [
+      { h: 'No-cook meals', items: ['Canned tuna, chicken and beans, peanut butter, crackers, cereal with shelf-stable milk, dried fruit and nuts.'] },
+      { h: 'Cooking outside', items: ['A propane camp stove or a gas or charcoal grill works well, outdoors only.',
+        'Keep a fire extinguisher nearby and never leave a flame alone.',
+        'Use bottled or treated water for cooking. See the water guide.'] },
+      { h: 'Build a pantry you will actually use', items: ['Store what you eat and eat what you store, oldest first.',
+        'Buy one or two extra of foods you already eat on each shopping trip.'] }
+    ],
+    warn: ['Grills and camp stoves give off carbon monoxide. Never use them indoors, even near an open window.'],
+    fact: 'covid',
+    sources: [['CDC: carbon monoxide', 'https://www.cdc.gov/carbon-monoxide/about/index.html'], ['FoodSafety.gov', 'https://www.foodsafety.gov/blog/three-ways-keep-food-safe-when-you-lose-power'], ['Ready.gov: build a kit', 'https://www.ready.gov/kit']] },
+
+  { id: 'flood', color: '#1F4E8C', time: '3 min read', sits: ['hurricane', 'power', 'winter'],
+    title: 'Deal with a flooded basement safely',
+    summary: 'Avoid shocks and gas leaks first, then pump out and dry out.',
+    now: ['Stay out of the water if the power might be on. Never touch switches or plugs while standing in water.',
+      'If you can reach the main breaker from a dry spot, turn the power off. If you would have to walk through water, call an electrician.',
+      "If you smell gas, leave right away and call the gas company from outside. Don't flip any switches.",
+      'Wear rubber boots, and use flashlights, not candles.'],
+    sections: [
+      { h: 'Getting the water out', items: ['Once the electricity is safe, remove water with a wet-dry shop vacuum, a transfer pump or a sump pump.',
+        'Run gas-powered pumps and generators outdoors only, more than 20 feet from doors, windows and vents.'] },
+      { h: 'Drying out', items: ['Dry everything as soon as possible. Open windows and doors if the weather allows, and run fans and dehumidifiers, with fans blowing air out a window or door.',
+        'If the house was closed up for several days, assume there is mold. Air it out for at least 30 minutes before staying inside.',
+        'Have an electrician check the wiring, and a professional check the heating and cooling system, before you turn them back on.',
+        'Throw away any food that touched flood water.'] },
+      { h: 'Be ready next time', items: ['Test your sump pump before storm season, and consider a battery backup for it.',
+        'Keep important papers off the basement floor, in waterproof containers.',
+        'Direct water away from your foundation, and keep crawl spaces drained.'] }
+    ],
+    warn: ['Flood water can carry sewage and chemicals. Wash your hands and anything it touched.',
+      'Never connect a generator to your home wiring without a transfer switch or approved interlock.'],
+    fact: 'harvey',
+    sources: [['CDC: reentering your flooded home', 'https://cdc.gov/floods/safety/reentering-your-flooded-home-safety.html']] },
+
+  { id: 'evacuate', color: '#17633F', time: '3 min read', sits: ['hurricane', 'quake'],
+    title: 'Evacuate quickly, with family and pets',
+    summary: 'What to grab, when to go, and how to stay safe on the road.',
+    now: ['Never ignore an order to evacuate.',
+      'Take only what you need: phone, chargers, medicines, ID, cash and your car emergency kit.',
+      'Bring your pets, and know ahead of time where you can stay with them.',
+      'Follow the routes officials give you. Turn around if a road is flooded: 12 inches of rushing water can carry away most cars.'],
+    sections: [
+      { h: 'Before you leave', items: ['If there is time, turn off the gas, electricity and water, and unplug appliances.',
+        'Text your out-of-town contact where you are going and when you expect to arrive.',
+        'During storm season, keep your gas tank at least half full so you can leave without waiting in line.'] },
+      { h: 'Pets', items: ['Pack food, water, medicine, a leash or carrier, and a recent photo of each pet.',
+        'Some shelters only accept service animals, so line up pet-friendly hotels, friends or family in advance.'] },
+      { h: 'On the road', items: ['Leave early if you can. Leaving before the rush is safer and faster.',
+        'Never drive through flood water. More than half of flood drownings happen when a vehicle is driven into dangerous flood water.',
+        'Six inches of fast-moving water can knock an adult off their feet.'] }
+    ],
+    warn: ['Turn around, don\'t drown. You can\'t tell how deep water is or whether the road underneath is gone.'],
+    fact: 'rita',
+    sources: [['CDC: be prepared to evacuate', 'https://cdc.gov/natural-disasters/psa-toolkit/be-prepared-in-case-you-need-to-evacuate.html'], ['National Weather Service: Turn Around Don\'t Drown', 'https://www.weather.gov/safety/flood-turn-around-dont-drown'], ['Ready.gov: evacuation', 'https://ready.gov/evacuation']] },
+
+  { id: 'tornado', color: '#3B4A6B', time: '2 min read', sits: ['tornado'],
+    title: 'Tornado warning: where to take shelter',
+    summary: 'Where to go at home, in a mobile home, in a car or outdoors.',
+    now: ['Go to a basement, or a small room without windows on the lowest floor, such as a center hallway, bathroom or closet.',
+      'Get under something sturdy, cover up with a blanket or mattress, and protect your head and neck.',
+      'Mobile homes are not safe. Go to a nearby sturdy building, ideally one with a basement.',
+      'Stay away from highway overpasses and bridges.'],
+    sections: [
+      { h: 'If you are in a car', items: ['Don\'t try to outrun a tornado. Drive to the closest shelter.',
+        'If you can\'t reach one, get down in the car and cover your head and neck, or get out and lie flat in a ditch or other low area.'] },
+      { h: 'If you are outdoors', items: ['Find shelter quickly. If there is none, lie flat in a low area and protect your head and neck. Avoid areas with many trees.'] },
+      { h: 'Be ready next time', items: ['Know your safe spot at home, work and school, and practice getting there.',
+        'Get alerts more than one way: a weather radio, phone alerts and local news.',
+        'After the storm, stay clear of downed power lines and text loved ones instead of calling.'] }
+    ],
+    warn: ['Head injuries are a common cause of tornado deaths. Protect your head with whatever you have, even your arms.'],
+    fact: 'joplin',
+    sources: [['CDC: stay safe during a tornado', 'https://cdc.gov/tornadoes/safety/stay-safe-during-a-tornado-safety.html'], ['Ready.gov: tornadoes', 'https://ready.gov/tornado']] },
+
+  { id: 'quake', color: '#7A420A', time: '2 min read', sits: ['quake'],
+    title: 'Earthquake: what to do during and after',
+    summary: 'Drop, cover and hold on, then stay safe through aftershocks.',
+    now: ['Drop to your hands and knees, cover your head and neck with your arms, and hold on to sturdy furniture until the shaking stops.',
+      'Don\'t run outside and don\'t stand in a doorway.',
+      'If you are in bed, stay there and cover your head and neck with a pillow.',
+      'Expect aftershocks once the shaking stops.'],
+    sections: [
+      { h: 'If you are outdoors or driving', items: ['Outdoors: stay outdoors, away from buildings.',
+        'Driving: pull over and stop in a clear area away from buildings, trees, overpasses and power lines.'] },
+      { h: 'After the shaking', items: ['Check yourself for injuries first, then help others if you can.',
+        'If your building is damaged, go outside, move away from it, and don\'t go back in.',
+        'If you smell gas, leave right away and call the gas company from outside.',
+        'Near the coast, go inland or to higher ground right away in case of a tsunami.',
+        'Text instead of calling, and save calls for emergencies.'] },
+      { h: 'Be ready next time', items: ['Secure TVs, tall furniture and wall hangings, and keep heavy or breakable things on low shelves.',
+        'Practice drop, cover and hold on with your family.',
+        'Keep shoes and a flashlight by the bed.'] }
+    ],
+    warn: ['Tap water may be unsafe after a strong quake. Use stored water, or treat it. See the water guide.'],
+    fact: 'northridge',
+    sources: [['Ready.gov: earthquakes', 'https://www.ready.gov/earthquakes']] }
+];
 
 /* The page's data and behavior (ported from the clickable prototype). */
 class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = {
-      area: 'prep',
+      area: 'howto',
       level: 1,
       topic: 'money',
-      earned: {},
-      scenIdx: 0, scenPick: null, scenScore: 0,
+      sit: 'all', openGuide: null, shareOpen: null, shareMsg: '',
       collected: {}, deckLevel: 'all', deckTopic: 'all',
       panelQ: 'My bank app has been down for 3 days and my card keeps getting declined.', panelPicked: ['em', 'reg', 'coach', 'collapse', 'grandma'], panelCat: 'all', panelAsked: true, panelSeen: {},
       facts: 'All 4 of us safe at home. Cards and internet out since Tuesday. We have food and water for 2 weeks.',
@@ -194,10 +478,18 @@ class Component extends DCLogic {
       needs: "Please refill Mom's prescription by phone and check on Aunt Ruth. Next text Friday 6 pm."
     };
   }
-  toggleBadge(id) {
-    const earned = Object.assign({}, this.state.earned);
-    earned[id] = !earned[id];
-    this.setState({ earned });
+  openFromHash(hash) {
+    const g = /^#guide-([a-z]+)$/.exec(hash || '');
+    if (g && GUIDES.some((x) => x.id === g[1])) {
+      this.setState({ area: 'howto', sit: 'all', openGuide: g[1], shareOpen: null });
+      window.gwpGo('guide-' + g[1]);
+      return;
+    }
+    const c = /^#checklist-([1-5])$/.exec(hash || '');
+    if (c) {
+      this.setState({ area: 'prep', level: Number(c[1]), shareOpen: null });
+      window.gwpGo('gwp-checklist');
+    }
   }
   renderVals() {
     const s = this.state;
@@ -210,17 +502,18 @@ class Component extends DCLogic {
     const pill = (f) => 'background:' + FLAGS[f][1] + ';color:' + FLAGS[f][2] + ';padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800';
 
     const A = [
-      { k: 'learn', name: 'Learn', icon: 'L', color: '#1458B8', tint: '#E4EEFB', blurb: 'Calm explainers and rated expert advice.' },
-      { k: 'prep', name: 'Prep', icon: 'P', color: '#1E8C57', tint: '#E3F6EC', blurb: 'Pick your level and take the next step.' },
-      { k: 'fun', name: 'Fun', icon: 'F', color: '#C77A00', tint: '#FFF3D6', blurb: 'Badges, XP, family challenges and hobbies.' },
-      { k: 'good', name: 'Good news', icon: 'G', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'Perspective, and people helping people.' }
+      { k: 'howto', name: 'How-to guides', icon: 'H', color: '#B35C00', tint: '#FFF1E0', blurb: 'Step-by-step help for natural or cyber disasters' },
+      { k: 'prep', name: 'Prepare', icon: 'P', color: '#1E8C57', tint: '#E3F6EC', blurb: 'Your level, rated tips, checklist and plan' },
+      { k: 'learn', name: 'Learn', icon: 'L', color: '#1458B8', tint: '#E4EEFB', blurb: 'Explainers, every rated tip, AI quotes and scam help' },
+      { k: 'good', name: 'Good news', icon: 'G', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'History, perspective and people helping people' }
     ];
     const areas = A.map((a) => {
       const on = a.k === s.area;
       return { name: a.name, icon: a.icon, blurb: a.blurb, pressed: on ? 'true' : 'false',
         pick: () => this.setState({ area: a.k }),
-        style: 'text-align:left;min-height:100px;padding:18px 20px;border-radius:20px;color:#1A1A1A;background:' + (on ? a.tint : '#FFFFFF') + ';border:3px solid ' + (on ? a.color : '#FFFFFF') + ';box-shadow:0 4px 0 ' + (on ? a.color : '#D7DAE0'),
-        iconStyle: 'width:34px;height:34px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;color:#fff;background:' + a.color };
+        style: 'display:flex;align-items:center;gap:16px;width:100%;text-align:left;min-height:68px;padding:12px 20px;border-radius:18px;color:#1A1A1A;background:' + (on ? a.tint : '#FFFFFF') + ';border:3px solid ' + (on ? a.color : '#FFFFFF') + ';box-shadow:0 4px 0 ' + (on ? a.color : '#D7DAE0'),
+        iconStyle: 'flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;background:' + a.color,
+        arrowStyle: 'margin-left:auto;font-size:22px;color:' + a.color };
     });
 
     const L = [
@@ -229,7 +522,7 @@ class Component extends DCLogic {
         ai: ['Agree on a family code word for urgent calls.', 'Hang up on urgent money requests and call back on a number you know.', 'Never pay strangers with gift cards, wire transfers or crypto.', 'Turn on two-step sign-in for email and bank accounts.'],
         backers: 'FEMA (Ready.gov), UK "Be Ready," EU 72-hour advice',
         perspective: 'This is the official baseline, and it covers the short outages that make up most real emergencies. Finishing it is a genuine accomplishment.',
-        fun: 'Try a candlelit board-game night with the power off. Did the radio and flashlights work?',
+        practice: 'Spend one evening with the lights off. Check that the radio, flashlights and power banks work, and note what was missing.',
         money: ['Keep small bills at home, since ATMs and cards may not work.', 'Know where copies of your ID and insurance are.'],
         comms: ['Battery or hand-crank radio.', 'Charged power bank for each phone.', 'Text instead of calling when networks are busy.'],
         food: ['3 days of food you can eat without cooking.', '1 gallon of water per person per day, for 3 days.', 'Flashlight and a first-aid kit.'],
@@ -239,7 +532,7 @@ class Component extends DCLogic {
         ai: ['Turn on automatic updates for phones and computers.', 'Use a password manager.', 'Make social media private.', 'Walk older relatives through scam warning signs.'],
         backers: 'American Red Cross, CDC, Washington State, Sweden',
         perspective: 'People in disasters overwhelmingly pull together. Two weeks of supplies lets you be one of the helpers instead of one who needs help.',
-        fun: 'Take the Blackout Weekend challenge as a family and earn your first big badge.',
+        practice: 'Live from your supplies for a weekend, leaving the fridge and any medical equipment on. Write down what ran low.',
         money: ['Cash for about two weeks of basics, in small bills.', 'Paper copy of account numbers and who to call for each bill.', "Fill in FEMA's Emergency Financial First Aid Kit."],
         comms: ['Walkie-talkies or GMRS radios for the household and neighbors.', 'Printed contact list and local map.'],
         food: ['Two weeks of water; replace stored water every 6 months.', 'Two weeks of shelf-stable food.', 'A 7-day supply of medicine.'],
@@ -249,7 +542,7 @@ class Component extends DCLogic {
         ai: ['Freeze your credit with all three credit bureaus.', 'Keep paper copies of key contacts and account recovery codes.'],
         backers: 'Michał Zalewski, The Prepared, The Survival Mom, Latter-day Saints guidance',
         perspective: 'This level pays off even if disaster never comes. Savings and a full pantry soften the ordinary setbacks that are far more likely.',
-        fun: 'Host a Pantry Chef night: cook only from storage and find recipes the family loves.',
+        practice: 'Cook one dinner a week only from storage, and use up anything near its date.',
         money: ['3 to 6 months of expenses in savings.', '2 to 4 weeks of expenses in cash.', 'Accounts at two institutions, such as a bank and a credit union.', 'FDIC covers $250,000 per depositor, per category, per bank.'],
         comms: ['Entry-level ham radio license: about a week of study and about $40.'],
         food: ['A three-month pantry of foods you normally eat, rotated.', 'A water filter or purification method.', 'Extra medicine where your insurance allows.'],
@@ -259,7 +552,7 @@ class Component extends DCLogic {
         ai: [],
         backers: 'USU Extension food storage plan, homesteaders, Fernando "FerFAL" Aguirre',
         perspective: 'Big predicted collapses rarely arrive. Build this level only if it fits your budget, space and interests.',
-        fun: 'Start a garden or join a local ham radio club. These are hobbies first, preparation second.',
+        practice: 'Start small: a few containers of vegetables or a local ham radio class. Add more only if it suits you.',
         money: ['A small share of savings in gold or silver.', 'Skills others will trade for.'],
         comms: ['Longer-range ham radio.', 'A neighborhood radio net.'],
         food: ['6 to 12 months of staples such as rice, beans and wheat.', 'A garden and rain catchment.', 'Solar power for essentials.'],
@@ -269,7 +562,7 @@ class Component extends DCLogic {
         ai: [],
         backers: 'Fringe channels and authors',
         perspective: 'From the Millerites in 1843 to Y2K, predicted doomsdays have come and gone. Treat this level as reading, not a to-do list.',
-        fun: 'Enjoy it as you would a good survival novel, and spend your energy on levels 1 to 3.',
+        practice: 'Read it as background, and spend your time and money on Levels 1 to 3.',
         money: ['Large holdings in precious metals.', 'Caution: pulling all money out of FDIC-insured banks conflicts with the evidence.'],
         comms: ['Fully off-grid networks.'],
         food: ['A year or more of food.', 'A farm or remote property.'],
@@ -323,61 +616,6 @@ class Component extends DCLogic {
       pick: () => this.setState({ level: e.level, area: 'prep' })
     }));
 
-    const B = [
-      ['contact', 'Out-of-town contact'], ['water', 'Water wise'], ['radio', 'Radio ready'], ['cash', 'Cash cushion'],
-      ['blackout', 'Blackout weekend'], ['pantry', 'Pantry chef'], ['checkin', 'Radio check-in'], ['firstaid', 'First aid trained'], ['panel', 'Second opinion']
-    ];
-    const panelBadge = Object.keys(s.panelSeen).length >= 3;
-    const earnedNow = Object.assign({}, s.earned, { panel: panelBadge });
-    const badges = B.map(([id, name]) => {
-      const on = !!earnedNow[id];
-      return { name, pressed: on ? 'true' : 'false', mark: on ? '★' : '?', state: on ? 'Earned · 100 XP' : (id === 'panel' ? 'Ask the panel all 3 situations' : 'Locked'),
-        toggle: () => { if (id !== 'panel') this.toggleBadge(id); },
-        style: 'display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:18px;min-height:124px;color:#1A1A1A;' + (on ? 'background:#FFF3D6;border:3px solid #F2B33D;box-shadow:0 4px 0 #C98F1F' : 'background:#F7F8FA;border:3px dashed #D7DAE0'),
-        medalStyle: 'width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;' + (on ? 'background:#2F6FDF;color:#fff;box-shadow:0 3px 0 #1F55B8' : 'background:#fff;color:#8A97AB;border:2px solid #D7DAE0') };
-    });
-    const earnedCount = B.filter(([id]) => earnedNow[id]).length;
-    const RANKS = ['Rookie', 'Rookie', 'Ready', 'Ready', 'Steady', 'Steady', 'Pro', 'Pro', 'Pro', 'Hero'];
-    const rank = RANKS[earnedCount];
-    const nextAt = [2, 2, 4, 4, 6, 6, 9, 9, 9, null][earnedCount];
-    const nextRank = nextAt ? (nextAt - earnedCount) + ' more badge' + (nextAt - earnedCount > 1 ? 's' : '') + ' to reach ' + RANKS[nextAt] + '.' : 'Top rank reached!';
-
-    const C = [
-      { id: 'blackout', length: 'A weekend', name: 'Blackout weekend', desc: 'Lights and screens off for 48 hours, with the fridge and any medical equipment left on. Cook, play games, tell stories, and note what you wished you had.' },
-      { id: 'pantry', length: 'One evening', name: 'Pantry chef night', desc: 'Make dinner using only your stored food. Rotate what is near its date and find recipes the family actually likes.' },
-      { id: 'checkin', length: '30 minutes', name: 'Radio check-in', desc: 'At a set time, reach every family member using only walkie-talkies or texts. Practice the Facts, Feelings, Needs message.' }
-    ];
-    const challenges = C.map((c) => {
-      const on = !!s.earned[c.id];
-      return { length: c.length, name: c.name, desc: c.desc, toggle: () => this.toggleBadge(c.id),
-        btnLabel: on ? 'Done! Badge earned' : 'Mark as done',
-        btnStyle: 'min-height:44px;padding:0 18px;border-radius:999px;font-weight:800;font-size:14px;align-self:flex-start;border:none;' + (on ? 'background:#2BB673;color:#fff;box-shadow:0 3px 0 #1E8C57' : 'background:#2F6FDF;color:#fff;box-shadow:0 3px 0 #1F55B8') };
-    });
-
-    const SC = [
-      { q: 'A storm knocked out power, and card readers at the grocery store are down. You need milk and medicine. What do you do?', best: 1,
-        opts: ['Wait in line for the ATM.', 'Pay with the small bills you keep at home.', 'Drive around looking for a store that works.'],
-        why: ['ATMs often go down in the same outage.', 'Exactly right. Ready.gov suggests keeping small bills at home because ATMs and cards may not work.', 'That burns fuel you may need later. Try cash first.'] },
-      { q: 'Phone lines are jammed after an earthquake, and your family far away will be worried. What do you do?', best: 2,
-        opts: ['Call again and again until it connects.', 'Wait until things calm down to reach out.', 'Text your out-of-town contact: facts, feelings, needs.'],
-        why: ['Redialing clogs the network. The FCC says keep calls short and try texting.', 'Your family will worry. A short text now helps everyone.', 'Perfect. Texts get through more often and keep lines free for emergencies.'] },
-      { q: 'The power has been out all day, and your elderly neighbor lives alone. What do you do?', best: 0,
-        opts: ['Knock and check on them.', 'Assume someone else will.', 'Call 911 and ask them to check.'],
-        why: ['That is what most people do in a disaster: help. You may be the first responder they need.', 'In disasters, neighbors are often the first and fastest help.', 'Save 911 for true emergencies so lines stay open. Knock first.'] }
-    ];
-    const scenRaw = SC[s.scenIdx];
-    const answered = s.scenPick !== null;
-    const scenOpts = scenRaw.opts.map((t, i) => {
-      let look = 'background:#FFFFFF;color:#1A1A1A;border:3px solid #FFFFFF;box-shadow:0 3px 0 #000000';
-      if (answered && i === scenRaw.best) look = 'background:#E3F6EC;color:#17633F;border:3px solid #2BB673;box-shadow:0 3px 0 #1E8C57';
-      else if (answered && i === s.scenPick) look = 'background:#FBE4E1;color:#8E271E;border:3px solid #E07A6E;box-shadow:0 3px 0 #B4544A';
-      else if (answered) look = 'background:#333333;color:#D6E2F5;border:3px solid #333333';
-      return { text: t, style: 'text-align:left;min-height:48px;padding:10px 16px;border-radius:14px;font-size:15px;font-weight:700;' + look,
-        pick: () => { if (this.state.scenPick === null) this.setState({ scenPick: i, scenScore: this.state.scenScore + (i === scenRaw.best ? 1 : 0) }); } };
-    });
-    const lastScen = s.scenIdx === SC.length - 1;
-    const scenFeedback = answered ? ((s.scenPick === scenRaw.best ? 'Nice! ' : 'Good try. ') + scenRaw.why[s.scenPick]) : '';
-
     const TOPIC = { money: ['Money', '#17784A'], comms: ['Communications', '#1458B8'], food: ['Food and water', '#B35C00'], family: ['Family', '#6B3FA0'], ai: ['AI-era safety', '#0F7C8C'] };
     const TIPS = [
       ['m1a', 1, 'money', 'match', 'Keep small bills at home, because ATMs and cards may not work in an outage.', 'FEMA and Operation HOPE', 'https://www.ready.gov/financial-preparedness'],
@@ -426,7 +664,7 @@ class Component extends DCLogic {
       ['f3d', 3, 'food', 'reasonable', 'Add a water filter or another way to treat water, for when stored water runs low.', 'The Provident Prepper', 'https://theprovidentprepper.org'],
       ['y3', 3, 'family', 'reasonable', 'Give a trusted relative far away copies of your key documents.', 'FEMA and Operation HOPE', 'https://www.ready.gov/financial-preparedness'],
       ['y3b', 3, 'family', 'match', 'Take a first aid and CPR class, then refresh it every couple of years.', 'American Red Cross', 'https://www.redcross.org/take-a-class'],
-      ['y3c', 3, 'family', 'match', 'Let kids help build the kit and practice the plan, so it feels like a game, not a worry.', 'Ready.gov (FEMA)', 'https://www.ready.gov/kids'],
+      ['y3c', 3, 'family', 'match', 'Let kids help build the kit and practice the plan, so it feels familiar, not scary.', 'Ready.gov (FEMA)', 'https://www.ready.gov/kids'],
       ['y3d', 3, 'family', 'match', 'Plan ahead for anyone who relies on medical equipment, medicine or extra help, including backup power.', 'Ready.gov (FEMA)', 'https://ready.gov/individuals-access-functional-needs'],
       ['a3a', 3, 'ai', 'match', 'Freeze your credit with all three credit bureaus. It is free and blocks new accounts in your name.', 'FTC', 'https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts'],
       ['a3b', 3, 'ai', 'reasonable', 'Keep paper copies of key contacts and account recovery codes in your kit, in case you are locked out.', 'FEMA and Operation HOPE', 'https://www.ready.gov/financial-preparedness'],
@@ -529,7 +767,7 @@ class Component extends DCLogic {
       const free = /^free/i.test(cost);
       return { showCost: !!s.showCost && !!cost, cost, costStyle: 'margin-right:48px;font-size:13px;line-height:1.4;font-weight:700;padding:6px 10px;border-radius:10px;' + (free ? 'background:#E3F6EC;color:#17633F' : 'background:#F7F8FA;color:#3B4A6B'), lvl, text, src, url, title: TITLES[id], color: TOPIC[tk][1], isMoney: tk === 'money', isComms: tk === 'comms', isFood: tk === 'food', isFamily: tk === 'family', isAi: tk === 'ai', topicLabel: TOPIC[tk][0], flag: FLAGS[f][0], flagStyle: pill(f) + ';align-self:flex-start',
         bandStyle: 'padding:8px 10px;text-align:center;color:#FFFFFF;font-weight:800;font-size:13px;letter-spacing:0.12em;text-transform:uppercase;background:' + TOPIC[tk][1],
-        pressed: on ? 'true' : 'false', btnLabel: on ? 'In my plan · +10 XP' : 'Add to my plan',
+        pressed: on ? 'true' : 'false', btnLabel: on ? 'In my plan ✓' : 'Add to my plan',
         helpOpen: s.helpTip === id ? 'true' : 'false', showHelp: s.helpTip === id,
         toggleHelp: () => this.setState({ helpTip: this.state.helpTip === id ? null : id }),
         btnStyle: 'flex:1;min-height:44px;border-radius:999px;font-weight:800;font-size:14px;border:none;' + (on ? 'background:#2BB673;color:#fff;box-shadow:0 3px 0 #1E8C57' : 'background:#2F6FDF;color:#fff;box-shadow:0 3px 0 #1F55B8'),
@@ -542,8 +780,6 @@ class Component extends DCLogic {
     const topicChips = [['all', 'All topics'], ['money', 'Money'], ['comms', 'Communications'], ['food', 'Food and water'], ['family', 'Family'], ['ai', 'AI-era safety']].map(([k, label]) => ({ label, pressed: s.deckTopic === k ? 'true' : 'false', style: chip(s.deckTopic === k), pick: () => this.setState({ deckTopic: k }) }));
     const collectedCount = TIPS.filter((r) => s.collected[r[0]]).length;
     const kit = TIPS.filter((r) => s.collected[r[0]]).map(tipView);
-    const left = Math.max(0, 3 - collectedCount);
-    const questsLeft = left > 0 ? left + (left === 1 ? ' quest' : ' quests') + ' left this week' : 'Weekly goal done!';
 
 
     const PCAT = { official: ['Official agencies', '#1458B8'], money: ['Financial planners', '#17784A'], home: ['Homesteaders', '#B35C00'], survival: ['Survival experts', '#6B3FA0'], elder: ['Depression-era grandparent', '#8A5A2B'] };
@@ -575,7 +811,7 @@ class Component extends DCLogic {
         home: [3, 'reasonable', 'Cook the freezer food first, then the pantry. A wood stove and a rain barrel make a week easy.'],
         instructor: [2, 'reasonable', 'Set a routine: water, light, heat, food, check-ins. Charge phones from the car and knock on neighbors\' doors.'],
         collapse: [5, 'caution', 'The grid may not come back. Head for a remote retreat with a year of supplies.', 'After major storms, most homes get power back within days to a few weeks. Long outages are rare.'],
-        grandma: [1, 'match', 'Half the time we had no power on the farm. Eat the perishables first, play cards, go to bed with the sun and visit the neighbors.'] } },
+        grandma: [1, 'match', 'Half the time we had no power on the farm. Eat the perishables first, read by lamplight, go to bed with the sun and visit the neighbors.'] } },
       food: { label: 'Store shelves empty', q: 'The grocery shelves near me have been mostly empty for two weeks.', topic: 'Empty store shelves', a: {
         em: [2, 'match', 'Use your two-week supply and don\'t hoard. Shelves usually refill as trucks catch up.'],
         reg: [1, 'match', 'Avoid panic-buying on credit. Prices usually settle once supply returns.'],
@@ -595,7 +831,6 @@ class Component extends DCLogic {
     };
     const sitKey = matchSit(s.panelQ);
     const markSeen = (q) => { const seen = Object.assign({}, this.state.panelSeen); seen[matchSit(q) || 'bank'] = true; return seen; };
-    const panelXp = Object.keys(s.panelSeen).length * 10;
     const sit = SIT[sitKey || 'bank'];
     const avatar = (c, size) => 'flex:none;width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:' + PCAT[c][1] + ';color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:' + Math.round(size * 0.42) + 'px';
     const togglePanel = (id) => {
@@ -623,16 +858,73 @@ class Component extends DCLogic {
     const panelSamples = Object.keys(SIT).map((k) => ({ label: SIT[k].label, pick: () => this.setState({ panelQ: SIT[k].q, panelAsked: true, panelSeen: markSeen(SIT[k].q) }) }));
 
     const message = [s.facts, s.feelings, s.needs].filter((x) => x && x.trim()).join(' ');
+
+    // Sharing: no accounts, so we share a link (or the family message itself).
+    const host = location.hostname || '';
+    const base = /(^|\.)(assistantready\.com|gladweprepared\.com)$/.test(host) ? location.origin + location.pathname : 'https://assistantready.com/prepared/';
+    const pillBtn = 'display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #2F6FDF;background:#FFFFFF;color:#2F6FDF;font-weight:800;font-size:14px;text-decoration:none';
+    const makeShare = (key, label, title, text, hash) => {
+      const url = hash === null ? '' : base + (hash || '');
+      const body = url ? text + ' ' + url : text;
+      const open = s.shareOpen === key;
+      return { open, label, expanded: open ? 'true' : 'false', groupLabel: 'Ways to share', msg: open ? s.shareMsg : '',
+        sms: 'sms:?&body=' + encodeURIComponent(body),
+        mail: 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body),
+        copyLabel: url ? 'Copy link' : 'Copy message', hasNative: typeof navigator !== 'undefined' && !!navigator.share,
+        pill: pillBtn,
+        toggle: () => this.setState({ shareOpen: this.state.shareOpen === key ? null : key, shareMsg: '' }),
+        copy: () => {
+          const what = url || body;
+          const ok = () => this.setState({ shareMsg: url ? 'Link copied. Paste it into a text or email.' : 'Message copied.' });
+          const no = () => this.setState({ shareMsg: 'Copy this: ' + what });
+          try { navigator.clipboard.writeText(what).then(ok, no); } catch (e) { no(); }
+        },
+        native: () => { try { navigator.share(url ? { title, text, url } : { title, text }).catch(() => {}); } catch (e) { /* not supported */ } } };
+    };
+    const shareSite = makeShare('site', 'Share with family', 'Glad We Prepared',
+      'I found this calm, practical guide to getting ready for outages and storms. Take a look, and we can prepare together:', '');
+    const shareList = makeShare('list', 'Share this checklist', 'Level ' + curRaw.n + ' checklist: ' + curRaw.name,
+      'Here is our Level ' + curRaw.n + ' preparedness checklist (' + curRaw.name + '). Can you take a look?', '#checklist-' + curRaw.n);
+    const shareMsg = makeShare('msg', 'Send this message', 'Checking in', message, null);
+
+    // How-to guides, filtered by situation.
+    const sitChips = SITS.map(([k, label]) => ({ label, pressed: s.sit === k ? 'true' : 'false', style: chip(s.sit === k), pick: () => this.setState({ sit: k, openGuide: null, shareOpen: null }) }));
+    const sitName = (k) => (SITS.find((x) => x[0] === k) || ['', ''])[1];
+    const guides = GUIDES.filter((g) => s.sit === 'all' || g.sits.includes(s.sit)).map((g) => {
+      const open = s.openGuide === g.id;
+      const f = g.fact ? HISTORY[g.fact] : null;
+      const sh = makeShare('g-' + g.id, 'Share this guide', g.title, 'This short guide could help us: "' + g.title + '."', '#guide-' + g.id);
+      return { id: g.id, anchor: 'guide-' + g.id, title: g.title, summary: g.summary, time: g.time, open, expanded: open ? 'true' : 'false',
+        cls: open ? 'gwp-guide gwp-guide-open' : 'gwp-guide',
+        openLabel: open ? 'Close guide' : 'Open guide',
+        tags: g.sits.map((k) => ({ label: sitName(k) })),
+        cardStyle: 'background:#FFFFFF;border-radius:18px;box-shadow:0 2px 0 #E6E8EC;border-left:8px solid ' + g.color + ';overflow:hidden',
+        tagStyle: 'font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:#F1F3F6;color:#3B4A6B',
+        toggle: () => this.setState({ openGuide: open ? null : g.id, shareOpen: null }),
+        now: g.now.map((t) => ({ text: t })),
+        sections: g.sections.map((x) => ({ h: x.h, items: x.items.map((t) => ({ text: t })) })),
+        warn: g.warn.map((t) => ({ text: t })),
+        hasFact: !!f, fact: f || { yr: '', h: '', t: '', src: '', url: '' },
+        sources: g.sources.map(([name, url]) => ({ name, url })),
+        share: sh,
+        print: () => {
+          document.body.setAttribute('data-print', 'guide');
+          const done = () => { document.body.removeAttribute('data-print'); window.removeEventListener('afterprint', done); };
+          window.addEventListener('afterprint', done);
+          try { window.print(); } catch (e) { done(); }
+        } };
+    });
+    const history = HISTORY_ORDER.map((k) => HISTORY[k]);
+    const quotes = QUOTES;
+    const scamLinks = SCAM_LINKS.map((l) => Object.assign({ note: false }, l));
     return {
-      areas, showPrep: s.area === 'prep', showLearn: s.area === 'learn', showFun: s.area === 'fun', showGood: s.area === 'good',
+      areas, showHowto: s.area === 'howto', showPrep: s.area === 'prep', showLearn: s.area === 'learn', showGood: s.area === 'good',
       goPrep: () => { this.setState({ area: 'prep' }); window.gwpGo('gwp-levels'); },
-      goScenario: () => { this.setState({ area: 'fun' }); window.gwpGo('gwp-scenario'); },
-      goBadges: () => { this.setState({ area: 'fun' }); window.gwpGo('gwp-badges'); },
+      goHowto: () => { this.setState({ area: 'howto' }); window.gwpGo('gwp-guides'); },
+      goAiTips: () => { this.setState({ area: 'learn', deckLevel: 'all', deckTopic: 'ai' }); window.gwpGo('gwp-deck'); },
       levels, cur, topics, topicLabel, actions, experts,
       fillWidth: ((s.level - 1) * 20) + '%',
-      badges, challenges, earnedCount, badgeTotal: B.length,
-      xp: earnedCount * 100 + collectedCount * 10 + panelXp, rank, rankLetter: rank.charAt(0), nextRank,
-      progressWidth: Math.round(earnedCount / B.length * 100) + '%',
+      shareSite, shareList, shareMsg, sitChips, guides, guideCount: guides.length, history, quotes, scamLinks,
       facts: s.facts, feelings: s.feelings, needs: s.needs,
       setFacts: (e) => this.setState({ facts: e.target.value }),
       setFeelings: (e) => this.setState({ feelings: e.target.value }),
@@ -641,8 +933,7 @@ class Component extends DCLogic {
       panelQ: s.panelQ, setPanelQ: (e) => this.setState({ panelQ: e.target.value, panelAsked: false }), panelSamples, panelCats, panelList, panelPicked, panelCount: s.panelPicked.length,
       panelAsked: s.panelAsked && s.panelPicked.length > 0, panelAnswers, panelTopic: sit.topic.toUpperCase(), panelNoneMatched: !sitKey,
       askPanel: () => this.setState({ panelAsked: true, panelSeen: markSeen(this.state.panelQ) }),
-      panelXp, panelSeenCount: Object.keys(s.panelSeen).length,
-      prepTips, deck, kit, kitEmpty: kit.length === 0, questsLeft, deckCount: deck.length, lvlChips, topicChips, collectedCount, tipTotal: TIPS.length,
+      prepTips, deck, kit, kitEmpty: kit.length === 0, deckCount: deck.length, lvlChips, topicChips, collectedCount, tipTotal: TIPS.length,
       showCost: !!s.showCost, costPressed: s.showCost ? 'true' : 'false', costLabel: s.showCost ? 'Hide cost estimates' : 'Show cost estimates',
       toggleCost: () => this.setState({ showCost: !this.state.showCost }),
       costToggleStyle: 'min-height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:800;' + (s.showCost ? 'background:#1E8C57;color:#fff;border:2px solid #1E8C57' : 'background:#fff;color:#1E8C57;border:2px solid #BFE3CF'),
@@ -657,7 +948,7 @@ class Component extends DCLogic {
       },
       downloadCode: () => {
         try {
-          const blob = new Blob(['Glad We Prepared save code\n\nOpen Glad We Prepared, go to Fun > Save or move my plan, and paste this code (or open this file):\n\n' + this.state.saveCode + '\n'], { type: 'text/plain' });
+          const blob = new Blob(['Glad We Prepared save code\n\nOpen Glad We Prepared, go to Prepare > Save or move my plan, and paste this code (or open this file):\n\n' + this.state.saveCode + '\n'], { type: 'text/plain' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob); a.download = 'my-prepared-plan.txt';
           document.body.appendChild(a); a.click(); a.remove();
@@ -668,7 +959,7 @@ class Component extends DCLogic {
       restoreCode: () => {
         const data = window.gwpDecode(this.state.restoreText);
         if (!data) { this.setState({ saveMsg: 'That code did not work. Check that you copied all of it, starting with GWP1-.' }); return; }
-        this.setState(Object.assign({}, data, { restoreText: '', saveCode: '', saveMsg: 'Welcome back! Your plan, badges and checklist are restored.' }));
+        this.setState(Object.assign({}, data, { restoreText: '', saveCode: '', saveMsg: 'Welcome back! Your plan and checklist are restored.' }));
       },
       openFile: (e) => {
         const file = e.target.files && e.target.files[0];
@@ -676,10 +967,7 @@ class Component extends DCLogic {
         file.text().then((txt) => this.setState({ restoreText: txt.slice(txt.indexOf('GWP1-') >= 0 ? txt.indexOf('GWP1-') : 0).trim() }));
       },
       printList: () => { try { window.print(); } catch (e) { /* printing not allowed here */ } },
-      goLearn: () => { this.setState({ area: 'learn', deckLevel: this.state.level, deckTopic: 'all' }); window.gwpGo('gwp-deck'); },
-      scen: { q: scenRaw.q }, scenOpts, scenAnswered: answered, scenFeedback, scenNum: s.scenIdx + 1, scenTotal: SC.length, scenScore: s.scenScore,
-      nextLabel: lastScen ? 'Play again' : 'Next scenario',
-      nextScen: () => this.setState(lastScen ? { scenIdx: 0, scenPick: null, scenScore: 0 } : { scenIdx: this.state.scenIdx + 1, scenPick: null })
+      goLearn: () => { this.setState({ area: 'learn', deckLevel: this.state.level, deckTopic: 'all' }); window.gwpGo('gwp-deck'); }
     };
   }
 }
