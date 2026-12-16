@@ -1,7 +1,55 @@
 /* Made by .github/scripts/gwp_news.py. Do not edit by hand. */
 window.GWP_NEWS = {
- "updated": "2026-12-16T20:08Z",
+ "updated": "2026-12-16T23:20Z",
  "news": [
+  {
+   "title": "Google to pay record $1bn over 'pushing' AI tools on children and schools",
+   "url": "https://www.bbc.co.uk/news/articles/cr782p8756ggo?at_medium=RSS&at_campaign=rss",
+   "outlet": "BBC News",
+   "date": "2026-12-16T21:15Z",
+   "summary": "Google also said schools would be allowed to use its search engine even if they ban AI - a major reversal from its announcement in November.",
+   "tag": "AI"
+  },
+  {
+   "title": "Warner plans AI focus as Senate Intel Committee chair",
+   "url": "https://therecord.media/warner-senate-intelligence-ai",
+   "outlet": "The Record",
+   "date": "2026-12-16T21:00Z",
+   "summary": "The incoming chair of the Senate Intelligence Committee is eyeing a broad agenda for next year centered on artificial intelligence, rejuvenating a beleaguered spy community and refocusing U.S. national security posture towards adversaries like Iran and Russia.",
+   "tag": "AI"
+  },
+  {
+   "title": "State AGs say they don’t need new laws to rein in frontier AI",
+   "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
+   "outlet": "TechCrunch",
+   "date": "2026-12-16T20:48Z",
+   "summary": "Four state attorneys general are invoking longstanding negligence, public nuisance, and other laws to halt potentially dangerous frontier AI development, rather than waiting for lawmakers to pass new safety legislation.",
+   "tag": "AI"
+  },
+  {
+   "title": "My AI Agents Are Starting to Anticipate My Needs, and I’m Scared",
+   "url": "https://www.wired.com/story/my-ai-agents-are-anticipating-my-needs-help/",
+   "outlet": "Wired",
+   "date": "2026-12-16T20:45Z",
+   "summary": "AI agents are becoming scary-smart, extremely capable, and proactive. The race is on to take control of them.",
+   "tag": "AI"
+  },
+  {
+   "title": "Australia grapples with dozens of cyberattacks as PM blames AI",
+   "url": "https://therecord.media/australia-grapples-with-cyberattacks-as-pm-blames-ai",
+   "outlet": "The Record",
+   "date": "2026-12-16T20:43Z",
+   "summary": "A national cabinet meeting that will be convened next week will involve discussions about artificial intelligence and the recent cyber incidents, the prime minister said.",
+   "tag": "Safety"
+  },
+  {
+   "title": "Muse arrives on Meta AI glasses in the US",
+   "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
+   "outlet": "TechCrunch",
+   "date": "2026-12-16T20:38Z",
+   "summary": "The upgrade will let wearers access Muse's connected apps and services, continue conversations across devices, and use a custom wake word.",
+   "tag": "AI"
+  },
   {
    "title": "Google to pay $1bn and allow US schools to turn off AI mode as part of FTC deal",
    "url": "https://www.theguardian.com/technology/2026/dec/16/google-ai-settlement-schools",
@@ -259,22 +307,6 @@ window.GWP_NEWS = {
    "tag": "AI"
   },
   {
-   "title": "A new kind of cyberattack is targeting coding agents",
-   "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/",
-   "outlet": "TechCrunch",
-   "date": "2026-12-15T20:49Z",
-   "summary": "The virus works by altering a target's configuration files, which are read every time an AI agent begins a session.",
-   "tag": "Safety"
-  },
-  {
-   "title": "Will a cuter robot get physical AI into homes faster?",
-   "url": "https://techcrunch.com/2026/12/15/will-a-cuter-robot-get-physical-ai-into-homes-faster/",
-   "outlet": "TechCrunch",
-   "date": "2026-12-15T20:28Z",
-   "summary": "Tuesday Labs is betting that a cute and relatable robot will get into homes faster than something that looks like the Terminator.",
-   "tag": "AI"
-  },
-  {
    "title": "Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers",
    "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
    "outlet": "Ars Technica",
@@ -289,38 +321,6 @@ window.GWP_NEWS = {
    "date": "2026-12-15T18:02Z",
    "summary": "Co-founder Jack Clark says the so-called \"singularity\" - which has long been predicted by leading figures in AI - is under way.",
    "tag": "AI"
-  },
-  {
-   "title": "Google announces Lyria 4 music AI with more \"creative control\"",
-   "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/",
-   "outlet": "Ars Technica",
-   "date": "2026-12-15T18:00Z",
-   "summary": "The DeepMind team believes Lyria 4 can be an element of your creative expression.",
-   "tag": "AI"
-  },
-  {
-   "title": "Dangerous AI incident could be weeks away, warns PM",
-   "url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
-   "outlet": "BBC News",
-   "date": "2026-12-15T13:21Z",
-   "summary": "Andy Burnham made the comments after meeting AI bosses on the sidelines of the G20 summit in Miami.",
-   "tag": "AI"
-  },
-  {
-   "title": "Google’s Latest AI Model Let Me Strip My Selfie—and Yank the Briefs Down",
-   "url": "https://www.wired.com/story/google-nano-banana-3-ai-model-let-me-strip-my-selfie-and-yank-the-briefs-down/",
-   "outlet": "Wired",
-   "date": "2026-12-15T10:00Z",
-   "summary": "With Google’s Nano Banana 3, I easily removed my pants in a photo, sliding down the briefs to expose part of my pubic area—all while never typing a single prompt.",
-   "tag": "AI"
-  },
-  {
-   "title": "Karan Johar on ending 'Koffee', single parenting and AI",
-   "url": "https://www.bbc.co.uk/news/videos/ckx27ze80x2zo?at_medium=RSS&at_campaign=rss",
-   "outlet": "BBC News",
-   "date": "2026-12-15T10:00Z",
-   "summary": "The BBC's Rajini Vaidyanathan sat down with the director-producer behind dozens of hit romance and drama films.",
-   "tag": "AI"
   }
  ],
  "outlets": [
@@ -334,16 +334,12 @@ window.GWP_NEWS = {
   "The Record"
  ],
  "index": {
-  "score": 97,
-  "level": "spike",
-  "day": "2026-12-14",
-  "vsTypical": 3.74,
-  "weekTrend": 1.37,
+  "score": 89,
+  "level": "busy",
+  "day": "2026-12-15",
+  "vsTypical": 2.97,
+  "weekTrend": 1.76,
   "history": [
-   {
-    "d": "2026-09-29",
-    "v": 0.05437
-   },
    {
     "d": "2026-09-30",
     "v": 0.04537
@@ -579,43 +575,45 @@ window.GWP_NEWS = {
    {
     "d": "2026-12-14",
     "v": 0.2605
+   },
+   {
+    "d": "2026-12-15",
+    "v": 0.20693
    }
   ],
   "headlines": [
    {
-    "title": "FBI shuts down $400 million ransomware operation",
-    "url": "https://www.fox13now.com/science-and-tech/data-privacy-and-cybersecurity/fbi-shuts-down-400-million-akira-ransomware-operation",
-    "outlet": "fox13now.com"
+    "title": "LISTEN HERE: How to Protect Yourself from Deepfake Scams",
+    "url": "https://1045theteam.com/ixp/81/p/deepfake-scams-capital-region/",
+    "outlet": "1045theteam.com"
    },
    {
-    "title": "US Patent Office confirms hacking, says impact very limited",
-    "url": "https://timesofindia.indiatimes.com/technology/tech-news/us-patent-office-confirms-hacking-says-impact-very-limited/articleshow/136735162.cms",
-    "outlet": "timesofindia.indiatimes.com"
+    "title": "Energy giant latest victim of cyberattacks onslaught",
+    "url": "https://www.batemansbaypost.com.au/story/9410167/energy-giant-latest-victim-of-cyberattacks-onslaught/",
+    "outlet": "batemansbaypost.com.au"
    },
    {
-    "title": "NASA, energy, patent agencies hit by new AI hacking wave",
-    "url": "https://www.staradvertiser.com/2026/12/14/breaking-news/nasa-energy-patent-agencies-hit-by-new-ai-hacking-wave/",
-    "outlet": "staradvertiser.com"
+    "title": "Australia probes criminal links to cyberattacks, PM Albanese urges AI safeguards",
+    "url": "https://www.thehindu.com/sci-tech/technology/australia-probes-criminal-links-to-cyberattacks-pm-albanese-urges-ai-safeguards/article71820828.ece",
+    "outlet": "thehindu.com"
    },
    {
-    "title": "AI-powered hackers targeted US nuclear and space facilities",
-    "url": "http://www.cambodiantimes.com/news/279504410/ai-powered-hackers-targeted-us-nuclear-and-space-facilities-researchers",
-    "outlet": "cambodiantimes.com"
+    "title": "HK securities regulator calls for tighter data safeguards amid rising breaches",
+    "url": "https://www.dealstreetasia.com/stories/hk-securities-regulator-calls-for-tighter-data-safeguards-amid-rising-breaches-504130",
+    "outlet": "dealstreetasia.com"
    },
    {
-    "title": "Hackers exploited Microsoft flaw to target federal, state and local agencies, security firms say",
-    "url": "https://www.news4jax.com/business/2026/12/14/hackers-exploited-microsoft-flaw-to-target-federal-state-and-local-agencies-security-firms-say/",
-    "outlet": "news4jax.com"
-   },
-   {
-    "title": "Cybersecurity predictions 2027: AI agents the new insider risk – Ghanamma. com",
-    "url": "https://www.ghanamma.com/2026/12/15/cybersecurity-predictions-2027-ai-agents-the-new-insider-risk-10/",
+    "title": "Michigan sues Meta over allegedly profiting from scam advertisements – Ghanamma. com",
+    "url": "https://www.ghanamma.com/2026/12/16/michigan-sues-meta-over-allegedly-profiting-from-scam-advertisements-7/",
     "outlet": "ghanamma.com"
+   },
+   {
+    "title": "Woolworths says online services wont be restored until 2027 after cyber attack",
+    "url": "https://www.sbs.com.au/news/article/woolworths-online-shopping-stopped-until-2027/qx3os8veh",
+    "outlet": "sbs.com.au"
    }
   ]
  },
  "x": null,
- "problems": [
-  "GDELT index: HTTP Error 429: Too Many Requests"
- ]
+ "problems": []
 };
