@@ -1,0 +1,45 @@
+# Glad We Prepared: rebuild the one-page guides, sitemap and llms.txt
+# whenever the guide data (app.js) or the builder changes. Free on public repositories.
+name: Glad We Prepared guide pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'prepared/app.js'
+      - 'app.js'
+      - '.github/scripts/gwp_pages.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gwp-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build guide pages
+        run: node .github/scripts/gwp_pages.js
+      - name: Save if anything changed
+        run: |
+          git config user.name "Glad We Prepared page builder"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Rebuild guide pages from app.js"
+          for i in 1 2 3; do
+            git pull --rebase origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }} && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "::warning::Could not save the rebuilt pages."
+          exit 1

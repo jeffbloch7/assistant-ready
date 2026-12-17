@@ -1,0 +1,23 @@
+/* Glad We Prepared: one-page guides, guide list, About and Privacy. Builds on ai.css. */
+.gd-main { max-width: 760px; }
+.gd-crumbs { margin: 0 0 8px; }
+.gd-title { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 4px 0 12px; }
+.gd-lead { margin: 0 0 12px; text-align: left; }
+.gd-sits { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.gd-sits span { padding: 3px 12px; border-radius: 999px; background: #EEF3FE; color: #1F4E8C; font-size: 13px; font-weight: 700; }
+.gd-now { background: #FFF6E5; border: 2px solid #F2B33D; border-radius: 18px; padding: 18px 22px; margin: 16px 0; }
+.gd-now h2, .gd-warn h2 { font-size: 22px; font-weight: 800; margin: 0 0 8px; }
+.gd-now ol, .gd-warn ul { padding-left: 22px; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
+.gd-warn { background: #FBE4E1; border: 2px solid #E8A39B; border-radius: 18px; padding: 18px 22px; margin: 16px 0; }
+.gd-fact { border-left: 6px solid #7B5CF0; }
+.gd-share p { display: flex; flex-wrap: wrap; gap: 10px; }
+.gd-share .ai-small { display: block; }
+.gd-list { list-style: none; padding: 0 !important; gap: 14px !important; }
+.gd-list a { font-weight: 800; font-size: 17px; }
+.gd-foot { padding-top: 20px; padding-bottom: 40px; font-size: 14px; color: #5F6368; border-top: 1px solid #ECEDEF; }
+.gd-foot nav { font-weight: 700; margin-bottom: 8px; }
+@media (max-width: 600px) { .gd-title { font-size: 30px; } }
+@media print {
+  .ai-header, .gd-share, .gd-foot, .gd-crumbs { display: none !important; }
+  .gd-now, .gd-warn, .ai-card { break-inside: avoid; }
+}
