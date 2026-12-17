@@ -769,7 +769,7 @@ class Component extends DCLogic {
       { k: 'learn', name: 'Learn', icon: 'L', color: '#1458B8', tint: '#E4EEFB', blurb: 'Explainers, every rated tip, AI quotes and scam help' },
       { k: 'ai', name: 'AI or not AI', icon: 'A', color: '#7B5CF0', tint: '#F1EDFE', blurb: 'A 10-level guide to the AI debate', href: 'ai.html' },
       { k: 'good', name: 'Good news', icon: 'N', color: '#6B3FA0', tint: '#F1EBFA', blurb: 'History, perspective and people helping people' },
-      { k: 'howto', name: 'Step-by-step how-tos', icon: 'S', color: '#B4590A', tint: '#FDF0E2', blurb: 'For natural or cyber disasters' }
+      { k: 'howto', name: 'How-to guides', icon: 'S', color: '#B4590A', tint: '#FDF0E2', blurb: 'Step-by-step help for natural or cyber disasters' }
     ];
     const areas = A.map((a) => {
       const on = a.k === s.area;
