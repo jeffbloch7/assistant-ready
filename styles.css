@@ -121,13 +121,14 @@ h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 
   display: grid; justify-items: center; gap: 12px;
   color: var(--ink); text-decoration: none; font-weight: 500; font-size: 1rem;
 }
-.shortcuts img {
+.shortcuts img, .shortcuts video {
   width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
   transition: transform 0.25s ease;
 }
-.shortcuts a:hover img { transform: scale(1.05); }
+.shortcuts a:hover img, .shortcuts a:hover video { transform: scale(1.05); }
+.shortcuts video { display: block; box-shadow: 0 0 0 1px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08); }
 .shortcuts a:hover { color: var(--blue); text-decoration: none; }
-@media (prefers-reduced-motion: reduce) { .shortcuts img { transition: none; } .shortcuts a:hover img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .shortcuts img, .shortcuts video { transition: none; } .shortcuts a:hover img, .shortcuts a:hover video { transform: none; } }
 
 .reel {
   position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
@@ -346,7 +347,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--blue); outline: 
   .hero { padding-top: 56px; }
   .shortcuts { gap: 10px; flex-wrap: nowrap; margin: 40px 0 48px; }
   .shortcuts li { flex: 1 1 0; min-width: 0; }
-  .shortcuts img { width: 72px; height: 72px; }
+  .shortcuts img, .shortcuts video { width: 72px; height: 72px; }
   .shortcuts a { font-size: 0.9rem; line-height: 1.25; text-align: center; }
   .section { padding: 72px 0; }
   .filters { width: auto; background: none; padding: 0; gap: 8px; }
